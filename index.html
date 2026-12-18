@@ -2935,10 +2935,58 @@
       document.body.removeChild(ta);
     }
 
+    const NUMERIC_FIELDS = new Set([
+      "basePrice", "mcap", "ret20", "fxRatio", "fxChg",
+      "fxBuy", "instBuy", "pension", "trust", "retail",
+      "intensity", "avgVal", "rank", "spike300Count90d"
+    ]);
+
+    function isEmptyPlaceholder(val) {
+      if (val === null || val === undefined) return true;
+      if (typeof val === "string") {
+        const trimmed = val.trim();
+        if (trimmed === "" || trimmed === "-") return true;
+        if (trimmed.includes("실데이터 연동 전") || trimmed.includes("별도 등록된")) return true;
+      }
+      return false;
+    }
+
+    function mergeNonEmpty(target, incoming) {
+      const merged = Object.assign({}, target || {});
+      if (!incoming || typeof incoming !== "object") return merged;
+      Object.keys(incoming).forEach((key) => {
+        const val = incoming[key];
+        if (NUMERIC_FIELDS.has(key)) {
+          if (typeof val === "number" && Number.isFinite(val)) {
+            merged[key] = val;
+          }
+          return;
+        }
+        if (Array.isArray(val)) {
+          if (val.length > 0 || !Array.isArray(merged[key])) {
+            merged[key] = val;
+          }
+          return;
+        }
+        if (!isEmptyPlaceholder(val)) {
+          merged[key] = val;
+        }
+      });
+      return merged;
+    }
+
+    function mergeRecordMap(existingMap, incomingMap) {
+      const out = Object.assign({}, existingMap || {});
+      Object.keys(incomingMap || {}).forEach((k) => {
+        out[k] = mergeNonEmpty(out[k], incomingMap[k]);
+      });
+      return out;
+    }
+
     function applyImportedData(payload, sourceLabel, silent = false) {
       if (!payload || typeof payload !== "object") {
-        showToast("올바른 JSON 객체 형식이 아닙니다.");
-        return;
+        if (!silent) showToast("올바른 JSON 객체 형식이 아닙니다.");
+        return false;
       }
       const nextStocks = payload.stocks || payload.STOCKS;
       const nextEvents = payload.events || payload.EVENTS;
@@ -2946,16 +2994,15 @@
 
       let updatedParts = [];
       if (nextStocks && typeof nextStocks === "object") {
-        STOCKS = nextStocks;
-        updatedParts.push(`종목 ${Object.keys(STOCKS).length}개`);
+        STOCKS = mergeRecordMap(STOCKS, nextStocks);
+        updatedParts.push(`종목 ${Object.keys(nextStocks).length}개`);
       }
       if (nextEvents && typeof nextEvents === "object") {
-        // Keep ev.dante and all existing fields intact when merging
-        EVENTS = Object.assign({}, EVENTS, nextEvents);
+        EVENTS = mergeRecordMap(EVENTS, nextEvents);
         updatedParts.push(`일정 ${Object.keys(nextEvents).length}건`);
       }
       if (nextAnalysis && typeof nextAnalysis === "object") {
-        ANALYSIS = Object.assign({}, ANALYSIS, nextAnalysis);
+        ANALYSIS = mergeRecordMap(ANALYSIS, nextAnalysis);
         updatedParts.push(`분석 ${Object.keys(nextAnalysis).length}건`);
       }
       if (payload.asOfDate) {
