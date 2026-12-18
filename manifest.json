@@ -1,0 +1,10 @@
+{
+  "name": "종목검색기",
+  "short_name": "종목검색기",
+  "description": "20일 수급 · 일정 · 단테 세력 판별 · 네이버 실차트 분석 앱",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "ko"
+}
