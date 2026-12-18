@@ -1055,6 +1055,11 @@
       color: #cbd5e1;
       border: 1px solid rgba(148, 163, 184, 0.32);
     }
+    .check-warn {
+      background: var(--red-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.38);
+    }
 
     /* Price Strategy Cards */
     .strategy-card {
@@ -2405,6 +2410,73 @@
     // =========================================================================
     // 5. DETAIL MODAL (종목 상세 분석 창 - 5 핵심 섹션)
     // =========================================================================
+    function forcesStatusClass(status) {
+      const s = String(status || "").trim();
+      if (s === "충족" || s === "양호" || s === "ok") return "check-ok";
+      if (s === "경고" || s === "주의" || s === "위험") return "check-warn";
+      if (s === "관찰") return "check-need";
+      if (s === "미충족") return "check-mix";
+      return "check-need";
+    }
+
+    function buildForcesChecklistRowsHtml(forcesChecks, supplyCheckLabel) {
+      const defaults = [
+        { key: "bowl", label: "밥그릇 단계 (1~4번 자리)", guide: "1번(투매) · 2번(4개월+ 매집) · 3번(돌파/흔들기 핵심) · 4번(상승/분산)" },
+        { key: "volume", label: "매집봉 · 거래량(300%↑)", guide: "전일 대비 300% 이상 대량거래 3~5회 + 눌림 시 거래량 급감 여부" },
+        { key: "ema", label: "장기이평 (112·224·448일선)", guide: "역배열 수렴, 돌파 및 안착(반년선·1년선·2년선 지지 전환)" },
+        { key: "box", label: "공구리 · 개미털기(언더슈팅)", guide: "바닥 지지선 다중 확인 후 이탈 시 저거래량 빠른 복귀 여부" },
+        { key: "wash", label: "설거지 경고 체크", guide: "정배열 확장 + 고점 대량거래 장대음봉/긴 윗꼬리, 하락 시 거래량 증가 여부" }
+      ];
+
+      const findItem = (def) => {
+        if (!forcesChecks) return null;
+        if (Array.isArray(forcesChecks)) {
+          return forcesChecks.find((it) => {
+            if (!it || typeof it !== "object") return false;
+            if (it.key && it.key === def.key) return true;
+            const lbl = String(it.label || it.name || "");
+            return lbl && (lbl === def.label || lbl.includes(def.label.slice(0, 3)));
+          }) || null;
+        }
+        if (typeof forcesChecks === "object") {
+          const direct = forcesChecks[def.key] || forcesChecks[def.label];
+          if (direct) return typeof direct === "string" ? { status: "관찰", detail: direct } : direct;
+        }
+        return null;
+      };
+
+      const rows = defaults.map((def) => {
+        const item = findItem(def);
+        if (!item) {
+          return `
+            <tr>
+              <td><strong>${escapeHtml(def.label)}</strong></td>
+              <td><span class="check-pill check-need">실차트 확인 필요</span></td>
+              <td>${escapeHtml(def.guide)}</td>
+            </tr>
+          `;
+        }
+        const status = item.status || (item.passed === true ? "충족" : item.passed === false ? "미충족" : "관찰");
+        const detail = item.detail || item.value || def.guide;
+        const cls = forcesStatusClass(status);
+        return `
+          <tr>
+            <td><strong>${escapeHtml(def.label)}</strong></td>
+            <td><span class="check-pill ${cls}">${escapeHtml(String(status))}</span></td>
+            <td>${escapeHtml(String(detail))}</td>
+          </tr>
+        `;
+      }).join("");
+
+      return rows + `
+        <tr>
+          <td><strong>20일 수급 뒷받침 (실데이터)</strong></td>
+          <td>${supplyCheckLabel}</td>
+          <td>외인·기관·연기금·투신 누적 순매수 및 외인지분 변화(+%p) 기반 자동 분류</td>
+        </tr>
+      `;
+    }
+
     function openDetailModal(code, fromDate) {
       const stock = STOCKS[code];
       if (!stock) return;
@@ -2619,36 +2691,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td><strong>밥그릇 단계 (1~4번 자리)</strong></td>
-                <td><span class="check-pill check-need">실차트 확인 필요</span></td>
-                <td>1번(투매) · 2번(4개월+ 매집) · 3번(돌파/흔들기 핵심) · 4번(상승/분산)</td>
-              </tr>
-              <tr>
-                <td><strong>매집봉 · 거래량(300%↑)</strong></td>
-                <td><span class="check-pill check-need">실차트 확인 필요</span></td>
-                <td>전일 대비 300% 이상 대량거래 3~5회 + 눌림 시 거래량 급감 여부</td>
-              </tr>
-              <tr>
-                <td><strong>장기이평 (112·224·448일선)</strong></td>
-                <td><span class="check-pill check-need">실차트 확인 필요</span></td>
-                <td>역배열 수렴, 돌파 및 안착(반년선·1년선·2년선 지지 전환)</td>
-              </tr>
-              <tr>
-                <td><strong>공구리 · 개미털기(언더슈팅)</strong></td>
-                <td><span class="check-pill check-need">실차트 확인 필요</span></td>
-                <td>바닥 지지선 다중 확인 후 이탈 시 저거래량 빠른 복귀 여부</td>
-              </tr>
-              <tr>
-                <td><strong>설거지 경고 체크</strong></td>
-                <td><span class="check-pill check-need">실차트 확인 필요</span></td>
-                <td>정배열 확장 + 고점 대량거래 장대음봉/긴 윗꼬리, 하락 시 거래량 증가 여부</td>
-              </tr>
-              <tr>
-                <td><strong>20일 수급 뒷받침 (실데이터)</strong></td>
-                <td>${supplyCheckLabel}</td>
-                <td>외인·기관·연기금·투신 누적 순매수 및 외인지분 변화(+%p) 기반 자동 분류</td>
-              </tr>
+              ${buildForcesChecklistRowsHtml(an.forcesChecks, supplyCheckLabel)}
             </tbody>
           </table>
           <div class="chart-actions">
@@ -2941,12 +2984,21 @@
       "intensity", "avgVal", "rank", "spike300Count90d"
     ]);
 
-    function isEmptyPlaceholder(val) {
+    // pykrx 수급·외인지분·시총 조회 실패 시 내려온 0이 기존 실데이터를 덮어쓰지 못하도록 방어
+    const NON_ZERO_GUARD_FIELDS = new Set([
+      "fxBuy", "instBuy", "pension", "trust", "retail",
+      "fxRatio", "fxChg", "mcap", "intensity", "ret20", "basePrice", "rank"
+    ]);
+
+    function isEmptyPlaceholder(val, key = "") {
       if (val === null || val === undefined) return true;
       if (typeof val === "string") {
         const trimmed = val.trim();
         if (trimmed === "" || trimmed === "-") return true;
         if (trimmed.includes("실데이터 연동 전") || trimmed.includes("별도 등록된")) return true;
+        if (key === "supplySummary" && trimmed.includes("외인(+0.0억)") && trimmed.includes("기관(+0.0억)")) {
+          return true;
+        }
       }
       return false;
     }
@@ -2957,9 +3009,15 @@
       Object.keys(incoming).forEach((key) => {
         const val = incoming[key];
         if (NUMERIC_FIELDS.has(key)) {
-          if (typeof val === "number" && Number.isFinite(val)) {
-            merged[key] = val;
+          if (typeof val !== "number" || !Number.isFinite(val)) return;
+          if (key === "avgVal") {
+            if (val > 0) merged[key] = val;
+            return;
           }
+          if (NON_ZERO_GUARD_FIELDS.has(key) && val === 0 && typeof merged[key] === "number" && merged[key] !== 0) {
+            return;
+          }
+          merged[key] = val;
           return;
         }
         if (Array.isArray(val)) {
@@ -2968,7 +3026,7 @@
           }
           return;
         }
-        if (!isEmptyPlaceholder(val)) {
+        if (!isEmptyPlaceholder(val, key)) {
           merged[key] = val;
         }
       });
