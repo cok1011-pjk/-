@@ -1,0 +1,3273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>종목검색기 · 수급·일정·세력판별·단테 기법 분석</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-elev: #121826;
+      --bg-card: #161e2e;
+      --bg-card-hover: #1c263b;
+      --border: #243047;
+      --border-soft: rgba(148, 163, 184, 0.14);
+      --text: #eef2f8;
+      --text-dim: #9aa7bd;
+      --text-muted: #6c7a93;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --purple: #8b5cf6;
+      --purple-soft: rgba(139, 92, 246, 0.16);
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.16);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .app {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px 20px 48px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--green);
+      margin-right: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-card-hover);
+      border-color: #364768;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .status-badge.busy {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(59, 130, 246, 0.4);
+      color: #93c5fd;
+    }
+    .status-badge.ok {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+    .status-badge.warn {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border-soft);
+    }
+
+    .btn-gold {
+      background: var(--gold-soft);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+    }
+
+    /* Reference Links Strip */
+    .ref-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin: 14px 0 18px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elev);
+      border: 1px solid var(--border-soft);
+    }
+
+    .ref-label {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .ref-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      color: #cbd5e1;
+      transition: all 0.15s ease;
+    }
+
+    .ref-link:hover {
+      background: var(--accent-soft);
+      border-color: rgba(59, 130, 246, 0.4);
+      color: #93c5fd;
+      text-decoration: none;
+    }
+
+    /* Summary KPI Bar */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .month-title {
+      font-size: 18px;
+      font-weight: 700;
+      min-width: 118px;
+      text-align: center;
+      letter-spacing: -0.02em;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 34px 8px 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
+      display: none;
+      padding: 2px 5px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-dim);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .chip:hover { color: var(--text); border-color: #3b4d70; }
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: rgba(59, 130, 246, 0.55);
+      color: #93c5fd;
+    }
+    .chip.chip-gold.active {
+      background: var(--gold-soft);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fcd34d;
+    }
+    .chip.chip-purple.active {
+      background: var(--purple-soft);
+      border-color: rgba(139, 92, 246, 0.55);
+      color: #c4b5fd;
+    }
+    .chip.chip-cyan.active {
+      background: var(--cyan-soft);
+      border-color: rgba(6, 182, 212, 0.55);
+      color: #67e8f9;
+    }
+
+    /* Search Results Dropdown / Panel */
+    .search-results-bar {
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      background: var(--bg-elev);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      display: none;
+    }
+    .search-results-bar.show { display: block; }
+    .search-results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Calendar Grid */
+    .calendar-wrap {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      background: #0f1522;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cal-weekday {
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dim);
+    }
+
+    .cal-weekday.sun { color: #f87171; }
+    .cal-weekday.sat { color: #60a5fa; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    .cal-cell {
+      min-height: 112px;
+      padding: 8px 9px;
+      border-right: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-elev);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: background 0.14s ease, border-color 0.14s ease;
+      position: relative;
+      text-align: left;
+    }
+
+    .cal-cell:nth-child(7n) { border-right: none; }
+    .cal-cell.empty {
+      background: rgba(11, 15, 23, 0.45);
+      pointer-events: none;
+    }
+
+    .cal-cell.clickable {
+      cursor: pointer;
+    }
+
+    .cal-cell.clickable:hover {
+      background: #1a2335;
+    }
+
+    .cal-cell.has-event {
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.08), rgba(22, 30, 46, 0.65));
+    }
+
+    .cal-cell.has-event.ref-only {
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.09), rgba(22, 30, 46, 0.55));
+    }
+
+    .cal-cell.today {
+      box-shadow: inset 0 0 0 1.5px var(--gold);
+    }
+
+    .cal-cell.selected {
+      box-shadow: inset 0 0 0 2px var(--accent);
+      background: #1b2842;
+    }
+
+    .cal-day-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .cal-day-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .cal-cell.sun .cal-day-num { color: #f87171; }
+    .cal-cell.sat .cal-day-num { color: #60a5fa; }
+
+    .cal-count {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .cal-count.ref {
+      background: var(--purple-soft);
+      color: #c4b5fd;
+      border-color: rgba(139, 92, 246, 0.35);
+    }
+
+    .cal-event-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cal-event-badge.today-badge {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .cal-event-badge.ref-badge {
+      background: rgba(139, 92, 246, 0.18);
+      color: #c4b5fd;
+      border-color: rgba(139, 92, 246, 0.35);
+    }
+
+    .cal-event-title {
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .cal-stock-dots {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+
+    .stock-mini-tag {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #94a3b8;
+    }
+    .stock-mini-tag.dante {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+    }
+
+    .cal-empty-month {
+      padding: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border-soft);
+      background: rgba(11, 15, 23, 0.35);
+    }
+
+    /* All Stocks Quick Section */
+    .section-card {
+      margin-top: 22px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .sort-select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Stock Card Grid */
+    .stock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .stock-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      text-align: left;
+    }
+
+    .stock-card:hover {
+      transform: translateY(-2px);
+      background: var(--bg-card-hover);
+      border-color: rgba(59, 130, 246, 0.55);
+    }
+
+    .stock-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stock-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .stock-code-line {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .badge-dante {
+      background: var(--gold-soft);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .badge-yeok {
+      background: var(--accent-soft);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+    .badge-odori {
+      background: var(--cyan-soft);
+      color: #67e8f9;
+      border: 1px solid rgba(6, 182, 212, 0.35);
+    }
+    .badge-force {
+      background: var(--purple-soft);
+      color: #c4b5fd;
+      border: 1px solid rgba(139, 92, 246, 0.38);
+    }
+    .badge-verified {
+      background: var(--green-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .badge-ref {
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .badge-pos {
+      background: var(--green-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .badge-neu {
+      background: rgba(148, 163, 184, 0.15);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+    .badge-warn {
+      background: var(--red-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .metrics-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 8px;
+      border-radius: 9px;
+      background: rgba(11, 15, 23, 0.55);
+      border: 1px solid var(--border-soft);
+    }
+
+    .metric-item .m-label {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .metric-item .m-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .up { color: #34d399; }
+    .down { color: #f87171; }
+    .flat { color: #cbd5e1; }
+
+    .stock-news-tag {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-soft);
+    }
+
+    /* Modals / Slide Overlays */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 13, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .overlay.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 1080px;
+      max-height: 92vh;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalIn 0.16s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: #0f1522;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-subtitle {
+      font-size: 12.5px;
+      color: var(--text-dim);
+    }
+
+    .modal-body {
+      padding: 18px 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .event-box {
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .event-summary {
+      font-size: 13.5px;
+      color: #e2e8f0;
+      margin: 0;
+    }
+
+    .commentary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .commentary-card {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: rgba(11, 15, 23, 0.52);
+      font-size: 12.5px;
+    }
+
+    .commentary-card h4 {
+      margin: 0 0 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+
+    .commentary-card.dante-card h4 {
+      color: #fcd34d;
+    }
+
+    .commentary-card p {
+      margin: 0;
+      color: #cbd5e1;
+      line-height: 1.52;
+      word-break: keep-all;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Detail 5 Sections */
+    .detail-section {
+      border-radius: 13px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 15px 17px;
+    }
+
+    .detail-sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .detail-sec-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-tag {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: #93c5fd;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .info-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-block {
+      background: rgba(11, 15, 23, 0.5);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .info-block h5 {
+      margin: 0 0 5px;
+      font-size: 11.5px;
+      color: var(--text-dim);
+      font-weight: 700;
+    }
+
+    .info-block p {
+      margin: 0;
+      font-size: 13px;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    /* Supply Table + CSS Bars */
+    .supply-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .data-table th, .data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: left;
+    }
+
+    .data-table th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 11.5px;
+      background: rgba(11, 15, 23, 0.45);
+    }
+
+    .data-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr) 82px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .bar-track {
+      height: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .bar-pos { background: linear-gradient(90deg, #059669, #34d399); }
+    .bar-neg { background: linear-gradient(90deg, #dc2626, #f87171); }
+    .bar-fx { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+    .bar-inst { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+
+    /* Checklist Table */
+    .check-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .check-need {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.32);
+    }
+    .check-ok {
+      background: var(--green-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .check-mix {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+    }
+
+    /* Price Strategy Cards */
+    .strategy-card {
+      border-radius: 11px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .strategy-card.buy { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.06); }
+    .strategy-card.sell { border-color: rgba(59, 130, 246, 0.45); background: rgba(59, 130, 246, 0.06); }
+    .strategy-card.stop { border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.06); }
+
+    .strategy-title {
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .strategy-card.buy .strategy-title { color: #6ee7b7; }
+    .strategy-card.sell .strategy-title { color: #93c5fd; }
+    .strategy-card.stop .strategy-title { color: #fca5a5; }
+
+    .strategy-main {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .strategy-list {
+      margin: 2px 0 0;
+      padding-left: 16px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    .notice-banner {
+      font-size: 12px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+      background: rgba(245, 158, 11, 0.08);
+      color: #fde68a;
+      margin-top: 10px;
+    }
+    .notice-banner.verified {
+      background: rgba(16, 185, 129, 0.09);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+    }
+
+    .chart-analysis-box {
+      margin-bottom: 14px;
+      padding: 13px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.62);
+    }
+    .chart-analysis-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .chart-analysis-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .chart-analysis-status {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      padding: 14px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed var(--border);
+      text-align: center;
+      line-height: 1.5;
+    }
+    .chart-analysis-status.loading {
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.4);
+      background: rgba(59, 130, 246, 0.07);
+    }
+    .chart-png-wrap {
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: #0b0f17;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .chart-png-wrap img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+    }
+    .naver-chart-box {
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.58);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .naver-chart-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .naver-chart-tabs {
+      display: inline-flex;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+    }
+    .chart-tab-btn {
+      padding: 5px 12px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chart-tab-btn:hover { color: var(--text); }
+    .chart-tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .naver-chart-frame {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      min-height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .naver-chart-frame img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .naver-chart-error {
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      padding: 28px 16px;
+      line-height: 1.5;
+    }
+    .chart-price-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cp-item {
+      border-radius: 9px;
+      padding: 8px 10px;
+      border: 1px solid var(--border-soft);
+      background: rgba(11, 15, 23, 0.72);
+    }
+    .cp-item.buy { border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.08); }
+    .cp-item.stop { border-color: rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.08); }
+    .cp-item.t1, .cp-item.t2, .cp-item.t3 { border-color: rgba(59, 130, 246, 0.35); background: rgba(59, 130, 246, 0.07); }
+    .cp-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-dim);
+      margin-bottom: 3px;
+    }
+    .cp-item.buy .cp-label { color: #6ee7b7; }
+    .cp-item.stop .cp-label { color: #fca5a5; }
+    .cp-item.t1 .cp-label, .cp-item.t2 .cp-label, .cp-item.t3 .cp-label { color: #93c5fd; }
+    .cp-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+    .sr-inline-note {
+      font-size: 12px;
+      color: #cbd5e1;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 10px;
+    }
+    @media (max-width: 980px) {
+      .chart-price-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .naver-chart-frame { min-height: 210px; padding: 8px; }
+    }
+    .chart-reading-card {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(22, 30, 46, 0.72);
+      border: 1px solid var(--border-soft);
+      font-size: 12.5px;
+      color: #e2e8f0;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+    .chart-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 300;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 13px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      background: rgba(11, 15, 23, 0.35);
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .supply-layout { grid-template-columns: 1fr; }
+      .info-grid-3 { grid-template-columns: 1fr; }
+      .cal-cell { min-height: 92px; padding: 6px; }
+    }
+    @media (max-width: 720px) {
+      .app { padding: 12px 12px 36px; }
+      .commentary-grid, .info-grid-2 { grid-template-columns: 1fr; }
+      .cal-event-title { display: none; }
+      .cal-stock-dots { display: none; }
+      .cal-cell { min-height: 66px; align-items: flex-start; }
+      .modal { max-height: 95vh; border-radius: 14px; }
+      .modal-body { padding: 14px; }
+      .bar-row { grid-template-columns: 62px minmax(0, 1fr) 70px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">S2</div>
+        <div>
+          <h1>종목검색기 v2</h1>
+          <div class="brand-sub">
+            <span><span class="pill-dot"></span>오늘(PC): <strong id="pcTodayLabel">-</strong></span>
+            <span>·</span>
+            <span>수급 기준: <strong id="dataDateLabel">2026.11.16~12.11 실데이터</strong></span>
+            <span>·</span>
+            <span>방송 반영: <strong id="broadcastDateLabel">2026.12.17</strong></span>
+            <span>·</span>
+            <span id="priceNoticeLabel">디케이티(290550) 12/17 실종가 29,550원</span>
+            <span>·</span>
+            <span id="updatedAtLabel">최종 갱신: 기본 내장</span>
+            <span class="status-badge" id="refreshStatusBadge">대기 중</span>
+            <span class="status-badge" id="autoRefreshTimer" title="5분 주기 자동 갱신 카운트다운">자동 05:00</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="btnRefreshAuto" title="최신 data/latest_data.json 다시 불러오기 (실패 시 latest_data.json·내장값 유지)">
+          ↻ 지금 갱신
+        </button>
+        <label class="btn" for="jsonFileInput" title="file:// 환경에서 CORS 없이 수동으로 JSON 파일 불러오기">
+          📂 수동 JSON 불러오기
+        </label>
+        <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none" />
+        <button type="button" class="btn btn-ghost" id="btnJumpToday">
+          오늘 이동
+        </button>
+      </div>
+    </header>
+
+    <!-- Broadcast Reference Links -->
+    <div class="ref-strip">
+      <span class="ref-label">참고 방송 (삼프로TV · 단테):</span>
+      <a class="ref-link" href="http://www.youtube.com/watch?v=UZ727ot3NwE" target="_blank" rel="noopener noreferrer">▶ 12/17 오전전체</a>
+      <a class="ref-link" href="http://www.youtube.com/watch?v=dlCU2b70lMo" target="_blank" rel="noopener noreferrer">▶ 12/17 단테사단</a>
+      <a class="ref-link" href="https://www.youtube.com/watch?v=08GTkpaEkM0" target="_blank" rel="noopener noreferrer">▶ 12/16 2시 마켓워치</a>
+      <a class="ref-link" href="https://www.youtube.com/watch?v=8-xwkjj7u7I" target="_blank" rel="noopener noreferrer">▶ 12/16 아침N투자</a>
+      <a class="ref-link" href="https://www.youtube.com/watch?v=aYj1RJd-0-o" target="_blank" rel="noopener noreferrer">▶ 12/15 오후방송</a>
+      <a class="ref-link" href="http://www.youtube.com/watch?v=JTB2a1NKq8s" target="_blank" rel="noopener noreferrer">▶ 12/17 주식재이 장전</a>
+      <span style="margin-left:auto;font-size:11.5px;color:#93c5fd;">
+        실차트(네이버 금융 공식 캔들 차트)는 별도 설치 없이 바로 열리며, 20일 수급·매물대 자동 재계산은 <code>latest_data.json</code> 업데이트 또는 Google Colab/채팅 갱신을 활용하세요.
+      </span>
+    </div>
+
+    <!-- KPI Summary -->
+    <section class="kpi-grid" aria-label="핵심 지표 요약">
+      <div class="kpi-card">
+        <div class="kpi-label">수록 종목 (20일 수급 실데이터)</div>
+        <div class="kpi-value" id="kpiTotalStocks">12종목</div>
+        <div class="kpi-sub">수급강도 1위: <span id="kpiTopStock">디케이티 (3.469%)</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">⭐ 단테추천 / 역매공파</div>
+        <div class="kpi-value" id="kpiDanteYeok">3 / 7</div>
+        <div class="kpi-sub">112·224선 돌파/눌림 관심군</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">오돌이 / 세력추정(장기보유)</div>
+        <div class="kpi-value" id="kpiOdoriForce">5 / 0</div>
+        <div class="kpi-sub">20일 수급 매집 + 실차트 확인 대상</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">등록 일정 (현재 월)</div>
+        <div class="kpi-value" id="kpiMonthEvents">11건</div>
+        <div class="kpi-sub" id="kpiMonthEventsSub">날짜 클릭 시 추천종목 창 오픈</div>
+      </div>
+    </section>
+
+    <!-- Calendar Toolbar -->
+    <div class="toolbar">
+      <div class="month-nav">
+        <button type="button" class="btn btn-sm" id="btnPrevMonth" aria-label="이전 달">◀ 이전 달</button>
+        <div class="month-title" id="monthTitle">2026년 12월</div>
+        <button type="button" class="btn btn-sm" id="btnNextMonth" aria-label="다음 달">다음 달 ▶</button>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input type="text" id="globalSearch" placeholder="종목명, 종목코드, 섹터 검색 (예: 디케이티, 290550)" />
+        <button type="button" class="search-clear" id="btnClearSearch" aria-label="검색어 지우기">✕</button>
+      </div>
+
+      <div class="chip-row" id="globalFilterChips">
+        <button type="button" class="chip active" data-filter="all">전체</button>
+        <button type="button" class="chip chip-cyan" data-filter="odori">오돌이</button>
+        <button type="button" class="chip" data-filter="yeok">역매공파</button>
+        <button type="button" class="chip chip-purple" data-filter="force">세력추정(장기보유)</button>
+        <button type="button" class="chip chip-gold" data-filter="dante">⭐ 단테추천</button>
+      </div>
+    </div>
+
+    <!-- Search Result Bar -->
+    <div class="search-results-bar" id="searchResultsBar">
+      <div class="search-results-header">
+        <span id="searchResultsCount">검색 결과</span>
+        <button type="button" class="btn btn-sm btn-ghost" id="btnCloseSearchBar">닫기</button>
+      </div>
+      <div class="stock-grid" id="searchResultsGrid"></div>
+    </div>
+
+    <!-- Calendar -->
+    <section class="calendar-wrap" aria-label="증시 일정 달력">
+      <div class="cal-weekdays">
+        <div class="cal-weekday sun">일</div>
+        <div class="cal-weekday">월</div>
+        <div class="cal-weekday">화</div>
+        <div class="cal-weekday">수</div>
+        <div class="cal-weekday">목</div>
+        <div class="cal-weekday">금</div>
+        <div class="cal-weekday sat">토</div>
+      </div>
+      <div class="cal-grid" id="calendarGrid"></div>
+      <div class="cal-empty-month" id="calendarMonthNote" style="display:none;"></div>
+    </section>
+
+    <!-- All Stocks Browser -->
+    <section class="section-card" aria-label="전체 수급 관심 종목">
+      <div class="section-head">
+        <h2>전체 수급 관심 종목 (<span id="allListCount">12</span>)</h2>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <label for="sortSelect" style="font-size:12px;color:var(--text-dim);">정렬:</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="rank">수급강도 순위순</option>
+            <option value="intensity">수급강도 높은순</option>
+            <option value="ret20">20일 등락률 높은순</option>
+            <option value="fxChg">외인지분 변화 큰순</option>
+            <option value="fxRatio">외인지분율 높은순</option>
+          </select>
+        </div>
+      </div>
+      <div class="stock-grid" id="allStocksGrid"></div>
+    </section>
+
+    <p class="footer-note">
+      본 도구는 업로드된 <code>수급검색_20261211.xlsx</code> 20영업일 실데이터 및 방송 참고 내용을 정리한 개인 분석용 화면입니다.
+      디케이티(290550) 외 종목의 가격 구간은 로컬 <code>pykrx</code> 갱신 전 참고용이며, 투자 결정 및 손익 책임은 본인에게 있습니다.
+    </p>
+  </div>
+
+  <!-- Date Event Modal (추천종목 창) -->
+  <div class="overlay" id="dateModalOverlay" role="dialog" aria-modal="true" aria-labelledby="dateModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h3 class="modal-title" id="dateModalTitle">날짜별 추천종목</h3>
+          <div class="modal-subtitle" id="dateModalSubtitle"></div>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnCloseDateModal">닫기 (ESC)</button>
+      </div>
+      <div class="modal-body">
+        <div class="event-box" id="eventDetailBox"></div>
+
+        <div class="filter-bar">
+          <div class="chip-row" id="modalFilterChips">
+            <button type="button" class="chip active" data-filter="all">전체</button>
+            <button type="button" class="chip chip-cyan" data-filter="odori">오돌이</button>
+            <button type="button" class="chip" data-filter="yeok">역매공파</button>
+            <button type="button" class="chip chip-purple" data-filter="force">세력추정(장기보유)</button>
+            <button type="button" class="chip chip-gold" data-filter="dante">⭐ 단테추천</button>
+          </div>
+          <div style="font-size:12px;color:var(--text-dim);">
+            카드를 클릭하면 <strong>종목 상세 분석 창</strong>이 열립니다.
+          </div>
+        </div>
+
+        <div class="stock-grid" id="dateStocksGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stock Detail Modal (종목 상세 분석 창) -->
+  <div class="overlay" id="detailModalOverlay" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h3 class="modal-title" id="detailModalTitle">종목 상세 분석</h3>
+          <div class="modal-subtitle" id="detailModalSubtitle"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="btnBackToDate" style="display:none;">← 날짜 추천종목으로</button>
+          <button type="button" class="btn btn-sm" id="btnCloseDetailModal">닫기 (ESC)</button>
+        </div>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. REAL BASE DATA (Preserved verbatim from 종목검색기 (2).html)
+    // =========================================================================
+    const BASE_STOCKS = {
+      "290550": {
+        samproView: "AI 인프라·디바이스(AI 안경 등) 및 CES 2027 모멘텀으로 IT 부품 섹터 내 실적·수급 우위주 선별 전략 강조.",
+        danteView: "정규방송 관점: 차트 분석은 손절가 찾기부터. 역매공파 자리에서 112선 종가 이탈을 손절 기준으로 잡고, 돌파 후 거래량 감소 눌림만 대응.",
+        code: "290550", name: "디케이티", market: "KOSDAQ", rank: 1,
+        mcap: 6110, ret20: 12.73, fxRatio: 6.84, fxChg: 3.09,
+        fxBuy: 178.5, instBuy: 33.5, pension: 5.7, trust: 73.8, retail: -207.3,
+        intensity: 3.469, avgVal: 263,
+        sector: "반도체·IT부품(AI/디바이스)", tech: "단테추천",
+        newsTag: "12/10 AI 안경 출시·12/17 마이크론 실적·CES 2027",
+        basePrice: 29550,
+        entry: "28,950 ~ 29,550원 (12/17 종가 29,550원·전일종가 28,950원 기준)",
+        stop: "27,950원 (12/17 저가 28,050원 이탈)",
+        target: "31,000원(1차) / 34,500원(2차) / 38,250원(52주 고점)",
+        pattern: "yeok"
+      },
+      "121600": {
+        samproView: "12/16 방송 핵심: 2차전지(ESS·전고체·중국산 규제 반사이익) 중 장기 저점 매집이 들어오는 소재주 주목.",
+        danteView: "정규방송 관점: 하락 추격 금지. 오돌이(낙폭과대 바닥) 자리에서 기준봉 저가 손절선을 먼저 두고 5일선 회복 반등 파동 확인.",
+        code: "121600", name: "나노신소재", market: "KOSDAQ", rank: 2,
+        mcap: 8743, ret20: -4.04, fxRatio: 6.22, fxChg: 0.92,
+        fxBuy: 38.2, instBuy: 245.3, pension: -7.4, trust: 193.3, retail: -279.1,
+        intensity: 3.243, avgVal: 132,
+        sector: "2차전지 소재(CNT 도전재)", tech: "오돌이",
+        newsTag: "12/16 삼프로TV 2차전지(ESS·규제 반사이익)",
+        basePrice: 71500,
+        entry: "69,500 ~ 71,800원",
+        stop: "66,800원 (기준봉 저가 이탈)",
+        target: "74,000원(+3% 부분익절) / 81,500원(33·224선)",
+        pattern: "odori"
+      },
+      "322000": {
+        samproView: "AI 데이터센터 전력 부족에 따른 전력·신재생·에너지 인프라 확대 기조와 연기금 수급 유입 종목 선호.",
+        danteView: "정규방송 관점: 바닥 공구리 다지기 이후 매집봉이 나온 역매공파 패턴. 112선 이탈 손절가를 확정하고 눌림 시 분할 접근.",
+        code: "322000", name: "HD현대에너지솔루션", market: "KOSPI", rank: 3,
+        mcap: 9598, ret20: 6.06, fxRatio: 9.07, fxChg: 1.11,
+        fxBuy: 67.4, instBuy: 117.3, pension: 217.3, trust: -82.3, retail: -162.6,
+        intensity: 1.924, avgVal: 114,
+        sector: "신재생·전력/에너지", tech: "역매공파",
+        newsTag: "AI 데이터센터 전력·에너지 수요 모멘텀",
+        basePrice: 28600,
+        entry: "27,900 ~ 28,800원",
+        stop: "26,800원 (112선 종가 이탈)",
+        target: "32,500원(1차) / 36,000원(224선)",
+        pattern: "yeok"
+      },
+      "096530": {
+        samproView: "12/14 코스닥 바이오 ETF 강세 이후 내년 1월 JP모건 헬스케어 컨퍼런스를 겨냥한 실적·외인 지분율 상승 바이오주 선별.",
+        danteView: "정규방송 관점: 20·60일선 안착 후 112선 돌파를 앞둔 공구리 초입. 추격 대신 지지선 확인 후 손익비 좋은 자리에서만 진입.",
+        code: "096530", name: "씨젠", market: "KOSDAQ", rank: 4,
+        mcap: 11754, ret20: 2.03, fxRatio: 25.73, fxChg: 1.72,
+        fxBuy: 138.1, instBuy: 58.0, pension: -14.2, trust: 5.6, retail: -199.0,
+        intensity: 1.668, avgVal: 75,
+        sector: "바이오·진단", tech: "단테추천",
+        newsTag: "12/14 코스닥 바이오 ETF 강세·JP모건 헬스케어(1월)",
+        basePrice: 22900,
+        entry: "22,300 ~ 23,000원",
+        stop: "21,400원 (112선 이탈)",
+        target: "25,800원(1차) / 28,200원(224선)",
+        pattern: "yeok"
+      },
+      "328130": {
+        samproView: "바이오 ETF 강세와 AI 의료 테마가 맞물리며 코스닥 거래대금이 실리는 성장주 중심으로 연초 모멘텀 기대.",
+        danteView: "정규방송 관점: 돌파 후 거래량이 줄어드는 눌림목이 역매공파 핵심 타점. 112선 종가 이탈 시 원칙 손절.",
+        code: "328130", name: "루닛", market: "KOSDAQ", rank: 5,
+        mcap: 12338, ret20: 10.32, fxRatio: 7.94, fxChg: 1.97,
+        fxBuy: 55.7, instBuy: 117.9, pension: 103.0, trust: 38.1, retail: -167.7,
+        intensity: 1.407, avgVal: 309,
+        sector: "AI 의료·바이오", tech: "역매공파",
+        newsTag: "바이오 ETF 강세·1월 JP모건 헬스케어 기대",
+        basePrice: 43200,
+        entry: "42,000 ~ 43,500원",
+        stop: "40,300원 (112선 이탈)",
+        target: "48,500원(1차) / 53,000원(224선)",
+        pattern: "yeok"
+      },
+      "352820": {
+        samproView: "연말 지수 변동성 속에서도 실적과 기관·연기금 수급이 집중되는 엔터 대형주에 선별적 관심 유지.",
+        danteView: "정규방송 관점: 단기 20일 상승폭(+13%)이 있어 급등 추격보다 112선 부근 눌림 지지와 손절선 확인 후 대응.",
+        code: "352820", name: "하이브", market: "KOSPI", rank: 6,
+        mcap: 75868, ret20: 13.04, fxRatio: 18.50, fxChg: 0.16,
+        fxBuy: 69.8, instBuy: 924.5, pension: 588.8, trust: 252.3, retail: -974.8,
+        intensity: 1.311, avgVal: 551,
+        sector: "엔터·미디어", tech: "역매공파",
+        newsTag: "중국 한한령 해제 기대감·연말 기관 수급",
+        basePrice: 183500,
+        entry: "178,000 ~ 184,000원",
+        stop: "172,000원 (112선 이탈)",
+        target: "205,000원(1차) / 222,000원(224선)",
+        pattern: "yeok"
+      },
+      "373220": {
+        samproView: "12/16 방송 핵심: 2차전지 대형주는 중국산 규제 반사이익과 ESS 수주 모멘텀을 하방 지지력으로 활용하며 분할 관찰.",
+        danteView: "정규방송 관점: 장기 이평선 하단 오돌이 구간. 바닥 저가 이탈 여부를 손절 기준으로 삼고 거래량 유입 양봉을 기다려 대응.",
+        code: "373220", name: "LG에너지솔루션", market: "KOSPI", rank: 11,
+        mcap: 772200, ret20: 1.69, fxRatio: 5.53, fxChg: 0.11,
+        fxBuy: 354.6, instBuy: 4745.4, pension: 197.6, trust: 89.3, retail: -560.9,
+        intensity: 0.660, avgVal: 2133,
+        sector: "2차전지 대형주(ESS·배터리)", tech: "오돌이",
+        newsTag: "12/16 삼프로TV 2차전지·12/28 배당/연말 수급",
+        basePrice: 332000,
+        entry: "326,000 ~ 333,000원",
+        stop: "315,000원 (기준 저가)",
+        target: "345,000원(+3~4%) / 375,000원(224선)",
+        pattern: "odori"
+      },
+      "003670": {
+        samproView: "북미 배터리 공급망 재편에 따른 양극재·음극재 대표 소재주의 연말 리밸런싱 수급 유입 주목.",
+        danteView: "정규방송 관점: 저점 높이기 파동이 진행 중인 오돌이 자리. 기준봉 저가 손절선을 짧게 잡고 반등 목표치(+3~4% 등) 분할 익절.",
+        code: "003670", name: "포스코퓨처엠", market: "KOSPI", rank: 14,
+        mcap: 160993, ret20: 4.50, fxRatio: 9.69, fxChg: 0.55,
+        fxBuy: 672.6, instBuy: 244.3, pension: 302.8, trust: 188.7, retail: -894.8,
+        intensity: 0.570, avgVal: 472,
+        sector: "2차전지 소재(양극재·음극재)", tech: "오돌이",
+        newsTag: "12/16 삼프로TV 2차전지 전략·연말 수급 리밸런싱",
+        basePrice: 208000,
+        entry: "202,000 ~ 209,000원",
+        stop: "194,000원 (기준봉 저가)",
+        target: "216,000원(+3~4%) / 238,000원(224선)",
+        pattern: "odori"
+      },
+      "068270": {
+        samproView: "연말 배당·양도세 회피 변동성 장세에서 외국인이 강하게 사 모으는 대형 바이오 방어주 선호.",
+        danteView: "정규방송 관점: 과열 없는 공구리 완성형 역매공파 자리. 112선 이탈 전까지 스윙 관점으로 보유하고 224선 저항에서 분할 대응.",
+        code: "068270", name: "셀트리온", market: "KOSPI", rank: 16,
+        mcap: 504881, ret20: 1.64, fxRatio: 26.33, fxChg: 0.64,
+        fxBuy: 2618.1, instBuy: 147.4, pension: 440.7, trust: -40.1, retail: -2721.1,
+        intensity: 0.548, avgVal: 1044,
+        sector: "바이오 대형주", tech: "단테추천",
+        newsTag: "12/14 바이오 강세·12/28 배당기준일·1월 JP모건",
+        basePrice: 234500,
+        entry: "229,000 ~ 235,000원",
+        stop: "222,000원 (112선 이탈)",
+        target: "256,000원(1차) / 278,000원(224선)",
+        pattern: "yeok"
+      },
+      "066570": {
+        samproView: "12/16 방송 핵심: AI 데이터센터 냉각공조(HVAC) 및 전장 모멘텀과 CES 2027 기대감이 겹치는 핵심 대형주.",
+        danteView: "정규방송 관점: 연기금 수급이 받쳐주는 역매공파 돌파·눌림 자리. 112선을 손절 기준으로 잡고 224선 방향 스윙 접근.",
+        code: "066570", name: "LG전자", market: "KOSPI", rank: 21,
+        mcap: 237323, ret20: 7.45, fxRatio: 29.48, fxChg: 0.25,
+        fxBuy: 357.7, instBuy: 726.4, pension: 1474.0, trust: -761.7, retail: -1026.8,
+        intensity: 0.457, avgVal: 1105,
+        sector: "AI 가전·냉각공조(HVAC)·전장", tech: "역매공파",
+        newsTag: "12/16 삼프로TV 냉각공조·1/6 CES 2027",
+        basePrice: 145500,
+        entry: "141,500 ~ 146,000원",
+        stop: "136,500원 (112선 이탈)",
+        target: "160,000원(1차) / 176,000원(224선)",
+        pattern: "yeok"
+      },
+      "036810": {
+        samproView: "12/17 마이크론 실적 발표를 전후한 반도체 소부장 저점 확인 및 업황 턴어라운드 여부 점검.",
+        danteView: "정규방송 관점: 실적 이벤트 직전 변동성 유의. 오돌이 바닥 구간에서 거래량이 실린 반등 양봉 확인 후 짧게 진입.",
+        code: "036810", name: "에프에스티", market: "KOSDAQ", rank: 19,
+        mcap: 5564, ret20: 1.78, fxRatio: 8.72, fxChg: 0.67,
+        fxBuy: 12.0, instBuy: 15.4, pension: -1.7, trust: -56.6, retail: -26.7,
+        intensity: 0.493, avgVal: 39,
+        sector: "반도체 장비·EUV 펠리클", tech: "오돌이",
+        newsTag: "12/17 마이크론 실적 발표·반도체 저점 확인",
+        basePrice: 24900,
+        entry: "24,200 ~ 25,000원",
+        stop: "23,300원 (기준 저가)",
+        target: "26,000원(+3~4%) / 29,200원(224선)",
+        pattern: "odori"
+      },
+      "247540": {
+        samproView: "코스닥 2차전지 순환매 가능성은 열려 있으나 연말 양도세 회피 매물 및 투신 매도세 소화 과정 체크.",
+        danteView: "정규방송 관점: 수급이 엇갈릴 때는 관망 우선. 기준 저가 지지와 5일선 회복이 확인될 때만 오돌이 단기 타점 접근.",
+        code: "247540", name: "에코프로비엠", market: "KOSDAQ", rank: 28,
+        mcap: 100513, ret20: 2.75, fxRatio: 14.59, fxChg: 1.07,
+        fxBuy: 44.3, instBuy: 142.4, pension: 48.1, trust: -189.4, retail: -190.4,
+        intensity: 0.186, avgVal: 354,
+        sector: "2차전지 양극재", tech: "오돌이",
+        newsTag: "12/16 삼프로TV 2차전지 반등 전략",
+        basePrice: 102800,
+        entry: "100,000 ~ 103,500원",
+        stop: "96,500원 (기준 저가)",
+        target: "107,000원(+3~4%) / 121,000원(224선)",
+        pattern: "odori"
+      }
+    };
+
+    const BASE_EVENTS = {
+      "2026-12-10": { badge: "거시·수급 분수령", title: "FOMC 금리·점도표 / 美 CPI / 국내 동시만기 / AI 안경 출시", summary: "금리·물가·동시만기가 하루에 겹치는 최대 변동성 구간. 삼성·구글 AI 안경 정식 출시로 AI 디바이스·부품 테마 주목.", sampro: "거시 변수 소화 직후 실적·수급이 뒷받침되는 AI·반도체 부품 및 대형 방어주 분할 접근 전략.", stocks: ["290550", "066570", "036810", "068270"] },
+      "2026-12-11": { badge: "지수 리밸런싱", title: "코스피200·코스닥150 정기변경 적용 (수급기준일)", summary: "업로드하신 수급검색_20261211.xlsx의 20영업일 기준 마감일. 패시브 자금 이동 및 외인·기관 매집 상위 종목 확정.", sampro: "단기 지수 왜곡을 소화한 뒤 연기금·외인 지분율이 동시에 올라간 종목에 집중.", stocks: ["290550", "121600", "322000", "096530", "328130", "352820"] },
+      "2026-12-14": { badge: "테마·ETF 강세", title: "코스닥 바이오 ETF 강세 · G20 정상회의(14~15일)", summary: "코스닥 반등과 함께 바이오 ETF 최대 9%대 상승 기록. 내년 1월 JP모건 헬스케어 컨퍼런스 선반영 흐름 시작.", sampro: "수급이 비어 있지 않고 외인 지분율이 늘어난 바이오·헬스케어 대표주 선별.", dante: "단테 정규방송(12/14): 차트 분석은 손절가 찾기부터. 급등 추격보다 지지선·손절가 명확한 종목 선별.", stocks: ["096530", "328130", "068270"] },
+      "2026-12-15": { badge: "삼프로TV 12/15", title: "[삼프로TV 12/15] 외국인 3조 순매도·EWY 분배락·단단기 금리 역전 · 코스닥 순환매", summary: "12/15 방송(김장열·이권희·이화진·이지환 등): EWY 분배락 현금 매도, 장단기 금리 역전 이슈, 코스피 수급 공백 속 코스닥 순환매·2차전지·바이오·로봇 논의.", sampro: "삼프로TV(12/15) 핵심: 지수 추격보다 순환매·종목 장세 대응, 마이크론 실적·연말 수급 확인 및 손절/비중 관리 강조. (영상: https://www.youtube.com/watch?v=aYj1RJd-0-o )", stocks: ["121600", "373220", "003670", "247540", "096530", "328130"] },
+      "2026-12-16": { badge: "삼프로TV+단테", title: "삼프로TV: 반도체·냉각공조·2차전지 전략 · 단테 정규방송 관점", summary: "AI 인프라용 냉각공조(HVAC) 및 전력설비, 2차전지(ESS·전고체·중국 규제 반사이익) 전략 제시.", sampro: "삼프로TV(12/16 마켓워치·아침N투자) 핵심: AI 2부(에이전트·로봇·전력·냉각공조)와 2차전지·코스닥 순환매 강조. (영상: https://www.youtube.com/watch?v=08GTkpaEkM0 / https://www.youtube.com/watch?v=8-xwkjj7u7I )", dante: "단테 정규방송 관점: 장중 휘둘림을 피하려면 진입 전 손절가부터 확정하고 오돌이·역매공파 자리만 대응.", stocks: ["121600", "373220", "003670", "247540", "066570", "322000"] },
+      "2026-12-17": { badge: "12/17 방송 반영", title: "[26.12.17 방송 반영] 미중 '반도체 협력' 뉴욕증시 반등 · 마이크론 실적 · 단테사단 장중/장전", summary: "오늘(12/17) 삼프로TV 오전 전체보기: 미중 '반도체 협력' 소식에 뉴욕증시 일제히 반등, AI·메모리주 랠리 재개 논의. 장 마감 후 마이크론 실적 및 ECB/BOE 금리 결정 점검.", sampro: "삼프로TV(12/17 오전방송): 미중 반도체 협력·뉴욕증시 반등과 AI·메모리주 흐름 반영. (영상: http://www.youtube.com/watch?v=UZ727ot3NwE )", dante: "단테사단(12/17): 주식바바 장중방송 '우리들만의 산타렐리 만들기' / 주식재이(송재이) 장전 브리핑 '미장 상승, 오늘 국장도 갑시다~' (영상: http://www.youtube.com/watch?v=dlCU2b70lMo / http://www.youtube.com/watch?v=JTB2a1NKq8s )", stocks: ["290550", "036810", "066570", "121600"] },
+      "2026-12-18": { badge: "수급 변동성", title: "일본은행(BOJ) 금리 결정 · 미국 네 마녀의 날", summary: "엔화·글로벌 금리 변수와 미국 선물·옵션 동시만기, 주요 지수 리밸런싱이 겹치는 날.", sampro: "만기 변동성으로 일시적 눌림이 나올 경우 수급강도 상위권 종목의 손절선 지켜보며 분할 대응.", stocks: ["322000", "068270", "373220", "352820"] },
+      "2026-12-24": { badge: "산타랠리 시작", title: "산타랠리 1일차 (미국장 조기 마감)", summary: "연말 마지막 5거래일~신년 2거래일 산타랠리 관찰 구간 진입. 거래량 감소 속 수급 우위주 압축.", sampro: "거래량 마르는 연말 장세에서는 외인·연기금 매집 흔적이 뚜렷한 종목이 유리.", stocks: ["290550", "352820", "066570", "068270"] },
+      "2026-12-28": { badge: "배당·세금 일정", title: "연말 배당 마지막 매수일 (기준일 12/31 종목)", summary: "12월 31일 결산배당 수령을 위한 마지막 매수일이자 대주주 양도세 회피 물량 마무리 구간.", sampro: "개인 매도세(대주주 회피 등)를 외인·기관이 받아내는 종목의 연초 반등 패턴 주목.", stocks: ["068270", "066570", "373220", "003670", "247540"] },
+      "2026-12-29": { badge: "배당락일", title: "배당락일 (배당 이후 연초 모멘텀 전환)", summary: "배당락 소화 후 시장 시선이 내년 1월 CES 2027 및 JP모건 헬스케어 컨퍼런스로 빠르게 이동.", sampro: "배당락 갭하락을 오돌이 단기 타점이나 역매공파 눌림 자리로 활용하는 전략 검토.", stocks: ["290550", "066570", "096530", "328130"] },
+      "2026-12-30": { badge: "2026 폐장", title: "국내 증시 마지막 거래일 · 1/6 CES 2027 D-7", summary: "2026년 정규장 마감(31일 휴장). 신년 1/4 첫 거래일과 1/6~9 CES 2027, 1월 바이오 컨퍼런스 대비.", sampro: "연초 시가 갭/수급 유입을 대비해 역매공파·오돌이 관심 종목 압축 완료.", stocks: ["290550", "066570", "121600", "328130", "096530"] },
+      // 2027년 1월 참고 일정 마커 (가짜 종목 수치 미포함)
+      "2027-01-06": { badge: "참고 일정 · CES", title: "CES 2027 개막 참고 (1/6~1/9)", summary: "12월 방송·리포트에서 언급된 AI 디바이스·냉각공조·전장 모멘텀 확인 구간입니다. 1월 수급 실데이터는 추후 JSON 갱신 시 반영하세요.", sampro: "기존 12월 일정 기준 참고 마커입니다. (가짜 1월 종목 수급 데이터 미포함)", refOnly: true, stocks: [] },
+      "2027-01-07": { badge: "참고 일정 · CES", title: "CES 2027 (2일차 참고)", summary: "AI 안경·디바이스 및 냉각공조(HVAC)·로봇 관련 발표 확인 구간. 1월 수급 업데이트 전까지 참고 마커로만 표시됩니다.", refOnly: true, stocks: [] },
+      "2027-01-08": { badge: "참고 일정 · CES", title: "CES 2027 (3일차 참고)", summary: "전장·AI 인프라 전시 진행 참고 마커입니다.", refOnly: true, stocks: [] },
+      "2027-01-09": { badge: "참고 일정 · CES", title: "CES 2027 폐막 참고", summary: "CES 2027 종료일 참고 마커입니다.", refOnly: true, stocks: [] },
+      "2027-01-11": { badge: "참고 일정 · 바이오", title: "JP모건 헬스케어 컨퍼런스 참고 (1월 중)", summary: "12월 방송·리포트에서 반복 언급된 1월 JP모건 헬스케어 컨퍼런스 참고 마커입니다. 실제 세부 발표 일정 및 1월 수급은 추후 JSON 갱신으로 반영하세요.", refOnly: true, stocks: [] }
+    };
+
+    const BASE_ANALYSIS = {
+      "290550": {
+        verified: true,
+        impact: "긍정",
+        stance: "상승 우위 (눌림 진입)",
+        upcomingNews: "12/17 마이크론 실적 발표(장 마감 후) · 1/6 CES 2027 AI 디바이스·전장 신제품 모멘텀",
+        supplySummary: "20일 수급강도 1위(3.469%). 외인(+178.5억)·기관(+33.5억)·투신(+73.8억) 동반 매수 vs 개인(-207.3억) 이탈. 외인지분 +3.09%p 급증으로 매집 신호 강함.",
+        marketMood: "AI 안경 출시 및 CES 기대감이 살아 있어 IT 부품 섹터 내 순환매 유입 유리. 단, 마이크론 실적 직후 단기 변동성 유의.",
+        outlook: "수급 1위 + 외인지분 급증이 뒷받침되므로 '상승 우위' 관점. 급등 추격보다는 112선 부근 눌림 시 분할 대응이 유리합니다.",
+        techPosition: "역매공파 돌파 후 눌림 체크 자리 (448>224>112 역배열에서 공구리 다진 뒤 파란점선+112선 돌파 시도)",
+        srNote: "2026-12-17 실제 주가 29,550원 기준 · 지지: 28,050원(12/17 저가) / 1차 저항: 31,000원 / 2차 저항: 34,500원 / 3차 저항: 38,250원(52주 고점)",
+        entry: "28,950 ~ 29,550원",
+        stop: "27,950원 (12/17 저가 28,050원 이탈)",
+        t1: "31,000원 (12/10~11 단기 매물대)",
+        t2: "34,500원 (12월 초 상단 매물대)",
+        t3: "38,250원 (52주 최고가 영역)"
+      },
+      "121600": {
+        verified: false,
+        impact: "중립",
+        stance: "바닥 반등 탐색 (오돌이 관찰)",
+        upcomingNews: "12/16 삼프로TV 2차전지(ESS·규제 반사이익) 전략 후속 흐름 및 연말 수급 변화",
+        supplySummary: "20일 수급강도 2위(3.243%). 기관(+245.3억)·투신(+193.3억)·외인(+38.2억) 순매수 vs 개인(-279.1억)·연기금(-7.4억). 주가 -4.04% 조정 속 저가 매집 성격.",
+        marketMood: "2차전지 섹터 전반의 변동성은 남아 있으나 ESS·전고체·규제 반사이익 내러티브로 저점 매수세가 유입되는 분위기.",
+        outlook: "하락 추격은 지양하고, 기준봉 저가 손절선을 먼저 확정한 뒤 5일선 회복 반등 파동을 확인하는 보수적 접근이 유리합니다.",
+        techPosition: "오돌이(낙폭과대 바닥) 자리 관찰 — 실차트에서 장기이평 하단 지지 및 기준봉 저가 확인 필요",
+        srNote: "참고 구간 (로컬 pykrx 실데이터 갱신 전) · 기준가: 71,500원 / 1차 목표: 74,000원 / 2차 목표: 81,500원",
+        entry: "69,500 ~ 71,800원",
+        stop: "66,800원 (기준봉 저가 이탈)",
+        t1: "74,000원 (+3% 부분익절)",
+        t2: "81,500원 (33·224선 저항 참고)",
+        t3: "실차트 확인 필요 (상단 매물대)"
+      },
+      "322000": {
+        verified: false,
+        impact: "긍정",
+        stance: "상승 우위 (눌림 분할)",
+        upcomingNews: "AI 데이터센터 전력·신재생 인프라 수요 확대 및 연말 연기금 수급 지속 여부",
+        supplySummary: "20일 수급강도 3위(1.924%). 외인(+67.4억)·기관(+117.3억)·연기금(+217.3억) 동반 매수 vs 투신(-82.3억)·개인(-162.6억). 외인지분 +1.11%p.",
+        marketMood: "전력·에너지 인프라 테마에 연기금의 꾸준한 매수세가 겹쳐 지수 변동성 대비 방어력이 기대되는 흐름.",
+        outlook: "눌림 시 분할 대응 관점을 유지하되, 투신 매도 물량 소화와 112선 지지 여부를 실차트에서 함께 확인해야 합니다.",
+        techPosition: "역매공파 바닥 공구리 다지기 이후 매집봉 패턴 참고 — 실차트 112·224선 위치 확인 필요",
+        srNote: "참고 구간 (로컬 pykrx 실데이터 갱신 전) · 기준가: 28,600원 / 1차 목표: 32,500원 / 2차 목표: 36,000원",
+        entry: "27,900 ~ 28,800원",
+        stop: "26,800원 (112선 종가 이탈)",
+        t1: "32,500원 (1차 저항 참고)",
+        t2: "36,000원 (224선 저항 참고)",
+        t3: "실차트 확인 필요 (장기 매물대)"
+      },
+      "096530": {
+        verified: false,
+        impact: "긍정",
+        stance: "단테추천 · 공구리 초입 관찰",
+        upcomingNews: "12/14 코스닥 바이오 ETF 강세 후속 · 내년 1월 JP모건 헬스케어 컨퍼런스 기대감",
+        supplySummary: "20일 수급강도 4위(1.668%). 외인(+138.1억)·기관(+58.0억)·투신(+5.6억) 순매수 vs 개인(-199.0억)·연기금(-14.2억). 외인지분 25.73%(+1.72%p).",
+        marketMood: "바이오 ETF 강세와 1월 컨퍼런스 모멘텀이 겹치며 외국인 보유 비중이 꾸준히 증가하는 우호적 분위기.",
+        outlook: "급등 추격 대신 지지선 확인 후 손익비가 유리한 눌림 구간에서 분할 접근하는 전략이 적합합니다.",
+        techPosition: "20·60일선 안착 후 112선 돌파를 앞둔 공구리 초입(역매공파) — 실차트 돌파 여부 확인 필요",
+        srNote: "참고 구간 (로컬 pykrx 실데이터 갱신 전) · 기준가: 22,900원 / 1차 목표: 25,800원 / 2차 목표: 28,200원",
+        entry: "22,300 ~ 23,000원",
+        stop: "21,400원 (112선 이탈)",
+        t1: "25,800원 (1차 저항 참고)",
+        t2: "28,200원 (224선 저항 참고)",
+        t3: "실차트 확인 필요 (상단 매물대)"
+      },
+      "328130": {
+        verified: false,
+        impact: "긍정",
+        stance: "역매공파 눌림목 대응",
+        upcomingNews: "바이오 ETF 강세 · AI 의료 테마 및 1월 JP모건 헬스케어 컨퍼런스 모멘텀",
+        supplySummary: "20일 수급강도 5위(1.407%). 외인(+55.7억)·기관(+117.9억)·연기금(+103.0억)·투신(+38.1억) 전 주체 매수 vs 개인(-167.7억). 외인지분 +1.97%p.",
+        marketMood: "코스닥 거래대금(일평균 309억)이 실리며 AI 의료 대표주로서 연초 기대감이 형성되는 국면.",
+        outlook: "20일 등락률이 +10.32% 올라와 있어 추격 매수보다 거래량이 줄어드는 눌림목 확인이 핵심입니다.",
+        techPosition: "역매공파 돌파 후 거래량 감소 눌림목 체크 — 실차트 112·224선 간격 확인 필요",
+        srNote: "참고 구간 (로컬 pykrx 실데이터 갱신 전) · 기준가: 43,200원 / 1차 목표: 48,500원 / 2차 목표: 53,000원",
+        entry: "42,000 ~ 43,500원",
+        stop: "40,300원 (112선 이탈)",
+        t1: "48,500원 (1차 저항 참고)",
+        t2: "53,000원 (224선 저항 참고)",
+        t3: "실차트 확인 필요 (상단 매물대)"
+      },
+      "352820": {
+        verified: false,
+        impact: "유의",
+        stance: "단기 상승 후 눌림 확인",
+        upcomingNews: "중국 한한령 해제 기대감 · 연말 기관·연기금 리밸런싱 수급",
+        supplySummary: "20일 수급강도 6위(1.311%). 외인(+69.8억)·기관(+924.5억)·연기금(+588.8억)·투신(+252.3억) 대규모 동반 매수 vs 개인(-974.8억).",
+        marketMood: "연말 변동성 속 기관·연기금 선호가 뚜렷하지만 20일 +13.04% 상승으로 단기 차익 매물 유의 구간.",
+        outlook: "추격보다 112선 부근 눌림 지지와 거래량 축소 여부를 확인한 뒤 진입하는 것이 손익비 측면에서 유리합니다.",
+        techPosition: "역매공파 자리 참고 — 20일 상승폭 확대 구간이므로 실차트 이격도·설거지봉 여부 확인 필요",
+        srNote: "참고 구간 (로컬 pykrx 실데이터 갱신 전) · 기준가: 183,500원 / 1차 목표: 205,000원 / 2차 목표: 222,000원",
+        entry: "178,000 ~ 184,000원",
+        stop: "172,000원 (112선 이탈)",
+        t1: "205,000원 (1차 저항 참고)",
+        t2: "222,000원 (224선 저항 참고)",
+        t3: "실차트 확인 필요 (상단 매물대)"
+      },
+      "373220": {
+        verified: false,
+        impact: "중립",
+        stance: "오돌이 저점 관찰 · 분할 대응",
+        upcomingNews: "12/16 삼프로TV 2차전지 전략(ESS·중국 규제 반사이익) · 12/28 연말 배당/수급 일정",
+        supplySummary: "20일 수급강도 11위(0.660%). 외인(+354.6억)·기관(+4,745.4억)·연기금(+197.6억)·투신(+89.3억) 매수 vs 개인(-560.9억). 일평균 거래대금 2,133억.",
+        marketMood: "대형주 특성상 탄력은 완만할 수 있으나, 기관 대량 매수와 규제 반사이익 이슈가 하방 지지력으로 작용하는 흐름.",
+        outlook: "거래량이 실리는 양봉이 나오기 전까지는 바닥 저가 이탈 여부를 먼저 체크하며 분할 관찰하는 전략이 적합합니다.",
+        techPosition: "장기 이평선 하단 오돌이 구간 — 실차트 거래량 유입 양봉 및 바닥 공구리 확인 필요",
+        srNote: "참고 구간 (로컬 pykrx 실데이터 갱신 전) · 기준가: 332,000원 / 1차 목표: 345,000원 / 2차 목표: 375,000원",
+        entry: "326,000 ~ 333,000원",
+        stop: "315,000원 (기준 저가)",
+        t1: "345,000원 (+3~4% 부분익절)",
+        t2: "375,000원 (224선 저항 참고)",
+        t3: "실차트 확인 필요 (장기 매물대)"
+      },
+      "003670": {
+        verified: false,
+        impact: "중립",
+        stance: "오돌이 반등 파동 대응",
+        upcomingNews: "12/16 삼프로TV 2차전지 전략 · 북미 공급망 재편 · 연말 리밸런싱 수급",
+        supplySummary: "20일 수급강도 14위(0.570%). 외인(+672.6억)·기관(+244.3억)·연기금(+302.8억)·투신(+188.7억) 전 주체 매수 vs 개인(-894.8억). 외인지분 +0.55%p.",
+        marketMood: "개인이 내놓은 연말 물량을 외국인과 기관·연기금이 고루 받아내는 구조로 섹터 내 상대적 안정감 확보.",
+        outlook: "기준봉 저가 손절선을 짧게 잡고 +3~4% 구간에서 분할 익절하며 추세 전환 여부를 확인하는 전략이 맞습니다.",
+        techPosition: "저점 높이기 파동 진행 중인 오돌이 자리 — 실차트 기준봉·장기이평 위치 확인 필요",
+        srNote: "참고 구간 (로컬 pykrx 실데이터 갱신 전) · 기준가: 208,000원 / 1차 목표: 216,000원 / 2차 목표: 238,000원",
+        entry: "202,000 ~ 209,000원",
+        stop: "194,000원 (기준봉 저가)",
+        t1: "216,000원 (+3~4% 부분익절)",
+        t2: "238,000원 (224선 저항 참고)",
+        t3: "실차트 확인 필요 (상단 매물대)"
+      },
+      "068270": {
+        verified: false,
+        impact: "긍정",
+        stance: "단테추천 · 스윙 관점 보유",
+        upcomingNews: "12/14 바이오 강세 · 12/28 배당 마지막 매수일 · 1월 JP모건 헬스케어",
+        supplySummary: "20일 수급강도 16위(0.548%). 외인(+2,618.1억)·기관(+147.4억)·연기금(+440.7억) 매수 vs 투신(-40.1억)·개인(-2,721.1억). 외인지분 26.33%(+0.64%p).",
+        marketMood: "연말 배당·양도세 회피 변동성 장세에서 외국인의 대규모 순매수가 집중되는 방어형 대형 바이오주.",
+        outlook: "과열이 크지 않은(+1.64%) 상태에서 수급이 탄탄해, 112선 이탈 전까지 스윙 관점으로 관찰하기 좋습니다.",
+        techPosition: "과열 없는 공구리 완성형 역매공파 자리 참고 — 실차트 112·224선 정밀 확인 필요",
+        srNote: "참고 구간 (로컬 pykrx 실데이터 갱신 전) · 기준가: 234,500원 / 1차 목표: 256,000원 / 2차 목표: 278,000원",
+        entry: "229,000 ~ 235,000원",
+        stop: "222,000원 (112선 이탈)",
+        t1: "256,000원 (1차 저항 참고)",
+        t2: "278,000원 (224선 저항 참고)",
+        t3: "실차트 확인 필요 (장기 매물대)"
+      },
+      "066570": {
+        verified: false,
+        impact: "긍정",
+        stance: "역매공파 스윙 접근",
+        upcomingNews: "12/16 삼프로TV 냉각공조(HVAC)·전장 모멘텀 · 1/6 CES 2027 기대감",
+        supplySummary: "20일 수급강도 21위(0.457%). 외인(+357.7억)·기관(+726.4억)·연기금(+1,474.0억) 매수 vs 투신(-761.7억)·개인(-1,026.8억). 외인지분 29.48%.",
+        marketMood: "연기금의 강한 순매수와 AI 데이터센터 냉각공조·CES 2027 기대감이 맞물리는 대형 모멘텀주.",
+        outlook: "투신 매도 물량을 연기금·외인이 소화하는 흐름이므로 112선 손절 기준으로 분할 스윙 접근이 합리적입니다.",
+        techPosition: "역매공파 돌파·눌림 자리 참고 — 실차트 112·224선 지지/저항 확인 필요",
+        srNote: "참고 구간 (로컬 pykrx 실데이터 갱신 전) · 기준가: 145,500원 / 1차 목표: 160,000원 / 2차 목표: 176,000원",
+        entry: "141,500 ~ 146,000원",
+        stop: "136,500원 (112선 이탈)",
+        t1: "160,000원 (1차 저항 참고)",
+        t2: "176,000원 (224선 저항 참고)",
+        t3: "실차트 확인 필요 (장기 매물대)"
+      },
+      "036810": {
+        verified: false,
+        impact: "유의",
+        stance: "실적 변동성 유의 · 단기 오돌이",
+        upcomingNews: "12/17 마이크론 실적 발표 전후 반도체 소부장 저점 확인",
+        supplySummary: "20일 수급강도 19위(0.493%). 외인(+12.0억)·기관(+15.4억) 소폭 매수 vs 연기금(-1.7억)·투신(-56.6억)·개인(-26.7억). 거래대금 39억(소형).",
+        marketMood: "마이크론 실적 이벤트 직후 단기 변동성 확대 가능성이 있어 소부장 전반의 수급 전환 확인이 선행돼야 합니다.",
+        outlook: "거래대금이 적은 편이므로 비중을 줄이고, 거래량이 실린 반등 양봉이 확인될 때만 짧게 접근하는 것이 안전합니다.",
+        techPosition: "오돌이 바닥 구간 참고 — 거래량 급감·반등 양봉 여부를 실차트에서 반드시 확인 필요",
+        srNote: "참고 구간 (로컬 pykrx 실데이터 갱신 전) · 기준가: 24,900원 / 1차 목표: 26,000원 / 2차 목표: 29,200원",
+        entry: "24,200 ~ 25,000원",
+        stop: "23,300원 (기준 저가)",
+        t1: "26,000원 (+3~4% 단기 목표)",
+        t2: "29,200원 (224선 저항 참고)",
+        t3: "실차트 확인 필요 (상단 매물대)"
+      },
+      "247540": {
+        verified: false,
+        impact: "유의",
+        stance: "관망 우선 · 수급 엇갈림",
+        upcomingNews: "12/16 삼프로TV 2차전지 반등 전략 · 연말 양도세 회피 물량 소화",
+        supplySummary: "20일 수급강도 28위(0.186%). 외인(+44.3억)·기관(+142.4억)·연기금(+48.1억) 매수 vs 투신(-189.4억)·개인(-190.4억).",
+        marketMood: "코스닥 2차전지 순환매 기대는 있으나 투신 매도세와 연말 회피 물량으로 수급이 엇갈리는 국면.",
+        outlook: "성급한 선취매보다 기준 저가 지지와 5일선 회복이 확인될 때만 짧은 오돌이 타점으로 대응하세요.",
+        techPosition: "오돌이 바닥 확인 대기 — 실차트 5일선 회복 및 공구리 지지 확인 필요",
+        srNote: "참고 구간 (로컬 pykrx 실데이터 갱신 전) · 기준가: 102,800원 / 1차 목표: 107,000원 / 2차 목표: 121,000원",
+        entry: "100,000 ~ 103,500원",
+        stop: "96,500원 (기준 저가)",
+        t1: "107,000원 (+3~4% 단기 목표)",
+        t2: "121,000원 (224선 저항 참고)",
+        t3: "실차트 확인 필요 (상단 매물대)"
+      }
+    };
+
+    // Mutable active state
+    let STOCKS = JSON.parse(JSON.stringify(BASE_STOCKS));
+    let EVENTS = JSON.parse(JSON.stringify(BASE_EVENTS));
+    let ANALYSIS = JSON.parse(JSON.stringify(BASE_ANALYSIS));
+
+    let currentYear = 2026;
+    let currentMonth = 11; // 0-indexed: 11 = December
+    let globalFilter = "all";
+    let modalFilter = "all";
+    let searchQuery = "";
+    let sortBy = "rank";
+    let activeDateKey = null;
+    let activeStockCode = null;
+    let cameFromDateModal = false;
+    let toastTimer = null;
+    function getLocalTodayKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+    let todayDateKey = getLocalTodayKey();
+    let isRefreshing = false;
+    const AUTO_REFRESH_SECONDS = 300;
+    let autoRefreshRemaining = AUTO_REFRESH_SECONDS;
+    let autoRefreshIntervalId = null;
+    let chartCache = {};
+    let chartAbortController = null;
+
+    // =========================================================================
+    // 2. SECURITY & FORMATTING HELPERS
+    // =========================================================================
+    function escapeHtml(value) {
+      if (value === null || value === undefined) return "";
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(url) {
+      const s = String(url || "").trim();
+      if (s.startsWith("https://") || s.startsWith("http://")) return s;
+      return "#";
+    }
+
+    function linkifySafe(text) {
+      const escaped = escapeHtml(text || "");
+      return escaped.replace(/(https?:\/\/[^\s)<>]+)/g, function (match) {
+        const clean = match.replace(/[.,;]+$/, "");
+        const trailing = match.slice(clean.length);
+        return `<a href="${clean}" target="_blank" rel="noopener noreferrer">영상 링크 ↗</a>${trailing}`;
+      });
+    }
+
+    function fmtNum(n, digits = 0) {
+      const v = Number(n);
+      if (!Number.isFinite(v)) return "-";
+      return v.toLocaleString("ko-KR", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits
+      });
+    }
+
+    function fmtSigned(n, digits = 1, unit = "") {
+      const v = Number(n);
+      if (!Number.isFinite(v)) return "-";
+      const sign = v > 0 ? "+" : "";
+      return `${sign}${fmtNum(v, digits)}${unit}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    // Determine "세력추정(장기보유 관찰)" purely from real 20-day supply metrics
+    // (Honest criterion: foreign + inst + pension all positive, retail negative, fxChg > 0)
+    function isForceCandidate(s) {
+      if (!s) return false;
+      const fx = Number(s.fxBuy) || 0;
+      const inst = Number(s.instBuy) || 0;
+      const pen = Number(s.pension) || 0;
+      const ret = Number(s.retail) || 0;
+      const fxChg = Number(s.fxChg) || 0;
+      return fx > 0 && inst > 0 && pen > 0 && ret < 0 && fxChg >= 0.2;
+    }
+
+    function matchesFilter(stock, filter) {
+      if (!stock) return false;
+      if (filter === "all") return true;
+      if (filter === "odori") return stock.pattern === "odori" || stock.tech === "오돌이";
+      if (filter === "yeok") return stock.pattern === "yeok" || stock.tech === "역매공파";
+      if (filter === "dante") return stock.tech === "단테추천";
+      if (filter === "force") return isForceCandidate(stock);
+      return true;
+    }
+
+    function matchesSearch(stock, q) {
+      if (!q) return true;
+      const needle = q.trim().toLowerCase();
+      if (!needle) return true;
+      return (
+        String(stock.name || "").toLowerCase().includes(needle) ||
+        String(stock.code || "").toLowerCase().includes(needle) ||
+        String(stock.sector || "").toLowerCase().includes(needle) ||
+        String(stock.newsTag || "").toLowerCase().includes(needle)
+      );
+    }
+
+    function sortStocks(list) {
+      const copy = list.slice();
+      copy.sort((a, b) => {
+        if (sortBy === "intensity") return (Number(b.intensity) || 0) - (Number(a.intensity) || 0);
+        if (sortBy === "ret20") return (Number(b.ret20) || 0) - (Number(a.ret20) || 0);
+        if (sortBy === "fxChg") return (Number(b.fxChg) || 0) - (Number(a.fxChg) || 0);
+        if (sortBy === "fxRatio") return (Number(b.fxRatio) || 0) - (Number(a.fxRatio) || 0);
+        return (Number(a.rank) || 999) - (Number(b.rank) || 999);
+      });
+      return copy;
+    }
+
+    function renderBadges(stock, analysis) {
+      const parts = [];
+      if (stock.tech === "단테추천") {
+        parts.push(`<span class="badge badge-dante">⭐ 단테추천</span>`);
+      }
+      if (stock.pattern === "yeok") {
+        parts.push(`<span class="badge badge-yeok">역매공파</span>`);
+      } else if (stock.pattern === "odori") {
+        parts.push(`<span class="badge badge-odori">오돌이</span>`);
+      }
+      if (isForceCandidate(stock)) {
+        parts.push(`<span class="badge badge-force">세력추정(장기보유)</span>`);
+      }
+      if (analysis && analysis.verified) {
+        parts.push(`<span class="badge badge-verified">12/17 실종가</span>`);
+      } else {
+        parts.push(`<span class="badge badge-ref">참고구간</span>`);
+      }
+      return parts.join("");
+    }
+
+    function getFallbackAnalysis(stock) {
+      return {
+        verified: stock.code === "290550",
+        impact: stock.ret20 >= 0 ? "중립" : "유의",
+        stance: stock.pattern === "yeok" ? "역매공파 관찰" : "오돌이 관찰",
+        upcomingNews: stock.newsTag || "실차트 및 최신 뉴스 확인 필요",
+        supplySummary: `20일 수급강도 ${stock.rank}위(${fmtNum(stock.intensity, 3)}%). 외인(${fmtSigned(stock.fxBuy, 1, "억")})·기관(${fmtSigned(stock.instBuy, 1, "억")})·연기금(${fmtSigned(stock.pension, 1, "억")})·투신(${fmtSigned(stock.trust, 1, "억")}) / 개인(${fmtSigned(stock.retail, 1, "억")}).`,
+        marketMood: "업로드된 20영업일 수급 데이터 기준 정리이며, 실시간 호가·뉴스 반응은 장중 확인이 필요합니다.",
+        outlook: "손절 기준선을 먼저 확정한 뒤 분할 접근하는 원칙을 권장합니다.",
+        techPosition: stock.pattern === "yeok"
+          ? "역매공파 자리 관찰 — 실차트에서 장기이평(112·224·448일선) 위치 확인 필요"
+          : "오돌이 자리 관찰 — 실차트에서 기준봉 저가 및 5일선 회복 확인 필요",
+        srNote: `참고 기준가: ${fmtNum(stock.basePrice)}원 (로컬 pykrx 갱신 전 참고구간)`,
+        entry: stock.entry || "실차트 확인 필요",
+        stop: stock.stop || "실차트 확인 필요",
+        t1: stock.target || "실차트 확인 필요",
+        t2: "실차트 확인 필요",
+        t3: "실차트 확인 필요"
+      };
+    }
+
+    // =========================================================================
+    // 3. RENDERERS (KPI, Calendar, Stock Cards, Modals)
+    // =========================================================================
+    function renderKPIs() {
+      const list = Object.values(STOCKS);
+      const top = list.slice().sort((a, b) => (a.rank || 999) - (b.rank || 999))[0];
+      const danteCount = list.filter((s) => s.tech === "단테추천").length;
+      const yeokCount = list.filter((s) => s.pattern === "yeok").length;
+      const odoriCount = list.filter((s) => s.pattern === "odori").length;
+      const forceCount = list.filter((s) => isForceCandidate(s)).length;
+
+      const prefix = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}-`;
+      const monthEventKeys = Object.keys(EVENTS).filter((k) => k.startsWith(prefix));
+      const realMonthEvents = monthEventKeys.filter((k) => !EVENTS[k].refOnly);
+
+      document.getElementById("kpiTotalStocks").textContent = `${list.length}종목`;
+      document.getElementById("kpiTopStock").textContent = top
+        ? `${top.name} (${fmtNum(top.intensity, 3)}%)`
+        : "-";
+      document.getElementById("kpiDanteYeok").textContent = `${danteCount} / ${yeokCount}`;
+      document.getElementById("kpiOdoriForce").textContent = `${odoriCount} / ${forceCount}`;
+      document.getElementById("kpiMonthEvents").textContent = `${monthEventKeys.length}건`;
+      document.getElementById("kpiMonthEventsSub").textContent =
+        monthEventKeys.length === 0
+          ? "등록된 일정이 없는 달입니다"
+          : realMonthEvents.length > 0
+            ? `수급 연계 ${realMonthEvents.length}건 · 클릭 시 창 오픈`
+            : "참고 일정 마커만 표시 (가짜 데이터 없음)";
+    }
+
+    function buildStockCardHtml(stock) {
+      const an = ANALYSIS[stock.code] || getFallbackAnalysis(stock);
+      const retCls = stock.ret20 > 0 ? "up" : stock.ret20 < 0 ? "down" : "flat";
+      const fxChgCls = stock.fxChg > 0 ? "up" : stock.fxChg < 0 ? "down" : "flat";
+
+      return `
+        <button type="button" class="stock-card" data-stock-code="${escapeHtml(stock.code)}">
+          <div class="stock-card-top">
+            <div>
+              <div class="stock-name">${escapeHtml(stock.name)}</div>
+              <div class="stock-code-line">${escapeHtml(stock.code)} · ${escapeHtml(stock.market)} · ${escapeHtml(stock.sector || "")}</div>
+            </div>
+            <div style="text-align:right;font-size:12px;font-weight:700;color:#cbd5e1;white-space:nowrap;">
+              ${fmtNum(stock.basePrice)}원
+            </div>
+          </div>
+          <div class="badges">${renderBadges(stock, an)}</div>
+          <div class="metrics-3">
+            <div class="metric-item">
+              <div class="m-label">수급강도 (${escapeHtml(stock.rank)}위)</div>
+              <div class="m-val" style="color:#93c5fd;">${fmtNum(stock.intensity, 3)}%</div>
+            </div>
+            <div class="metric-item">
+              <div class="m-label">외인지분 / 20일</div>
+              <div class="m-val">${fmtNum(stock.fxRatio, 2)}% <span class="${fxChgCls}" style="font-size:10.5px;">${fmtSigned(stock.fxChg, 2, "%p")}</span></div>
+            </div>
+            <div class="metric-item">
+              <div class="m-label">20일 등락률</div>
+              <div class="m-val ${retCls}">${fmtSigned(stock.ret20, 2, "%")}</div>
+            </div>
+          </div>
+          <div class="stock-news-tag">📰 ${escapeHtml(stock.newsTag || "-")}</div>
+        </button>
+      `;
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById("calendarGrid");
+      const title = document.getElementById("monthTitle");
+      const note = document.getElementById("calendarMonthNote");
+
+      title.textContent = `${currentYear}년 ${currentMonth + 1}월`;
+
+      const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const cells = [];
+
+      for (let i = 0; i < firstDay; i++) {
+        cells.push(`<div class="cal-cell empty"></div>`);
+      }
+
+      let monthEventCount = 0;
+      let refOnlyCount = 0;
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dow = (firstDay + d - 1) % 7;
+        const dateKey = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const ev = EVENTS[dateKey];
+        const classes = ["cal-cell"];
+        if (dow === 0) classes.push("sun");
+        if (dow === 6) classes.push("sat");
+        if (dateKey === todayDateKey) classes.push("today");
+        if (dateKey === activeDateKey) classes.push("selected");
+
+        if (ev) {
+          monthEventCount++;
+          if (ev.refOnly) refOnlyCount++;
+          const matchingCodes = (ev.stocks || []).filter((c) => {
+            const st = STOCKS[c];
+            return st && matchesFilter(st, globalFilter) && matchesSearch(st, searchQuery);
+          });
+
+          classes.push("clickable", "has-event");
+          if (ev.refOnly) classes.push("ref-only");
+
+          const badgeCls = ev.refOnly
+            ? "cal-event-badge ref-badge"
+            : dateKey === todayDateKey
+              ? "cal-event-badge today-badge"
+              : "cal-event-badge";
+
+          const countHtml = ev.refOnly
+            ? `<span class="cal-count ref">참고</span>`
+            : `<span class="cal-count">${matchingCodes.length}종목</span>`;
+
+          const dotsHtml = matchingCodes.slice(0, 3).map((code) => {
+            const st = STOCKS[code];
+            const danteCls = st.tech === "단테추천" ? "stock-mini-tag dante" : "stock-mini-tag";
+            return `<span class="${danteCls}">${escapeHtml(st.name)}</span>`;
+          }).join("") + (matchingCodes.length > 3 ? `<span class="stock-mini-tag">+${matchingCodes.length - 3}</span>` : "");
+
+          cells.push(`
+            <button type="button" class="${classes.join(" ")}" data-date="${dateKey}">
+              <div class="cal-day-row">
+                <span class="cal-day-num">${d}${dateKey === todayDateKey ? ` <span class="cal-event-badge today-badge" style="padding:1px 5px;font-size:9.5px;vertical-align:middle;">오늘</span>` : ""}</span>
+                ${countHtml}
+              </div>
+              <span class="${badgeCls}">${escapeHtml(ev.badge || "일정")}</span>
+              <div class="cal-event-title">${escapeHtml(ev.title || "")}</div>
+              ${ev.refOnly ? "" : `<div class="cal-stock-dots">${dotsHtml}</div>`}
+            </button>
+          `);
+        } else {
+          cells.push(`
+            <div class="${classes.join(" ")}">
+              <div class="cal-day-row">
+                <span class="cal-day-num">${d}${dateKey === todayDateKey ? ` <span class="cal-event-badge today-badge" style="padding:1px 5px;font-size:9.5px;vertical-align:middle;">오늘</span>` : ""}</span>
+              </div>
+            </div>
+          `);
+        }
+      }
+
+      grid.innerHTML = cells.join("");
+
+      if (currentYear === 2027 && currentMonth === 0) {
+        note.style.display = "block";
+        note.textContent = "2027년 1월은 CES 2027(1/6~9) 및 JP모건 헬스케어 컨퍼런스(1월) 참고 일정 마커만 표시됩니다. 1월 수급 실데이터는 추후 JSON 파일 불러오기로 반영하세요.";
+      } else if (monthEventCount === 0) {
+        note.style.display = "block";
+        note.textContent = "이 달에는 아직 등록된 일정 및 수급 데이터가 없습니다. [◀ 이전 달 / 다음 달 ▶]로 2026년 12월 또는 2027년 1월을 확인하세요.";
+      } else if (refOnlyCount === monthEventCount) {
+        note.style.display = "block";
+        note.textContent = "이 달의 일정은 참고용 마커만 포함되어 있습니다.";
+      } else {
+        note.style.display = "none";
+      }
+
+      grid.querySelectorAll("[data-date]").forEach((btn) => {
+        btn.addEventListener("click", () => openDateModal(btn.dataset.date));
+      });
+    }
+
+    function renderAllStocks() {
+      const list = sortStocks(
+        Object.values(STOCKS).filter((s) => matchesFilter(s, globalFilter) && matchesSearch(s, searchQuery))
+      );
+      document.getElementById("allListCount").textContent = String(list.length);
+      const grid = document.getElementById("allStocksGrid");
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">조건에 맞는 종목이 없습니다. 검색어 또는 필터를 조정해 주세요.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(buildStockCardHtml).join("");
+      grid.querySelectorAll("[data-stock-code]").forEach((btn) => {
+        btn.addEventListener("click", () => openDetailModal(btn.dataset.stockCode, false));
+      });
+    }
+
+    function renderSearchBar() {
+      const bar = document.getElementById("searchResultsBar");
+      const clearBtn = document.getElementById("btnClearSearch");
+      const q = searchQuery.trim();
+      clearBtn.style.display = q ? "block" : "none";
+
+      if (!q) {
+        bar.classList.remove("show");
+        return;
+      }
+
+      const list = sortStocks(
+        Object.values(STOCKS).filter((s) => matchesSearch(s, q) && matchesFilter(s, globalFilter))
+      );
+      document.getElementById("searchResultsCount").textContent = `"${q}" 검색 결과: ${list.length}종목`;
+      const grid = document.getElementById("searchResultsGrid");
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">일치하는 종목이 없습니다.</div>`;
+      } else {
+        grid.innerHTML = list.map(buildStockCardHtml).join("");
+        grid.querySelectorAll("[data-stock-code]").forEach((btn) => {
+          btn.addEventListener("click", () => openDetailModal(btn.dataset.stockCode, false));
+        });
+      }
+      bar.classList.add("show");
+    }
+
+    // =========================================================================
+    // 4. DATE MODAL (추천종목 창)
+    // =========================================================================
+    function openDateModal(dateKey) {
+      const ev = EVENTS[dateKey];
+      if (!ev) return;
+
+      activeDateKey = dateKey;
+      modalFilter = globalFilter;
+      syncChipUI("modalFilterChips", modalFilter);
+
+      document.getElementById("dateModalTitle").innerHTML =
+        `<span>${escapeHtml(dateKey)}</span> <span class="badge ${ev.refOnly ? "badge-force" : "badge-dante"}">${escapeHtml(ev.badge || "일정")}</span>`;
+      document.getElementById("dateModalSubtitle").textContent = ev.title || "";
+
+      const danteHtml = ev.dante
+        ? `<div class="commentary-card dante-card">
+             <h4>🎯 주식단테 정규방송 관점</h4>
+             <p>${linkifySafe(ev.dante)}</p>
+           </div>`
+        : `<div class="commentary-card dante-card">
+             <h4>🎯 주식단테 정규방송 관점</h4>
+             <p>별도 등록된 당일 단테 코멘트가 없습니다. 종목 상세 창의 개별 단테 관점 및 실차트 손절선을 확인하세요.</p>
+           </div>`;
+
+      const samproHtml = ev.sampro
+        ? `<div class="commentary-card">
+             <h4>📺 삼프로TV 전략 포인트</h4>
+             <p>${linkifySafe(ev.sampro)}</p>
+           </div>`
+        : `<div class="commentary-card">
+             <h4>📺 삼프로TV 전략 포인트</h4>
+             <p>별도 등록된 당일 삼프로TV 코멘트가 없습니다.</p>
+           </div>`;
+
+      document.getElementById("eventDetailBox").innerHTML = `
+        <p class="event-summary">${escapeHtml(ev.summary || "")}</p>
+        <div class="commentary-grid">
+          ${samproHtml}
+          ${danteHtml}
+        </div>
+      `;
+
+      renderDateModalStocks();
+      document.getElementById("dateModalOverlay").classList.add("open");
+      renderCalendar();
+    }
+
+    function renderDateModalStocks() {
+      const ev = EVENTS[activeDateKey];
+      const grid = document.getElementById("dateStocksGrid");
+      if (!ev || ev.refOnly || !ev.stocks || ev.stocks.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">이 날짜는 참고 일정 마커이며 수급 연계 종목 데이터가 아직 없습니다. (가짜 데이터 미포함)</div>`;
+        return;
+      }
+
+      const list = sortStocks(
+        ev.stocks
+          .map((code) => STOCKS[code])
+          .filter((st) => st && matchesFilter(st, modalFilter))
+      );
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">선택한 필터에 해당하는 종목이 없습니다. [전체]를 눌러 모든 후보를 확인하세요.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(buildStockCardHtml).join("");
+      grid.querySelectorAll("[data-stock-code]").forEach((btn) => {
+        btn.addEventListener("click", () => openDetailModal(btn.dataset.stockCode, true));
+      });
+    }
+
+    function closeDateModal() {
+      document.getElementById("dateModalOverlay").classList.remove("open");
+    }
+
+    // =========================================================================
+    // 5. DETAIL MODAL (종목 상세 분석 창 - 5 핵심 섹션)
+    // =========================================================================
+    function openDetailModal(code, fromDate) {
+      const stock = STOCKS[code];
+      if (!stock) return;
+
+      activeStockCode = code;
+      cameFromDateModal = Boolean(fromDate);
+      const an = ANALYSIS[code] || getFallbackAnalysis(stock);
+
+      document.getElementById("btnBackToDate").style.display =
+        cameFromDateModal && activeDateKey ? "inline-flex" : "none";
+
+      document.getElementById("detailModalTitle").innerHTML = `
+        <span>${escapeHtml(stock.name)}</span>
+        <span style="font-size:13px;color:var(--text-dim);font-weight:600;">${escapeHtml(stock.code)} · ${escapeHtml(stock.market)}</span>
+        ${renderBadges(stock, an)}
+      `;
+      document.getElementById("detailModalSubtitle").textContent =
+        `${stock.sector || ""} · 기준가 ${fmtNum(stock.basePrice)}원 (${an.verified ? "2026-12-17 실제 종가 검증" : "로컬 pykrx 갱신 전 참고"})`;
+
+      // Impact badge
+      const impactText = an.impact || "중립";
+      const impactCls = impactText === "긍정" ? "badge-pos" : impactText === "유의" ? "badge-warn" : "badge-neu";
+
+      // Supply bar scaling
+      const supplyRows = [
+        { label: "외국인", val: Number(stock.fxBuy) || 0, clsPos: "bar-fx", clsNeg: "bar-neg" },
+        { label: "기관합계", val: Number(stock.instBuy) || 0, clsPos: "bar-inst", clsNeg: "bar-neg" },
+        { label: "연기금", val: Number(stock.pension) || 0, clsPos: "bar-pos", clsNeg: "bar-neg" },
+        { label: "투신", val: Number(stock.trust) || 0, clsPos: "bar-pos", clsNeg: "bar-neg" },
+        { label: "개인(비교)", val: Number(stock.retail) || 0, clsPos: "bar-pos", clsNeg: "bar-neg" }
+      ];
+      const maxAbs = Math.max(...supplyRows.map((r) => Math.abs(r.val)), 1);
+
+      const supplyBarsHtml = supplyRows.map((r) => {
+        const pct = Math.max(4, Math.round((Math.abs(r.val) / maxAbs) * 100));
+        const barCls = r.val >= 0 ? r.clsPos : r.clsNeg;
+        const valCls = r.val > 0 ? "up" : r.val < 0 ? "down" : "flat";
+        return `
+          <div class="bar-row">
+            <span style="color:var(--text-dim);font-weight:600;">${escapeHtml(r.label)}</span>
+            <div class="bar-track"><div class="bar-fill ${barCls}" style="width:${pct}%"></div></div>
+            <span class="${valCls}" style="text-align:right;font-variant-numeric:tabular-nums;font-weight:700;">${fmtSigned(r.val, 1, "억")}</span>
+          </div>
+        `;
+      }).join("");
+
+      const forceYes = isForceCandidate(stock);
+      const supplyCheckLabel = forceYes
+        ? `<span class="check-pill check-ok">양호 (외인·기관·연기금 동반 매집)</span>`
+        : `<span class="check-pill check-mix">혼조 (세부 주체 수급 엇갈림)</span>`;
+
+      const naverUrl = `https://finance.naver.com/item/main.naver?code=${encodeURIComponent(stock.code)}`;
+      const tvUrl = `https://www.tradingview.com/chart/?symbol=KRX:${encodeURIComponent(stock.code)}`;
+
+      // Render 5 Core Sections
+      document.getElementById("detailModalBody").innerHTML = `
+        <!-- (A) 뉴스·영향·시장반응 예상 -->
+        <section class="detail-section">
+          <div class="detail-sec-head">
+            <h4 class="detail-sec-title"><span class="sec-tag">A</span>뉴스 · 영향 · 시장반응 예상</h4>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <span class="badge ${impactCls}">주가 영향: ${escapeHtml(impactText)}</span>
+              <span class="badge badge-ref">${escapeHtml(an.stance || "관찰")}</span>
+            </div>
+          </div>
+          <div class="info-grid-2">
+            <div class="info-block">
+              <h5>관련 뉴스 / 주요 일정</h5>
+              <p>${escapeHtml(an.upcomingNews || stock.newsTag || "-")}</p>
+            </div>
+            <div class="info-block">
+              <h5>시장 반응 예상 시나리오</h5>
+              <p>${escapeHtml(an.marketMood || "-")}</p>
+            </div>
+          </div>
+          <div class="info-block" style="margin-top:10px;">
+            <h5>종합 코멘트</h5>
+            <p>${escapeHtml(an.outlook || "-")}</p>
+          </div>
+        </section>
+
+        <!-- (B) 삼프로TV 관점 & 단테 방송 관점 -->
+        <section class="detail-section">
+          <div class="detail-sec-head">
+            <h4 class="detail-sec-title"><span class="sec-tag">B</span>삼프로TV 관점 &amp; 단테 방송 관점</h4>
+          </div>
+          <div class="commentary-grid">
+            <div class="commentary-card">
+              <h4>📺 삼프로TV 관점 (소재·섹터·맥락)</h4>
+              <p>${escapeHtml(stock.samproView || "별도 등록된 삼프로TV 종목 코멘트가 없습니다.")}</p>
+              <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
+                <a class="ref-link" href="http://www.youtube.com/watch?v=UZ727ot3NwE" target="_blank" rel="noopener noreferrer">12/17 오전 ↗</a>
+                <a class="ref-link" href="https://www.youtube.com/watch?v=08GTkpaEkM0" target="_blank" rel="noopener noreferrer">12/16 마켓워치 ↗</a>
+                <a class="ref-link" href="https://www.youtube.com/watch?v=aYj1RJd-0-o" target="_blank" rel="noopener noreferrer">12/15 오후 ↗</a>
+              </div>
+            </div>
+            <div class="commentary-card dante-card">
+              <h4>🎯 주식단테 정규방송 관점</h4>
+              <p>${escapeHtml(stock.danteView || "별도 등록된 단테 정규방송 종목 코멘트가 없습니다.")}</p>
+              <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
+                <a class="ref-link" href="http://www.youtube.com/watch?v=dlCU2b70lMo" target="_blank" rel="noopener noreferrer">12/17 단테사단 ↗</a>
+                <a class="ref-link" href="http://www.youtube.com/watch?v=JTB2a1NKq8s" target="_blank" rel="noopener noreferrer">12/17 주식재이 장전 ↗</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- (C) 개인 제외 수급·보유비중 정리 -->
+        <section class="detail-section">
+          <div class="detail-sec-head">
+            <h4 class="detail-sec-title"><span class="sec-tag">C</span>개인 제외 수급 · 보유비중 정리 (20영업일 누적)</h4>
+            <span class="badge badge-yeok">수급강도 ${escapeHtml(stock.rank)}위 · ${fmtNum(stock.intensity, 3)}%</span>
+          </div>
+          <p style="margin:0 0 12px;font-size:12.5px;color:#cbd5e1;">${escapeHtml(an.supplySummary || "")}</p>
+          <div class="supply-layout">
+            <div>
+              <table class="data-table">
+                <thead>
+                  <tr><th>항목</th><th style="text-align:right;">수치</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>외국인 20일 누적 순매수</td><td class="num ${stock.fxBuy >= 0 ? "up" : "down"}">${fmtSigned(stock.fxBuy, 1, "억 원")}</td></tr>
+                  <tr><td>기관합계 20일 누적 순매수</td><td class="num ${stock.instBuy >= 0 ? "up" : "down"}">${fmtSigned(stock.instBuy, 1, "억 원")}</td></tr>
+                  <tr><td>연기금 20일 누적 순매수</td><td class="num ${stock.pension >= 0 ? "up" : "down"}">${fmtSigned(stock.pension, 1, "억 원")}</td></tr>
+                  <tr><td>투신 20일 누적 순매수</td><td class="num ${stock.trust >= 0 ? "up" : "down"}">${fmtSigned(stock.trust, 1, "억 원")}</td></tr>
+                  <tr><td>개인 20일 누적 순매수 (비교용)</td><td class="num ${stock.retail >= 0 ? "up" : "down"}">${fmtSigned(stock.retail, 1, "억 원")}</td></tr>
+                  <tr><td>외국인 보유 지분율 (20일 변화)</td><td class="num">${fmtNum(stock.fxRatio, 2)}% (<span class="${stock.fxChg >= 0 ? "up" : "down"}">${fmtSigned(stock.fxChg, 2, "%p")}</span>)</td></tr>
+                  <tr><td>시가총액 / 일평균 거래대금</td><td class="num">${fmtNum(stock.mcap)}억 / ${fmtNum(stock.avgVal)}억</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="bar-chart">
+              <div style="font-size:11.5px;color:var(--text-dim);font-weight:700;margin-bottom:2px;">주체별 20영업일 누적 순매수 크기 비교</div>
+              ${supplyBarsHtml}
+            </div>
+          </div>
+        </section>
+
+        <!-- (D) 기술적 분석 (오돌이 / 역매공파 / 세력 추정 장기보유) -->
+        <section class="detail-section">
+          <div class="detail-sec-head">
+            <h4 class="detail-sec-title"><span class="sec-tag">D</span>기술적 분석 (실차트 · 오돌이 · 역매공파 · 세력 판별)</h4>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div class="badges">${renderBadges(stock, an)}</div>
+              <button type="button" class="btn btn-sm btn-primary" id="btnAnalyzeChart" title="로컬 서버(server.py)가 실행 중일 때 실차트 PNG 판독">↻ 서버 판독</button>
+            </div>
+          </div>
+
+          <!-- Naver Finance Official Public Candle Chart (No Python/Server Required) -->
+          <div class="naver-chart-box" id="naverChartBox">
+            <div class="naver-chart-toolbar">
+              <div class="naver-chart-tabs" id="naverChartTabs" role="tablist" aria-label="차트 주기 선택">
+                <button type="button" class="chart-tab-btn active" data-period="day" role="tab" aria-selected="true">일봉</button>
+                <button type="button" class="chart-tab-btn" data-period="week" role="tab" aria-selected="false">주봉</button>
+                <button type="button" class="chart-tab-btn" data-period="month" role="tab" aria-selected="false">월봉</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="font-size:11.5px;color:var(--text-dim);">출처: 네이버 금융 공식 캔들 차트 (${escapeHtml(stock.name)} · ${escapeHtml(stock.code)})</span>
+                <button type="button" class="btn btn-sm" id="btnReloadNaverChart" title="최신 캔들 차트 이미지 다시 불러오기">↻ 차트 새로고침</button>
+              </div>
+            </div>
+            <div class="naver-chart-frame" id="naverChartFrame"></div>
+          </div>
+
+          <!-- Price levels directly below the chart -->
+          <div class="chart-price-strip" id="chartPriceStrip">
+            <div class="cp-item buy">
+              <div class="cp-label">매수구간 추천</div>
+              <div class="cp-val" id="cpEntry">${escapeHtml(an.entry || stock.entry || "-")}</div>
+            </div>
+            <div class="cp-item stop">
+              <div class="cp-label">기준봉 기준 손절</div>
+              <div class="cp-val" id="cpStop">${escapeHtml(an.stop || stock.stop || "-")}</div>
+            </div>
+            <div class="cp-item t1">
+              <div class="cp-label">1차 매물대 목표</div>
+              <div class="cp-val" id="cpT1">${escapeHtml(an.t1 || "-")}</div>
+            </div>
+            <div class="cp-item t2">
+              <div class="cp-label">2차 매물대 목표</div>
+              <div class="cp-val" id="cpT2">${escapeHtml(an.t2 || "-")}</div>
+            </div>
+            <div class="cp-item t3">
+              <div class="cp-label">3차 매물대 목표</div>
+              <div class="cp-val" id="cpT3">${escapeHtml(an.t3 || "-")}</div>
+            </div>
+          </div>
+
+          <div class="sr-inline-note" id="srInlineNote">
+            <strong>지지·저항 요약:</strong> ${escapeHtml(an.srNote || "-")}
+          </div>
+
+          <div class="chart-actions" style="margin-top:0;margin-bottom:12px;">
+            <a class="btn btn-primary" href="${naverUrl}" target="_blank" rel="noopener noreferrer">📈 네이버증권 실차트 열기 ↗</a>
+            <a class="btn" href="${tvUrl}" target="_blank" rel="noopener noreferrer">📊 트레이딩뷰 실차트 열기 ↗</a>
+            <button type="button" class="btn btn-gold" id="btnCopyCodeTop" data-copy-code="${escapeHtml(stock.code)}">📋 영웅문 종목코드 복사 (${escapeHtml(stock.code)})</button>
+          </div>
+
+          <!-- Optional Local Server PNG Analysis Box -->
+          <div class="chart-analysis-box" id="chartAnalysisBox" style="display:none;"></div>
+
+          <div class="info-block" style="margin-bottom:12px;">
+            <h5>차트 위치 요약</h5>
+            <p>${escapeHtml(an.techPosition || "-")}</p>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:28%;">단테 세력 판별 항목</th>
+                <th style="width:32%;">확인 상태</th>
+                <th>실전 판별 기준</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>밥그릇 단계 (1~4번 자리)</strong></td>
+                <td><span class="check-pill check-need">실차트 확인 필요</span></td>
+                <td>1번(투매) · 2번(4개월+ 매집) · 3번(돌파/흔들기 핵심) · 4번(상승/분산)</td>
+              </tr>
+              <tr>
+                <td><strong>매집봉 · 거래량(300%↑)</strong></td>
+                <td><span class="check-pill check-need">실차트 확인 필요</span></td>
+                <td>전일 대비 300% 이상 대량거래 3~5회 + 눌림 시 거래량 급감 여부</td>
+              </tr>
+              <tr>
+                <td><strong>장기이평 (112·224·448일선)</strong></td>
+                <td><span class="check-pill check-need">실차트 확인 필요</span></td>
+                <td>역배열 수렴, 돌파 및 안착(반년선·1년선·2년선 지지 전환)</td>
+              </tr>
+              <tr>
+                <td><strong>공구리 · 개미털기(언더슈팅)</strong></td>
+                <td><span class="check-pill check-need">실차트 확인 필요</span></td>
+                <td>바닥 지지선 다중 확인 후 이탈 시 저거래량 빠른 복귀 여부</td>
+              </tr>
+              <tr>
+                <td><strong>설거지 경고 체크</strong></td>
+                <td><span class="check-pill check-need">실차트 확인 필요</span></td>
+                <td>정배열 확장 + 고점 대량거래 장대음봉/긴 윗꼬리, 하락 시 거래량 증가 여부</td>
+              </tr>
+              <tr>
+                <td><strong>20일 수급 뒷받침 (실데이터)</strong></td>
+                <td>${supplyCheckLabel}</td>
+                <td>외인·기관·연기금·투신 누적 순매수 및 외인지분 변화(+%p) 기반 자동 분류</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="chart-actions">
+            <a class="btn btn-primary" href="${naverUrl}" target="_blank" rel="noopener noreferrer">📈 네이버증권 실차트 ↗</a>
+            <a class="btn" href="${tvUrl}" target="_blank" rel="noopener noreferrer">📊 트레이딩뷰 실차트 ↗</a>
+            <button type="button" class="btn btn-gold" id="btnCopyCode" data-copy-code="${escapeHtml(stock.code)}">📋 영웅문용 코드 복사 (${escapeHtml(stock.code)})</button>
+          </div>
+        </section>
+
+        <!-- (E) 가격 전략 추천 (3단 명확 분리) -->
+        <section class="detail-section">
+          <div class="detail-sec-head">
+            <h4 class="detail-sec-title"><span class="sec-tag">E</span>가격 전략 추천 (3단 분리)</h4>
+            <span class="badge ${an.verified ? "badge-verified" : "badge-ref"}" id="stratSourceBadge">${an.verified ? "2026-12-17 실종가 검증" : "참고 구간 (pykrx 갱신 전)"}</span>
+          </div>
+          <div class="info-grid-3">
+            <div class="strategy-card buy">
+              <div class="strategy-title">1. 매수구간 추천</div>
+              <div class="strategy-main" id="stratEntry">${escapeHtml(an.entry || stock.entry || "-")}</div>
+              <p style="margin:4px 0 0;font-size:12px;color:#cbd5e1;">추격 매수 지양 · 지지/눌림 확인 후 분할 접근</p>
+            </div>
+            <div class="strategy-card sell">
+              <div class="strategy-title">2. 매물대 기준 매도구간 추천</div>
+              <ul class="strategy-list">
+                <li><strong>1차:</strong> <span id="stratT1">${escapeHtml(an.t1 || "-")}</span></li>
+                <li><strong>2차:</strong> <span id="stratT2">${escapeHtml(an.t2 || "-")}</span></li>
+                <li><strong>3차:</strong> <span id="stratT3">${escapeHtml(an.t3 || "-")}</span></li>
+              </ul>
+            </div>
+            <div class="strategy-card stop">
+              <div class="strategy-title">3. 기준봉 기준 손절구간 추천</div>
+              <div class="strategy-main" id="stratStop">${escapeHtml(an.stop || stock.stop || "-")}</div>
+              <p style="margin:4px 0 0;font-size:12px;color:#cbd5e1;">단테 원칙: 진입 전 손절가 확정 · 종가 이탈 시 대응</p>
+            </div>
+          </div>
+          <div class="notice-banner ${an.verified ? "verified" : ""}" id="stratNotice">
+            ${an.verified
+              ? "✔ <strong>실데이터 검증 안내:</strong> " + escapeHtml(an.srNote)
+              : "ℹ <strong>참고 구간 안내:</strong> " + escapeHtml(an.srNote) + " — 실제 매매 전 네이버/트레이딩뷰 실차트 또는 로컬 pykrx JSON 갱신으로 최신 종가·이평선을 확인하세요."}
+          </div>
+        </section>
+      `;
+
+      const copyBtn = document.getElementById("btnCopyCode");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => copyToClipboard(copyBtn.dataset.copyCode));
+      }
+      const copyBtnTop = document.getElementById("btnCopyCodeTop");
+      if (copyBtnTop) {
+        copyBtnTop.addEventListener("click", () => copyToClipboard(copyBtnTop.dataset.copyCode));
+      }
+
+      let activeChartPeriod = "day";
+      document.querySelectorAll("#naverChartTabs .chart-tab-btn").forEach((tabBtn) => {
+        tabBtn.addEventListener("click", () => {
+          activeChartPeriod = tabBtn.dataset.period || "day";
+          document.querySelectorAll("#naverChartTabs .chart-tab-btn").forEach((b) => {
+            const isActive = b.dataset.period === activeChartPeriod;
+            b.classList.toggle("active", isActive);
+            b.setAttribute("aria-selected", isActive ? "true" : "false");
+          });
+          renderNaverCandleChart(stock, activeChartPeriod);
+        });
+      });
+
+      const reloadNaverBtn = document.getElementById("btnReloadNaverChart");
+      if (reloadNaverBtn) {
+        reloadNaverBtn.addEventListener("click", () => renderNaverCandleChart(stock, activeChartPeriod));
+      }
+
+      const analyzeBtn = document.getElementById("btnAnalyzeChart");
+      if (analyzeBtn) {
+        analyzeBtn.addEventListener("click", () => {
+          const box = document.getElementById("chartAnalysisBox");
+          if (box) box.style.display = "block";
+          fetchChartAnalysis(stock, true);
+        });
+      }
+
+      document.getElementById("detailModalOverlay").classList.add("open");
+      renderNaverCandleChart(stock, "day");
+    }
+
+    function renderNaverCandleChart(stock, period = "day") {
+      const frame = document.getElementById("naverChartFrame");
+      if (!frame || !stock || !stock.code) return;
+      const validPeriod = ["day", "week", "month"].includes(period) ? period : "day";
+      const labelMap = { day: "일봉", week: "주봉", month: "월봉" };
+      const code = encodeURIComponent(String(stock.code));
+      const imgUrl = `https://ssl.pstatic.net/imgfinance/chart/item/candle/${validPeriod}/${code}.png?sidcode=${Date.now()}`;
+
+      frame.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = imgUrl;
+      img.alt = `${stock.name} (${stock.code}) 네이버 금융 ${labelMap[validPeriod]} 캔들 차트`;
+      img.loading = "eager";
+      img.onerror = () => {
+        if (activeStockCode !== String(stock.code)) return;
+        frame.innerHTML = `<div class="naver-chart-error">차트 이미지를 불러오지 못했습니다. 아래 바로가기 버튼을 이용해 주세요.</div>`;
+      };
+      frame.appendChild(img);
+    }
+
+    function renderChartAnalysisResult(stock, data) {
+      const box = document.getElementById("chartAnalysisBox");
+      const analyzeBtn = document.getElementById("btnAnalyzeChart");
+      if (!box) return;
+      if (analyzeBtn) {
+        analyzeBtn.disabled = false;
+        analyzeBtn.textContent = "↻ 실차트 다시 판독";
+      }
+
+      const rawImg = data.imageBase64 || data.pngBase64 || data.chartImage || data.image || "";
+      let imgSrc = "";
+      if (typeof rawImg === "string" && rawImg.trim()) {
+        const cleaned = rawImg.trim();
+        imgSrc = cleaned.startsWith("data:image/")
+          ? cleaned
+          : `data:image/png;base64,${cleaned}`;
+      }
+
+      const labelText = data.techLabel || data.verdict || "";
+      const asOfText = data.asOf || "";
+      const explanationText = data.explanation || "";
+
+      let checksHtml = "";
+      if (Array.isArray(data.forcesChecks) && data.forcesChecks.length > 0) {
+        const rows = data.forcesChecks.map((item) => {
+          if (typeof item === "string") {
+            return `<tr><td>${escapeHtml(item)}</td><td class="num">-</td></tr>`;
+          }
+          const name = item.label || item.name || item.key || "-";
+          const val = item.value !== undefined ? item.value : (item.status || "-");
+          const ok = item.passed === true || item.ok === true;
+          const badgeCls = item.passed === true || item.ok === true
+            ? "check-ok"
+            : item.passed === false || item.ok === false
+              ? "check-need"
+              : "check-mix";
+          return `<tr><td><strong>${escapeHtml(name)}</strong></td><td class="num"><span class="check-pill ${badgeCls}">${escapeHtml(String(val))}</span></td></tr>`;
+        }).join("");
+        checksHtml = `
+          <table class="data-table" style="margin-top:6px;">
+            <thead><tr><th>수치 체크리스트</th><th style="text-align:right;">판독값</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      } else if (data.forcesChecks && typeof data.forcesChecks === "object") {
+        const rows = Object.entries(data.forcesChecks).map(([k, v]) =>
+          `<tr><td><strong>${escapeHtml(k)}</strong></td><td class="num">${escapeHtml(String(v))}</td></tr>`
+        ).join("");
+        checksHtml = `
+          <table class="data-table" style="margin-top:6px;">
+            <thead><tr><th>수치 체크리스트</th><th style="text-align:right;">판독값</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }
+
+      box.innerHTML = `
+        <div class="chart-analysis-head">
+          <div class="chart-analysis-title">
+            <span>📡 실차트 자동 판독 결과</span>
+            ${labelText ? `<span class="badge badge-verified">${escapeHtml(labelText)}</span>` : ""}
+          </div>
+          ${asOfText ? `<span style="font-size:11.5px;color:var(--text-dim);">기준: ${escapeHtml(asOfText)}</span>` : ""}
+        </div>
+        ${imgSrc ? `<div class="chart-png-wrap"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(stock.name)} 실차트 분석 이미지" /></div>` : ""}
+        ${explanationText ? `<div class="chart-reading-card">${escapeHtml(explanationText)}</div>` : ""}
+        ${checksHtml}
+      `;
+
+      // Apply live price strategy overrides if returned by server
+      const hasPriceOverride = data.entry || data.stop || data.t1 || data.t2 || data.t3;
+      if (hasPriceOverride) {
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = String(val); };
+        setTxt("stratEntry", data.entry); setTxt("cpEntry", data.entry);
+        setTxt("stratStop", data.stop);   setTxt("cpStop", data.stop);
+        setTxt("stratT1", data.t1);       setTxt("cpT1", data.t1);
+        setTxt("stratT2", data.t2);       setTxt("cpT2", data.t2);
+        setTxt("stratT3", data.t3);       setTxt("cpT3", data.t3);
+        const badge = document.getElementById("stratSourceBadge");
+        if (badge) {
+          badge.className = "badge badge-verified";
+          badge.textContent = "실차트 자동 판독 반영";
+        }
+        const notice = document.getElementById("stratNotice");
+        if (notice) {
+          notice.className = "notice-banner verified";
+          notice.innerHTML = "✔ <strong>실차트 자동 판독 반영:</strong> 로컬 <code>server.py</code>에서 산출한 매수·매물대 매도·손절 구간이 반영되었습니다." +
+            (asOfText ? ` (기준: ${escapeHtml(asOfText)})` : "");
+        }
+      }
+    }
+
+    async function fetchChartAnalysis(stock, forceRefresh = false) {
+      if (!stock || !stock.code) return;
+      const code = String(stock.code);
+      const box = document.getElementById("chartAnalysisBox");
+      const analyzeBtn = document.getElementById("btnAnalyzeChart");
+      if (!box) return;
+
+      if (!forceRefresh && chartCache[code]) {
+        renderChartAnalysisResult(stock, chartCache[code]);
+        return;
+      }
+
+      if (chartAbortController) {
+        chartAbortController.abort();
+      }
+      chartAbortController = new AbortController();
+      const currentController = chartAbortController;
+
+      if (analyzeBtn) {
+        analyzeBtn.disabled = true;
+        analyzeBtn.textContent = "판독 중...";
+      }
+      box.innerHTML = `<div class="chart-analysis-status loading">실제 일봉 데이터를 불러와 차트·기법 판독 중...</div>`;
+
+      try {
+        const url = `/api/analyze-chart?code=${encodeURIComponent(stock.code)}&name=${encodeURIComponent(stock.name || "")}`;
+        const res = await fetch(url, { cache: "no-store", signal: currentController.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (activeStockCode !== code || currentController.signal.aborted) return;
+        chartCache[code] = data;
+        renderChartAnalysisResult(stock, data);
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        if (activeStockCode !== code) return;
+        if (analyzeBtn) {
+          analyzeBtn.disabled = false;
+          analyzeBtn.textContent = "↻ 실차트 판독 실행";
+        }
+        box.innerHTML = `<div class="chart-analysis-status">로컬 서버(<code>server.py</code>)를 실행하면 실차트 자동 판독 이미지가 여기에 표시됩니다.<br /><span style="font-size:11.5px;color:var(--text-muted);">아래 네이버증권·트레이딩뷰 실차트 바로가기로 바로 확인하실 수 있습니다.</span></div>`;
+      } finally {
+        if (chartAbortController === currentController) {
+          chartAbortController = null;
+        }
+      }
+    }
+
+    function closeDetailModal() {
+      if (chartAbortController) {
+        chartAbortController.abort();
+        chartAbortController = null;
+      }
+      document.getElementById("detailModalOverlay").classList.remove("open");
+      activeStockCode = null;
+    }
+
+    function backToDateModal() {
+      closeDetailModal();
+      if (activeDateKey && EVENTS[activeDateKey]) {
+        document.getElementById("dateModalOverlay").classList.add("open");
+      }
+    }
+
+    // =========================================================================
+    // 6. CLIPBOARD & JSON IMPORT / AUTO-REFRESH
+    // =========================================================================
+    function copyToClipboard(text) {
+      const done = () => showToast(`영웅문 종목코드 복사 완료: ${text}`);
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        onSuccess();
+      } catch (e) {
+        showToast("복사에 실패했습니다. 코드를 직접 선택해 주세요.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function applyImportedData(payload, sourceLabel, silent = false) {
+      if (!payload || typeof payload !== "object") {
+        showToast("올바른 JSON 객체 형식이 아닙니다.");
+        return;
+      }
+      const nextStocks = payload.stocks || payload.STOCKS;
+      const nextEvents = payload.events || payload.EVENTS;
+      const nextAnalysis = payload.analysis || payload.ANALYSIS;
+
+      let updatedParts = [];
+      if (nextStocks && typeof nextStocks === "object") {
+        STOCKS = nextStocks;
+        updatedParts.push(`종목 ${Object.keys(STOCKS).length}개`);
+      }
+      if (nextEvents && typeof nextEvents === "object") {
+        // Keep ev.dante and all existing fields intact when merging
+        EVENTS = Object.assign({}, EVENTS, nextEvents);
+        updatedParts.push(`일정 ${Object.keys(nextEvents).length}건`);
+      }
+      if (nextAnalysis && typeof nextAnalysis === "object") {
+        ANALYSIS = Object.assign({}, ANALYSIS, nextAnalysis);
+        updatedParts.push(`분석 ${Object.keys(nextAnalysis).length}건`);
+      }
+      if (payload.asOfDate) {
+        document.getElementById("dataDateLabel").textContent = String(payload.asOfDate);
+      }
+      if (payload.todayDate) {
+        todayDateKey = String(payload.todayDate);
+        const parts = todayDateKey.split("-");
+        if (parts.length === 3) {
+          const btnToday = document.getElementById("btnJumpToday");
+          if (btnToday) btnToday.textContent = `${Number(parts[1])}/${Number(parts[2])} 오늘`;
+        }
+      }
+      if (payload.updatedAt) {
+        document.getElementById("updatedAtLabel").textContent = `최종 갱신: ${String(payload.updatedAt)}`;
+      }
+      if (updatedParts.length === 0) {
+        if (!silent) showToast("JSON에 stocks/events/analysis 키가 없습니다.");
+        return false;
+      }
+
+      renderKPIs();
+      renderCalendar();
+      renderAllStocks();
+      renderSearchBar();
+      if (activeDateKey && EVENTS[activeDateKey] && document.getElementById("dateModalOverlay").classList.contains("open")) {
+        const prevModalFilter = modalFilter;
+        openDateModal(activeDateKey);
+        modalFilter = prevModalFilter;
+        syncChipUI("modalFilterChips", modalFilter);
+        renderDateModalStocks();
+      }
+      if (activeStockCode && STOCKS[activeStockCode] && document.getElementById("detailModalOverlay").classList.contains("open")) {
+        openDetailModal(activeStockCode, cameFromDateModal);
+      }
+      chartCache = {};
+      if (!silent) {
+        showToast(`${sourceLabel} 반영 완료 (${updatedParts.join(", ")})`);
+      }
+      return true;
+    }
+
+    function setRefreshStatus(text, tone = "") {
+      const badge = document.getElementById("refreshStatusBadge");
+      if (!badge) return;
+      badge.textContent = text;
+      badge.className = tone ? `status-badge ${tone}` : "status-badge";
+    }
+
+    function updateCountdownUI() {
+      const el = document.getElementById("autoRefreshTimer");
+      if (!el) return;
+      const m = String(Math.floor(autoRefreshRemaining / 60)).padStart(2, "0");
+      const s = String(autoRefreshRemaining % 60).padStart(2, "0");
+      el.textContent = `자동 ${m}:${s}`;
+    }
+
+    function resetAutoRefreshCountdown() {
+      autoRefreshRemaining = AUTO_REFRESH_SECONDS;
+      updateCountdownUI();
+    }
+
+    function startAutoRefreshTimer() {
+      if (autoRefreshIntervalId) clearInterval(autoRefreshIntervalId);
+      autoRefreshRemaining = AUTO_REFRESH_SECONDS;
+      updateCountdownUI();
+      autoRefreshIntervalId = setInterval(() => {
+        if (isRefreshing) return;
+        autoRefreshRemaining--;
+        if (autoRefreshRemaining <= 0) {
+          refreshDataAuto(false);
+          autoRefreshRemaining = AUTO_REFRESH_SECONDS;
+        }
+        updateCountdownUI();
+      }, 1000);
+    }
+
+    async function refreshDataAuto(isManual = true) {
+      if (isRefreshing) {
+        if (isManual) showToast("이미 데이터 수집·분석이 진행 중입니다.");
+        return;
+      }
+      isRefreshing = true;
+      const btn = document.getElementById("btnRefreshAuto");
+      const origLabel = btn ? btn.textContent : "↻ 지금 갱신";
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "수집·분석 중...";
+      }
+      setRefreshStatus("수집·분석 중...", "busy");
+
+      const ts = Date.now();
+      try {
+        // 1차: 클라우드 배포(Vercel + GitHub Actions) ./data/latest_data.json
+        const cloudRes = await fetch(`./data/latest_data.json?t=${ts}`, { cache: "no-store" });
+        if (!cloudRes.ok) throw new Error(`DATA HTTP ${cloudRes.status}`);
+        const cloudData = await cloudRes.json();
+        const applied = applyImportedData(cloudData, "data/latest_data.json", !isManual);
+        if (applied) {
+          setRefreshStatus(cloudData.updatedAt ? `최신 반영 (${cloudData.updatedAt})` : "최신 JSON 반영", "ok");
+        } else {
+          setRefreshStatus("JSON 형식 확인 필요", "warn");
+        }
+        resetAutoRefreshCountdown();
+      } catch (cloudErr) {
+        // 2차 폴백: 루트 ./latest_data.json
+        try {
+          const fallbackRes = await fetch(`./latest_data.json?t=${ts}`, { cache: "no-store" });
+          if (!fallbackRes.ok) throw new Error(`JSON HTTP ${fallbackRes.status}`);
+          const fallbackData = await fallbackRes.json();
+          const applied = applyImportedData(fallbackData, "latest_data.json", !isManual);
+          if (applied) {
+            setRefreshStatus(fallbackData.updatedAt ? `최신 반영 (${fallbackData.updatedAt})` : "latest_data.json 반영", "ok");
+          } else {
+            setRefreshStatus("JSON 형식 확인 필요", "warn");
+          }
+          resetAutoRefreshCountdown();
+        } catch (jsonErr) {
+          setRefreshStatus("내장 기본 데이터 사용 중", "warn");
+          if (isManual) {
+            showToast("최신 JSON 파일을 찾지 못했습니다. 내장 기본 데이터를 유지합니다. (수동 JSON 불러오기 가능)");
+          }
+        }
+      } finally {
+        isRefreshing = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = origLabel;
+        }
+      }
+    }
+
+    function handleManualJsonFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          applyImportedData(parsed, file.name);
+        } catch (err) {
+          showToast("JSON 파싱 오류: 파일 형식을 확인해 주세요.");
+        }
+      };
+      reader.readAsText(file, "utf-8");
+      event.target.value = "";
+    }
+
+    // =========================================================================
+    // 7. EVENT WIRING
+    // =========================================================================
+    function syncChipUI(containerId, filterVal) {
+      document.querySelectorAll(`#${containerId} .chip`).forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === filterVal);
+      });
+    }
+
+    function init() {
+      // Month navigation
+      document.getElementById("btnPrevMonth").addEventListener("click", () => {
+        currentMonth--;
+        if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+        renderKPIs();
+        renderCalendar();
+      });
+
+      document.getElementById("btnNextMonth").addEventListener("click", () => {
+        currentMonth++;
+        if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+        renderKPIs();
+        renderCalendar();
+      });
+
+      document.getElementById("btnJumpToday").addEventListener("click", () => {
+        todayDateKey = getLocalTodayKey();
+        const [y, m] = todayDateKey.split("-").map(Number);
+        if (y && m) {
+          currentYear = y;
+          currentMonth = m - 1;
+        }
+        const pcLabel = document.getElementById("pcTodayLabel");
+        if (pcLabel) pcLabel.textContent = todayDateKey;
+        renderKPIs();
+        renderCalendar();
+        if (EVENTS[todayDateKey]) {
+          openDateModal(todayDateKey);
+        } else {
+          const targetKey = pickDefaultEventDate(todayDateKey);
+          if (targetKey && EVENTS[targetKey]) {
+            activeDateKey = targetKey;
+            renderCalendar();
+            showToast(`오늘(${todayDateKey}) 일정이 없어 가장 가까운 일정(${targetKey})을 표시했습니다.`);
+          }
+        }
+      });
+
+      // Global filter chips
+      document.querySelectorAll("#globalFilterChips .chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          globalFilter = btn.dataset.filter;
+          syncChipUI("globalFilterChips", globalFilter);
+          renderCalendar();
+          renderAllStocks();
+          renderSearchBar();
+        });
+      });
+
+      // Modal filter chips
+      document.querySelectorAll("#modalFilterChips .chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          modalFilter = btn.dataset.filter;
+          syncChipUI("modalFilterChips", modalFilter);
+          renderDateModalStocks();
+        });
+      });
+
+      // Search input
+      const searchInput = document.getElementById("globalSearch");
+      searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value;
+        renderCalendar();
+        renderAllStocks();
+        renderSearchBar();
+      });
+      document.getElementById("btnClearSearch").addEventListener("click", () => {
+        searchInput.value = "";
+        searchQuery = "";
+        renderCalendar();
+        renderAllStocks();
+        renderSearchBar();
+      });
+      document.getElementById("btnCloseSearchBar").addEventListener("click", () => {
+        document.getElementById("searchResultsBar").classList.remove("show");
+      });
+
+      // Sort selector
+      document.getElementById("sortSelect").addEventListener("change", (e) => {
+        sortBy = e.target.value;
+        renderAllStocks();
+        renderSearchBar();
+        if (document.getElementById("dateModalOverlay").classList.contains("open")) {
+          renderDateModalStocks();
+        }
+      });
+
+      // Data import buttons
+      document.getElementById("btnRefreshAuto").addEventListener("click", () => refreshDataAuto(true));
+      document.getElementById("jsonFileInput").addEventListener("change", handleManualJsonFile);
+
+      // Modal controls
+      document.getElementById("btnCloseDateModal").addEventListener("click", closeDateModal);
+      document.getElementById("btnCloseDetailModal").addEventListener("click", closeDetailModal);
+      document.getElementById("btnBackToDate").addEventListener("click", backToDateModal);
+
+      document.getElementById("dateModalOverlay").addEventListener("click", (e) => {
+        if (e.target.id === "dateModalOverlay") closeDateModal();
+      });
+      document.getElementById("detailModalOverlay").addEventListener("click", (e) => {
+        if (e.target.id === "detailModalOverlay") closeDetailModal();
+      });
+
+      // ESC key support
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (document.getElementById("detailModalOverlay").classList.contains("open")) {
+          if (cameFromDateModal && activeDateKey) backToDateModal();
+          else closeDetailModal();
+        } else if (document.getElementById("dateModalOverlay").classList.contains("open")) {
+          closeDateModal();
+        }
+      });
+
+      // Resolve initial local date, month, and selected event date
+      todayDateKey = getLocalTodayKey();
+      const pcLabel = document.getElementById("pcTodayLabel");
+      if (pcLabel) pcLabel.textContent = todayDateKey;
+      const tParts = todayDateKey.split("-").map(Number);
+      const btnToday = document.getElementById("btnJumpToday");
+      if (btnToday && tParts.length === 3) {
+        btnToday.textContent = `${tParts[1]}/${tParts[2]} 오늘`;
+      }
+
+      // Show today's month if within 2026-12 ~ 2027-01 (or has events), else 2026-12
+      const ym = todayDateKey.slice(0, 7);
+      const hasEventsInYm = Object.keys(EVENTS).some((k) => k.startsWith(ym + "-"));
+      if (ym === "2026-12" || ym === "2027-01" || hasEventsInYm) {
+        currentYear = tParts[0];
+        currentMonth = tParts[1] - 1;
+      } else {
+        currentYear = 2026;
+        currentMonth = 11;
+      }
+      activeDateKey = pickDefaultEventDate(todayDateKey);
+
+      // Initial render
+      renderKPIs();
+      renderCalendar();
+      renderAllStocks();
+      startAutoRefreshTimer();
+      refreshDataAuto(false);
+    }
+
+    function pickDefaultEventDate(todayKey) {
+      const keys = Object.keys(EVENTS).filter((k) => !EVENTS[k].refOnly).sort();
+      if (keys.length === 0) return Object.keys(EVENTS).sort()[0] || null;
+      if (EVENTS[todayKey]) return todayKey;
+      const upcoming = keys.find((k) => k >= todayKey);
+      if (upcoming) return upcoming;
+      return keys[keys.length - 1];
+    }
+
+    init();
+  </script>
+</body>
+</html>
