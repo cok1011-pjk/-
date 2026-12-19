@@ -1,46 +1,80 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-종목검색기 클라우드 자동 갱신 스크립트 (v3)
+종목검색기 클라우드 자동 갱신 스크립트 (v4)
 - pykrx로 일봉 OHLCV(~480거래일) + 20영업일 수급·외인지분율·시가총액을 수집합니다.
-- 해외 IP(GitHub Actions) 등에서 수급·외인지분·시총 조회가 실패하거나 빈 값(0)이면
-  절대 0.0으로 덮어쓰지 않고 기존 data/latest_data.json 값을 그대로 보존합니다.
-- OHLCV 실데이터로 단테 세력 판별 5가지 체크리스트(forcesChecks)를 자동 계산합니다.
+- 외부 유료 API 키 없이 표준 라이브러리(urllib + xml.etree.ElementTree)만으로:
+  1) 삼프로TV & 주식단테 공개 YouTube RSS 최신 영상 목록 수집
+  2) Google News RSS(한국어) 당일 증시·종목별 최근 뉴스 수집 및 투명한 키워드 감성 분류
+  3) 오늘(KST) 일정(events[today_key]) 및 종목별 최신 뉴스·영상 매칭 업데이트
+- 휴장일/네트워크 실패 시 가짜 데이터 생성 없이 기존 data/latest_data.json 값을 보존합니다.
 """
 
 from __future__ import annotations
 
+import html
 import json
+import re
 import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 
 try:
     from pykrx import stock as krx
 except ImportError:
-    print("[ERROR] pykrx가 설치되어 있지 않습니다. pip install -r requirements.txt", file=sys.stderr)
-    sys.exit(1)
+    krx = None
+    print("[WARN] pykrx 미설치 — 뉴스·유튜브 RSS만 갱신합니다.", file=sys.stderr)
 
 KST = timezone(timedelta(hours=9))
 OUTPUT_PATH = Path("data/latest_data.json")
+USER_AGENT = "Mozilla/5.0 (compatible; StockScreenerBot/4.0; +https://github.com/)"
 
-TARGET_TICKERS: List[Dict[str, str]] = [
-    {"code": "290550", "name": "디케이티", "market": "KOSDAQ", "sector": "반도체·IT부품(AI/디바이스)", "pattern": "yeok", "tech": "단테추천"},
-    {"code": "121600", "name": "나노신소재", "market": "KOSDAQ", "sector": "2차전지 소재(CNT 도전재)", "pattern": "odori", "tech": "오돌이"},
-    {"code": "322000", "name": "HD현대에너지솔루션", "market": "KOSPI", "sector": "신재생·전력/에너지", "pattern": "yeok", "tech": "역매공파"},
-    {"code": "096530", "name": "씨젠", "market": "KOSDAQ", "sector": "바이오·진단", "pattern": "yeok", "tech": "단테추천"},
-    {"code": "328130", "name": "루닛", "market": "KOSDAQ", "sector": "AI 의료·바이오", "pattern": "yeok", "tech": "역매공파"},
-    {"code": "352820", "name": "하이브", "market": "KOSPI", "sector": "엔터·미디어", "pattern": "yeok", "tech": "역매공파"},
-    {"code": "373220", "name": "LG에너지솔루션", "market": "KOSPI", "sector": "2차전지 대형주(ESS·배터리)", "pattern": "odori", "tech": "오돌이"},
-    {"code": "003670", "name": "포스코퓨처엠", "market": "KOSPI", "sector": "2차전지 소재(양극재·음극재)", "pattern": "odori", "tech": "오돌이"},
-    {"code": "068270", "name": "셀트리온", "market": "KOSPI", "sector": "바이오 대형주", "pattern": "yeok", "tech": "단테추천"},
-    {"code": "066570", "name": "LG전자", "market": "KOSPI", "sector": "AI 가전·냉각공조(HVAC)·전장", "pattern": "yeok", "tech": "역매공파"},
-    {"code": "036810", "name": "에프에스티", "market": "KOSDAQ", "sector": "반도체 장비·EUV 펠리클", "pattern": "odori", "tech": "오돌이"},
-    {"code": "247540", "name": "에코프로비엠", "market": "KOSDAQ", "sector": "2차전지 양극재", "pattern": "odori", "tech": "오돌이"},
+# 검증된 공식 YouTube 채널 ID
+YOUTUBE_CHANNELS: Dict[str, Dict[str, str]] = {
+    "sampro": {
+        "name": "삼프로TV 3PROTV",
+        "channel_id": "UChlv4GSd7OQl3js-jkLOnFA",
+    },
+    "dante": {
+        "name": "주식단테",
+        "channel_id": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+    },
+}
+
+TARGET_TICKERS: List[Dict[str, Any]] = [
+    {"code": "290550", "name": "디케이티", "market": "KOSDAQ", "sector": "반도체·IT부품(AI/디바이스)", "pattern": "yeok", "tech": "단테추천", "keywords": ["디케이티", "IT부품", "AI안경", "AI 안경", "CES", "마이크론", "반도체"]},
+    {"code": "121600", "name": "나노신소재", "market": "KOSDAQ", "sector": "2차전지 소재(CNT 도전재)", "pattern": "odori", "tech": "오돌이", "keywords": ["나노신소재", "2차전지", "이차전지", "CNT", "ESS", "전고체"]},
+    {"code": "322000", "name": "HD현대에너지솔루션", "market": "KOSPI", "sector": "신재생·전력/에너지", "pattern": "yeok", "tech": "역매공파", "keywords": ["HD현대에너지솔루션", "에너지솔루션", "태양광", "전력", "신재생", "데이터센터"]},
+    {"code": "096530", "name": "씨젠", "market": "KOSDAQ", "sector": "바이오·진단", "pattern": "yeok", "tech": "단테추천", "keywords": ["씨젠", "바이오", "헬스케어", "진단", "JP모건"]},
+    {"code": "328130", "name": "루닛", "market": "KOSDAQ", "sector": "AI 의료·바이오", "pattern": "yeok", "tech": "역매공파", "keywords": ["루닛", "AI의료", "의료AI", "바이오", "헬스케어", "JP모건"]},
+    {"code": "352820", "name": "하이브", "market": "KOSPI", "sector": "엔터·미디어", "pattern": "yeok", "tech": "역매공파", "keywords": ["하이브", "엔터", "BTS", "한한령", "K팝"]},
+    {"code": "373220", "name": "LG에너지솔루션", "market": "KOSPI", "sector": "2차전지 대형주(ESS·배터리)", "pattern": "odori", "tech": "오돌이", "keywords": ["LG에너지솔루션", "LG엔솔", "2차전지", "이차전지", "배터리", "ESS"]},
+    {"code": "003670", "name": "포스코퓨처엠", "market": "KOSPI", "sector": "2차전지 소재(양극재·음극재)", "pattern": "odori", "tech": "오돌이", "keywords": ["포스코퓨처엠", "양극재", "음극재", "2차전지", "이차전지"]},
+    {"code": "068270", "name": "셀트리온", "market": "KOSPI", "sector": "바이오 대형주", "pattern": "yeok", "tech": "단테추천", "keywords": ["셀트리온", "바이오", "헬스케어", "JP모건", "시밀러"]},
+    {"code": "066570", "name": "LG전자", "market": "KOSPI", "sector": "AI 가전·냉각공조(HVAC)·전장", "pattern": "yeok", "tech": "역매공파", "keywords": ["LG전자", "냉각", "공조", "HVAC", "전장", "CES"]},
+    {"code": "036810", "name": "에프에스티", "market": "KOSDAQ", "sector": "반도체 장비·EUV 펠리클", "pattern": "odori", "tech": "오돌이", "keywords": ["에프에스티", "EUV", "펠리클", "반도체", "소부장"]},
+    {"code": "247540", "name": "에코프로비엠", "market": "KOSDAQ", "sector": "2차전지 양극재", "pattern": "odori", "tech": "오돌이", "keywords": ["에코프로비엠", "에코프로", "양극재", "2차전지", "이차전지"]},
 ]
+
+# 투명한 키워드 기반 감성 분류 사전
+POSITIVE_KEYWORDS = [
+    "상승", "강세", "수주", "계약", "호실적", "실적 개선", "흑자", "신고가",
+    "급등", "반등", "돌파", "확대", "출시", "승인", "서프라이즈", "회복", "목표가 상향"
+]
+NEGATIVE_KEYWORDS = [
+    "하락", "급락", "약세", "적자", "부진", "우려", "리스크", "제재",
+    "리콜", "소송", "목표가 하향", "하향", "중단", "폭락", "급감"
+]
+NEUTRAL_PHRASES = ["금리 인상 제외", "인상 제외", "우려 해소", "리스크 완화"]
 
 
 def round_krw(price: float) -> int:
@@ -57,6 +91,181 @@ def round_krw(price: float) -> int:
     return int(round(price / step) * step)
 
 
+def clean_text(raw: Optional[str]) -> str:
+    if not raw:
+        return ""
+    s = html.unescape(str(raw))
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def http_get_text(url: str, timeout: int = 8) -> Optional[str]:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read()
+            return raw.decode("utf-8", errors="replace")
+    except Exception as exc:
+        print(f"[WARN] HTTP 요청 실패 ({url[:90]}...): {exc}", file=sys.stderr)
+        return None
+
+
+def classify_sentiment(title: str) -> str:
+    """키워드 기반 자동 분류 (긍정/유의/중립)"""
+    t = clean_text(title)
+    for phrase in NEUTRAL_PHRASES:
+        t = t.replace(phrase, "")
+    pos_hits = sum(1 for kw in POSITIVE_KEYWORDS if kw in t)
+    neg_hits = sum(1 for kw in NEGATIVE_KEYWORDS if kw in t)
+    if pos_hits > neg_hits:
+        return "긍정"
+    if neg_hits > pos_hits:
+        return "유의"
+    return "중립"
+
+
+def _parse_dt_to_kst_date(raw_dt: str) -> Optional[datetime]:
+    if not raw_dt:
+        return None
+    s = raw_dt.strip()
+    try:
+        # ISO 8601 (YouTube RSS)
+        if "T" in s:
+            dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+            return dt.astimezone(KST)
+    except Exception:
+        pass
+    try:
+        # RFC 2822 (Google News RSS)
+        dt = parsedate_to_datetime(s)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(KST)
+    except Exception:
+        return None
+
+
+def parse_youtube_rss(xml_text: str, now_kst: datetime, max_items: int = 5) -> List[Dict[str, str]]:
+    """YouTube 공식 Atom RSS XML 파싱 → [{title, published, dateLabel, url}]"""
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError as exc:
+        print(f"[WARN] YouTube RSS XML 파싱 실패: {exc}", file=sys.stderr)
+        return []
+
+    ns = {"atom": "http://www.w3.org/2005/Atom"}
+    items: List[Dict[str, str]] = []
+    cutoff = now_kst - timedelta(days=7)
+
+    for entry in root.findall("atom:entry", ns):
+        title_el = entry.find("atom:title", ns)
+        pub_el = entry.find("atom:published", ns)
+        link_el = entry.find("atom:link", ns)
+        title = clean_text(title_el.text if title_el is not None else "")
+        url = (link_el.attrib.get("href", "") if link_el is not None else "").strip()
+        if not title or not url.startswith(("https://", "http://")):
+            continue
+
+        dt_kst = _parse_dt_to_kst_date(pub_el.text if pub_el is not None else "")
+        pub_date = dt_kst.strftime("%Y-%m-%d") if dt_kst else ""
+        date_label = dt_kst.strftime("%m/%d") if dt_kst else ""
+        items.append({
+            "title": title,
+            "published": pub_date,
+            "dateLabel": date_label,
+            "url": url,
+            "_recent": "1" if (dt_kst is None or dt_kst >= cutoff) else "0",
+        })
+
+    recent_only = [it for it in items if it["_recent"] == "1"]
+    selected = (recent_only if recent_only else items)[:max_items]
+    for it in selected:
+        it.pop("_recent", None)
+    return selected
+
+
+def parse_google_news_rss(xml_text: str, max_items: int = 3) -> List[Dict[str, str]]:
+    """Google News RSS XML 파싱 → [{title, published, dateLabel, url, sentiment}]"""
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError as exc:
+        print(f"[WARN] Google News RSS XML 파싱 실패: {exc}", file=sys.stderr)
+        return []
+
+    results: List[Dict[str, str]] = []
+    for item in root.findall("./channel/item"):
+        title = clean_text(item.findtext("title"))
+        link = clean_text(item.findtext("link"))
+        pub_raw = clean_text(item.findtext("pubDate"))
+        if not title or not link.startswith(("https://", "http://")):
+            continue
+        dt_kst = _parse_dt_to_kst_date(pub_raw)
+        pub_date = dt_kst.strftime("%Y-%m-%d") if dt_kst else ""
+        date_label = dt_kst.strftime("%m/%d") if dt_kst else ""
+        results.append({
+            "title": title,
+            "published": pub_date,
+            "dateLabel": date_label,
+            "url": link,
+            "sentiment": classify_sentiment(title),
+        })
+        if len(results) >= max_items:
+            break
+    return results
+
+
+def fetch_latest_youtube_videos(now_kst: datetime, existing_videos: Dict[str, Any]) -> Dict[str, List[Dict[str, str]]]:
+    out: Dict[str, List[Dict[str, str]]] = {
+        "sampro": list(existing_videos.get("sampro", [])) if isinstance(existing_videos, dict) else [],
+        "dante": list(existing_videos.get("dante", [])) if isinstance(existing_videos, dict) else [],
+    }
+    for key, info in YOUTUBE_CHANNELS.items():
+        rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={info['channel_id']}"
+        xml_text = http_get_text(rss_url, timeout=8)
+        if xml_text:
+            parsed = parse_youtube_rss(xml_text, now_kst, max_items=5)
+            if parsed:
+                out[key] = parsed
+                print(f"[OK] YouTube RSS {info['name']}: {len(parsed)}개 수집")
+            else:
+                print(f"[WARN] YouTube RSS {info['name']}: 파싱 결과 0건 → 기존 값 보존", file=sys.stderr)
+        else:
+            print(f"[WARN] YouTube RSS {info['name']}: 조회 실패 → 기존 값 보존", file=sys.stderr)
+        time.sleep(0.35)
+    return out
+
+
+def fetch_google_news(query: str, max_items: int = 3) -> List[Dict[str, str]]:
+    encoded_q = urllib.parse.quote(query, safe="")
+    url = f"https://news.google.com/rss/search?q={encoded_q}&hl=ko&gl=KR&ceid=KR:ko"
+    xml_text = http_get_text(url, timeout=8)
+    if not xml_text:
+        return []
+    return parse_google_news_rss(xml_text, max_items=max_items)
+
+
+def match_latest_video_for_stock(videos: List[Dict[str, str]], keywords: List[str]) -> Optional[Dict[str, str]]:
+    for v in videos:
+        title = v.get("title", "")
+        if any(kw and kw.lower() in title.lower() for kw in keywords):
+            return v
+    return None
+
+
+def compute_broadcast_updated_at(latest_videos: Dict[str, List[Dict[str, str]]], fallback_date: str) -> str:
+    dates: List[str] = []
+    for arr in latest_videos.values():
+        if isinstance(arr, list):
+            for v in arr:
+                p = str(v.get("published", "")).strip()
+                if re.match(r"^\d{4}-\d{2}-\d{2}$", p):
+                    dates.append(p)
+    if dates:
+        return max(dates).replace("-", ".")
+    return fallback_date.replace("-", ".")
+
+
 def load_existing() -> Dict[str, Any]:
     if OUTPUT_PATH.exists():
         try:
@@ -69,6 +278,8 @@ def load_existing() -> Dict[str, Any]:
 
 
 def get_last_business_date(now_kst: datetime) -> Optional[str]:
+    if krx is None:
+        return None
     end = now_kst.strftime("%Y%m%d")
     start = (now_kst - timedelta(days=15)).strftime("%Y%m%d")
     try:
@@ -164,13 +375,9 @@ def compute_forces_checks(ohlcv) -> List[Dict[str, str]]:
         ma_detail = f"장기이평 일부 데이터 부족 ({len(close)}일)"
 
     # 4) 공구리 · 개미털기(언더슈팅) — 최근 80거래일
-    low80_series = low.tail(80)
-    high80_series = high.tail(80)
-    box_low = float(low80_series.min())
-    box_high = float(high80_series.max())
+    box_low = float(low.tail(80).min())
+    box_high = float(high.tail(80).max())
     box_amp = ((box_high - box_low) / box_low * 100.0) if box_low > 0 else 0.0
-
-    # 최근 15거래일 내 하단 지지 근접(하단 +3% 이내) 후 복귀 여부
     recent_low15 = float(low.tail(15).min())
     undershoot_recovered = (recent_low15 <= box_low * 1.03 and last_close > box_low * 1.05 and vol_cooling)
 
@@ -215,11 +422,9 @@ def compute_forces_checks(ohlcv) -> List[Dict[str, str]]:
     ]
 
 
-def analyze_ticker(
-    meta: Dict[str, str],
-    end_date: str,
-    prev_stock: Dict[str, Any],
-) -> Optional[Dict[str, Any]]:
+def analyze_ticker_pykrx(meta: Dict[str, Any], end_date: str) -> Optional[Dict[str, Any]]:
+    if krx is None:
+        return None
     code = meta["code"]
     end_dt = datetime.strptime(end_date, "%Y%m%d")
     start_ohlcv = (end_dt - timedelta(days=760)).strftime("%Y%m%d")
@@ -248,7 +453,6 @@ def analyze_ticker(
 
     forces_checks = compute_forces_checks(ohlcv)
 
-    # 박스권 / 기준봉 기반 가격대 계산
     box20_low = float(low.tail(20).min())
     box60_high = float(high.tail(60).max())
     box120_high = float(high.tail(120).max())
@@ -265,7 +469,6 @@ def analyze_ticker(
     t2 = round_krw(max(t1 * 1.06, (ema224 if ema224 and ema224 > last_close else box120_high)))
     t3 = round_krw(max(t2 * 1.06, high_250))
 
-    # --- 수급·외인지분·시총: 빈 값/예외 시 절대 0.0으로 덮어쓰지 않음 ---
     stock_record: Dict[str, Any] = {
         "code": code,
         "name": meta["name"],
@@ -347,7 +550,6 @@ def analyze_ticker(
     except Exception as exc:
         print(f"[WARN] {code} 시가총액 조회 실패({exc}) → 기존 값 보존", file=sys.stderr)
 
-    # 수급강도는 실제 수급 + 시총이 모두 정상일 때만 재계산
     if got_supply and mcap_eok > 0:
         intensity = (fx_buy + inst_buy) / mcap_eok * 100.0
         stock_record["intensity"] = round(intensity, 3)
@@ -372,13 +574,8 @@ def analyze_ticker(
         "forcesChecks": forces_checks,
     }
 
-    # 수급 요약 텍스트는 실제 수급/지분율이 수집된 경우에만 갱신 (0.0 문자열 방지)
     if got_supply:
-        exh_txt = (
-            f" 외인지분 {fx_ratio:.2f}%({fx_chg:+.2f}%p)."
-            if got_exh
-            else ""
-        )
+        exh_txt = f" 외인지분 {fx_ratio:.2f}%({fx_chg:+.2f}%p)." if got_exh else ""
         analysis_record["supplySummary"] = (
             f"20영업일 누적: 외인({fx_buy:+.1f}억)·기관({inst_buy:+.1f}억)·연기금({pension:+.1f}억)·"
             f"투신({trust:+.1f}억) vs 개인({retail:+.1f}억).{exh_txt}"
@@ -387,67 +584,172 @@ def analyze_ticker(
     return {"stock": stock_record, "analysis": analysis_record}
 
 
+def build_today_event(
+    today_key: str,
+    market_news: List[Dict[str, str]],
+    latest_videos: Dict[str, List[Dict[str, str]]],
+    existing_event: Dict[str, Any],
+    top_codes: List[str],
+) -> Optional[Dict[str, Any]]:
+    if not market_news and not latest_videos.get("sampro") and not latest_videos.get("dante"):
+        return existing_event if existing_event else None
+
+    mm_dd = f"{today_key[5:7]}/{today_key[8:10]}"
+    ev = dict(existing_event or {})
+    ev["badge"] = f"{mm_dd} 자동 갱신"
+
+    if market_news:
+        ev["title"] = market_news[0]["title"]
+        ev["summary"] = " · ".join(f"[{n['sentiment']}] {n['title']}" for n in market_news[:3])
+        ev["newsItems"] = market_news[:3]
+
+    sampro_list = latest_videos.get("sampro", [])
+    if sampro_list:
+        v0 = sampro_list[0]
+        ev["sampro"] = f"삼프로TV({v0.get('dateLabel', mm_dd)}) 최신 영상: {v0['title']} (영상: {v0['url']} )"
+
+    dante_list = latest_videos.get("dante", [])
+    if dante_list:
+        d0 = dante_list[0]
+        ev["dante"] = f"주식단테({d0.get('dateLabel', mm_dd)}) 최신 영상: {d0['title']} (영상: {d0['url']} )"
+
+    if not ev.get("stocks"):
+        ev["stocks"] = top_codes
+    return ev
+
+
 def main() -> int:
     now_kst = datetime.now(KST)
-    last_biz = get_last_business_date(now_kst)
-    if not last_biz:
-        print("[INFO] 최근 거래일 확인 불가(휴장/네트워크 오류). 기존 data/latest_data.json을 보존합니다.")
-        return 0
+    today_key = now_kst.strftime("%Y-%m-%d")
 
     existing = load_existing()
     prev_stocks: Dict[str, Any] = existing.get("stocks", {}) if isinstance(existing, dict) else {}
     prev_analysis: Dict[str, Any] = existing.get("analysis", {}) if isinstance(existing, dict) else {}
+    prev_events: Dict[str, Any] = existing.get("events", {}) if isinstance(existing, dict) else {}
+    prev_videos: Dict[str, Any] = existing.get("latestVideos", {}) if isinstance(existing, dict) else {}
 
-    new_stocks: Dict[str, Any] = {}
-    new_analysis: Dict[str, Any] = {}
+    final_stocks: Dict[str, Any] = {k: dict(v) for k, v in prev_stocks.items() if isinstance(v, dict)}
+    final_analysis: Dict[str, Any] = {k: dict(v) for k, v in prev_analysis.items() if isinstance(v, dict)}
+    final_events: Dict[str, Any] = {k: dict(v) for k, v in prev_events.items() if isinstance(v, dict)}
 
+    # 1. pykrx 일봉·수급 갱신 (주말/실패 시 기존 값 보존)
+    last_biz = get_last_business_date(now_kst)
+    if last_biz:
+        updated_pykrx = 0
+        for meta in TARGET_TICKERS:
+            code = meta["code"]
+            try:
+                res = analyze_ticker_pykrx(meta, last_biz)
+            except Exception as exc:
+                print(f"[WARN] {code} pykrx 예외: {exc}", file=sys.stderr)
+                res = None
+            if res is not None:
+                merged_st = dict(final_stocks.get(code, {}))
+                merged_st.update(res["stock"])
+                final_stocks[code] = merged_st
+
+                merged_an = dict(final_analysis.get(code, {}))
+                merged_an.update(res["analysis"])
+                final_analysis[code] = merged_an
+                updated_pykrx += 1
+
+        if updated_pykrx > 0 and all(float(s.get("intensity", 0.0) or 0.0) != 0.0 for s in final_stocks.values()):
+            ranked = sorted(final_stocks.values(), key=lambda s: float(s.get("intensity", 0.0)), reverse=True)
+            for idx, rec in enumerate(ranked, start=1):
+                rec["rank"] = idx
+        print(f"[OK] pykrx 갱신 완료: {updated_pykrx}종목 (기준일 {last_biz})")
+    else:
+        print("[INFO] 최근 거래일 확인 불가(휴장/네트워크 오류) — 기존 수급·가격 보존, 뉴스·유튜브만 갱신")
+
+    # 2. YouTube 공개 RSS 최신 영상 수집 (주말/휴장일에도 항상 시도)
+    latest_videos = fetch_latest_youtube_videos(now_kst, prev_videos)
+
+    # 3. Google News RSS 당일 증시 뉴스 수집
+    market_news = fetch_google_news("코스피 코스닥 증시 마감 when:2d", max_items=3)
+    if market_news:
+        print(f"[OK] 시장 뉴스 RSS: {len(market_news)}건 수집")
+    else:
+        print("[WARN] 시장 뉴스 RSS: 조회 실패 또는 결과 없음", file=sys.stderr)
+    time.sleep(0.35)
+
+    # 4. 종목별 뉴스 + 최신 영상 키워드 매칭
+    news_hit_count = 0
     for meta in TARGET_TICKERS:
         code = meta["code"]
-        try:
-            result = analyze_ticker(meta, last_biz, prev_stocks.get(code, {}))
-        except Exception as exc:
-            print(f"[WARN] {code} 수집 예외: {exc}", file=sys.stderr)
-            result = None
+        name = meta["name"]
+        st_rec = dict(final_stocks.get(code, {}))
+        an_rec = dict(final_analysis.get(code, {}))
 
-        if result is not None:
-            merged_stock = dict(prev_stocks.get(code, {}))
-            merged_stock.update(result["stock"])
-            new_stocks[code] = merged_stock
+        # YouTube 키워드 매칭 (매칭된 경우에만 업데이트, 없으면 기존 코멘트 보존)
+        matched_sampro = match_latest_video_for_stock(latest_videos.get("sampro", []), meta["keywords"])
+        if matched_sampro:
+            st_rec["samproView"] = f"최신 영상({matched_sampro.get('dateLabel', '')}): {matched_sampro['title']}"
+            st_rec["samproLatestUrl"] = matched_sampro["url"]
 
-            merged_an = dict(prev_analysis.get(code, {}))
-            merged_an.update(result["analysis"])
-            new_analysis[code] = merged_an
+        matched_dante = match_latest_video_for_stock(latest_videos.get("dante", []), meta["keywords"])
+        if matched_dante:
+            st_rec["danteView"] = f"최신 영상({matched_dante.get('dateLabel', '')}): {matched_dante['title']}"
+            st_rec["danteLatestUrl"] = matched_dante["url"]
 
-    if not new_stocks:
-        print("[INFO] 유효하게 수집된 종목 데이터가 없어 기존 data/latest_data.json을 보존합니다.")
-        return 0
+        # Google News RSS (when:7d)
+        stock_news = fetch_google_news(f"{name} 주식 when:7d", max_items=3)
+        if stock_news:
+            news_hit_count += 1
+            top = stock_news[0]
+            date_prefix = f"{top['dateLabel']} " if top.get("dateLabel") else ""
+            st_rec["newsTag"] = f"{date_prefix}{top['title']}"[:90]
+            an_rec["upcomingNews"] = " · ".join(
+                f"({n.get('dateLabel', '')}) {n['title']}" for n in stock_news[:2]
+            )
+            an_rec["marketMood"] = (
+                f"최근 뉴스 키워드 자동 분류({top['sentiment']}): {top['title']}"
+            )
+            an_rec["impact"] = top["sentiment"]
+            an_rec["newsItems"] = stock_news
 
-    # 모든 종목의 intensity가 정상(>0 or !=0)인 경우에만 순위 재계산
-    if all(float(s.get("intensity", 0.0) or 0.0) != 0.0 for s in new_stocks.values()):
-        ranked = sorted(new_stocks.values(), key=lambda s: float(s.get("intensity", 0.0)), reverse=True)
-        for idx, rec in enumerate(ranked, start=1):
-            rec["rank"] = idx
+        if st_rec:
+            final_stocks[code] = st_rec
+        if an_rec:
+            final_analysis[code] = an_rec
+        time.sleep(0.35)
 
-    final_stocks = dict(prev_stocks)
-    final_stocks.update(new_stocks)
-    final_analysis = dict(prev_analysis)
-    final_analysis.update(new_analysis)
+    print(f"[OK] 종목별 뉴스 RSS 수집 완료: {news_hit_count}/{len(TARGET_TICKERS)}종목")
+
+    # 5. 오늘(KST) 일정 자동 생성/업데이트
+    top_codes = [m["code"] for m in TARGET_TICKERS[:6]]
+    today_ev = build_today_event(
+        today_key=today_key,
+        market_news=market_news,
+        latest_videos=latest_videos,
+        existing_event=final_events.get(today_key, {}),
+        top_codes=top_codes,
+    )
+    if today_ev:
+        final_events[today_key] = today_ev
+
+    broadcast_updated_at = compute_broadcast_updated_at(latest_videos, today_key)
+    as_of_label = (
+        f"{last_biz[:4]}-{last_biz[4:6]}-{last_biz[6:8]} (일봉 기준)"
+        if last_biz
+        else str(existing.get("asOfDate", "2026.11.16~12.11 실데이터"))
+    )
 
     payload: Dict[str, Any] = {
-        "asOfDate": f"{last_biz[:4]}-{last_biz[4:6]}-{last_biz[6:8]} (일봉 기준)",
-        "todayDate": now_kst.strftime("%Y-%m-%d"),
+        "asOfDate": as_of_label,
+        "todayDate": today_key,
         "updatedAt": now_kst.strftime("%Y-%m-%d %H:%M KST"),
+        "broadcastUpdatedAt": broadcast_updated_at,
+        "latestVideos": latest_videos,
         "stocks": final_stocks,
         "analysis": final_analysis,
+        "events": final_events,
     }
-    if "events" in existing and isinstance(existing["events"], dict):
-        payload["events"] = existing["events"]
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with OUTPUT_PATH.open("w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    print(f"[OK] {OUTPUT_PATH} 저장 완료 ({len(new_stocks)}종목, 기준일 {last_biz})")
+    print(f"[OK] {OUTPUT_PATH} 저장 완료 ({today_key}, 방송 반영 {broadcast_updated_at})")
     return 0
 
 

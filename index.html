@@ -1361,6 +1361,8 @@
           <div class="brand-sub">
             <span><span class="pill-dot"></span>오늘(PC): <strong id="pcTodayLabel">-</strong></span>
             <span>·</span>
+            <span>수집 기준일: <strong id="collectedDateLabel">-</strong></span>
+            <span>·</span>
             <span>수급 기준: <strong id="dataDateLabel">2026.11.16~12.11 실데이터</strong></span>
             <span>·</span>
             <span>방송 반영: <strong id="broadcastDateLabel">2026.12.17</strong></span>
@@ -1390,12 +1392,14 @@
     <!-- Broadcast Reference Links -->
     <div class="ref-strip">
       <span class="ref-label">참고 방송 (삼프로TV · 단테):</span>
-      <a class="ref-link" href="http://www.youtube.com/watch?v=UZ727ot3NwE" target="_blank" rel="noopener noreferrer">▶ 12/17 오전전체</a>
-      <a class="ref-link" href="http://www.youtube.com/watch?v=dlCU2b70lMo" target="_blank" rel="noopener noreferrer">▶ 12/17 단테사단</a>
-      <a class="ref-link" href="https://www.youtube.com/watch?v=08GTkpaEkM0" target="_blank" rel="noopener noreferrer">▶ 12/16 2시 마켓워치</a>
-      <a class="ref-link" href="https://www.youtube.com/watch?v=8-xwkjj7u7I" target="_blank" rel="noopener noreferrer">▶ 12/16 아침N투자</a>
-      <a class="ref-link" href="https://www.youtube.com/watch?v=aYj1RJd-0-o" target="_blank" rel="noopener noreferrer">▶ 12/15 오후방송</a>
-      <a class="ref-link" href="http://www.youtube.com/watch?v=JTB2a1NKq8s" target="_blank" rel="noopener noreferrer">▶ 12/17 주식재이 장전</a>
+      <span id="refLinksContainer" style="display:inline-flex;flex-wrap:wrap;gap:7px;align-items:center;">
+        <a class="ref-link" href="http://www.youtube.com/watch?v=UZ727ot3NwE" target="_blank" rel="noopener noreferrer">▶ 12/17 오전전체</a>
+        <a class="ref-link" href="http://www.youtube.com/watch?v=dlCU2b70lMo" target="_blank" rel="noopener noreferrer">▶ 12/17 단테사단</a>
+        <a class="ref-link" href="https://www.youtube.com/watch?v=08GTkpaEkM0" target="_blank" rel="noopener noreferrer">▶ 12/16 2시 마켓워치</a>
+        <a class="ref-link" href="https://www.youtube.com/watch?v=8-xwkjj7u7I" target="_blank" rel="noopener noreferrer">▶ 12/16 아침N투자</a>
+        <a class="ref-link" href="https://www.youtube.com/watch?v=aYj1RJd-0-o" target="_blank" rel="noopener noreferrer">▶ 12/15 오후방송</a>
+        <a class="ref-link" href="http://www.youtube.com/watch?v=JTB2a1NKq8s" target="_blank" rel="noopener noreferrer">▶ 12/17 주식재이 장전</a>
+      </span>
       <span style="margin-left:auto;font-size:11.5px;color:#93c5fd;">
         실차트(네이버 금융 공식 캔들 차트)는 별도 설치 없이 바로 열리며, 20일 수급·매물대 자동 재계산은 <code>latest_data.json</code> 업데이트 또는 Google Colab/채팅 갱신을 활용하세요.
       </span>
@@ -1968,6 +1972,15 @@
     let toastTimer = null;
     function getLocalTodayKey() {
       const now = new Date();
+      try {
+        const kst = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Seoul",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).format(now);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(kst)) return kst;
+      } catch (e) {}
       const y = now.getFullYear();
       const m = String(now.getMonth() + 1).padStart(2, "0");
       const d = String(now.getDate()).padStart(2, "0");
@@ -1980,6 +1993,76 @@
     let autoRefreshIntervalId = null;
     let chartCache = {};
     let chartAbortController = null;
+    let LATEST_VIDEOS = { sampro: [], dante: [] };
+    let BROADCAST_UPDATED_AT = "2026.12.17";
+    const DEFAULT_SAMPRO_LINKS = [
+      { label: "12/17 오전", url: "http://www.youtube.com/watch?v=UZ727ot3NwE" },
+      { label: "12/16 마켓워치", url: "https://www.youtube.com/watch?v=08GTkpaEkM0" },
+      { label: "12/15 오후", url: "https://www.youtube.com/watch?v=aYj1RJd-0-o" }
+    ];
+    const DEFAULT_DANTE_LINKS = [
+      { label: "12/17 단테사단", url: "http://www.youtube.com/watch?v=dlCU2b70lMo" },
+      { label: "12/17 주식재이 장전", url: "http://www.youtube.com/watch?v=JTB2a1NKq8s" }
+    ];
+    const DEFAULT_HEADER_LINKS = [
+      { label: "12/17 오전전체", url: "http://www.youtube.com/watch?v=UZ727ot3NwE" },
+      { label: "12/17 단테사단", url: "http://www.youtube.com/watch?v=dlCU2b70lMo" },
+      { label: "12/16 2시 마켓워치", url: "https://www.youtube.com/watch?v=08GTkpaEkM0" },
+      { label: "12/16 아침N투자", url: "https://www.youtube.com/watch?v=8-xwkjj7u7I" },
+      { label: "12/15 오후방송", url: "https://www.youtube.com/watch?v=aYj1RJd-0-o" },
+      { label: "12/17 주식재이 장전", url: "http://www.youtube.com/watch?v=JTB2a1NKq8s" }
+    ];
+
+    function shortenTitle(title, maxLen = 22) {
+      const s = String(title || "").trim();
+      return s.length > maxLen ? s.slice(0, maxLen) + "…" : s;
+    }
+
+    function renderRefLinksBar() {
+      const wrap = document.getElementById("refLinksContainer");
+      if (!wrap) return;
+      const sampro = Array.isArray(LATEST_VIDEOS.sampro) ? LATEST_VIDEOS.sampro : [];
+      const dante = Array.isArray(LATEST_VIDEOS.dante) ? LATEST_VIDEOS.dante : [];
+      const items = [];
+      sampro.slice(0, 3).forEach((v) => {
+        if (v && v.url) {
+          const prefix = v.dateLabel ? `[삼프로 ${v.dateLabel}] ` : "[삼프로] ";
+          items.push({ label: prefix + shortenTitle(v.title, 20), url: safeUrl(v.url), title: v.title || "" });
+        }
+      });
+      dante.slice(0, 3).forEach((v) => {
+        if (v && v.url) {
+          const prefix = v.dateLabel ? `[단테 ${v.dateLabel}] ` : "[단테] ";
+          items.push({ label: prefix + shortenTitle(v.title, 20), url: safeUrl(v.url), title: v.title || "" });
+        }
+      });
+      const list = items.length > 0 ? items : DEFAULT_HEADER_LINKS;
+      wrap.innerHTML = list.map((it) =>
+        `<a class="ref-link" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(it.title || it.label)}">▶ ${escapeHtml(it.label)}</a>`
+      ).join("");
+    }
+
+    function buildSectionBLinksHtml(channelKey, stockLatestUrl) {
+      const arr = Array.isArray(LATEST_VIDEOS[channelKey]) ? LATEST_VIDEOS[channelKey] : [];
+      const out = [];
+      if (stockLatestUrl && (stockLatestUrl.startsWith("https://") || stockLatestUrl.startsWith("http://"))) {
+        out.push(`<a class="ref-link" href="${escapeHtml(safeUrl(stockLatestUrl))}" target="_blank" rel="noopener noreferrer">매칭 최신 영상 ↗</a>`);
+      }
+      if (arr.length > 0) {
+        arr.slice(0, 3).forEach((v) => {
+          if (v && v.url) {
+            const lbl = (v.dateLabel ? `${v.dateLabel} ` : "") + shortenTitle(v.title, 18);
+            out.push(`<a class="ref-link" href="${escapeHtml(safeUrl(v.url))}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(v.title || "")}">${escapeHtml(lbl)} ↗</a>`);
+          }
+        });
+      } else {
+        const fb = channelKey === "sampro" ? DEFAULT_SAMPRO_LINKS : DEFAULT_DANTE_LINKS;
+        fb.forEach((it) => {
+          out.push(`<a class="ref-link" href="${escapeHtml(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.label)} ↗</a>`);
+        });
+      }
+      return out.join("");
+    }
 
     // =========================================================================
     // 2. SECURITY & FORMATTING HELPERS
@@ -2568,17 +2651,14 @@
               <h4>📺 삼프로TV 관점 (소재·섹터·맥락)</h4>
               <p>${escapeHtml(stock.samproView || "별도 등록된 삼프로TV 종목 코멘트가 없습니다.")}</p>
               <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
-                <a class="ref-link" href="http://www.youtube.com/watch?v=UZ727ot3NwE" target="_blank" rel="noopener noreferrer">12/17 오전 ↗</a>
-                <a class="ref-link" href="https://www.youtube.com/watch?v=08GTkpaEkM0" target="_blank" rel="noopener noreferrer">12/16 마켓워치 ↗</a>
-                <a class="ref-link" href="https://www.youtube.com/watch?v=aYj1RJd-0-o" target="_blank" rel="noopener noreferrer">12/15 오후 ↗</a>
+                ${buildSectionBLinksHtml("sampro", stock.samproLatestUrl)}
               </div>
             </div>
             <div class="commentary-card dante-card">
               <h4>🎯 주식단테 정규방송 관점</h4>
               <p>${escapeHtml(stock.danteView || "별도 등록된 단테 정규방송 종목 코멘트가 없습니다.")}</p>
               <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
-                <a class="ref-link" href="http://www.youtube.com/watch?v=dlCU2b70lMo" target="_blank" rel="noopener noreferrer">12/17 단테사단 ↗</a>
-                <a class="ref-link" href="http://www.youtube.com/watch?v=JTB2a1NKq8s" target="_blank" rel="noopener noreferrer">12/17 주식재이 장전 ↗</a>
+                ${buildSectionBLinksHtml("dante", stock.danteLatestUrl)}
               </div>
             </div>
           </div>
@@ -3067,15 +3147,45 @@
         document.getElementById("dataDateLabel").textContent = String(payload.asOfDate);
       }
       if (payload.todayDate) {
-        todayDateKey = String(payload.todayDate);
-        const parts = todayDateKey.split("-");
-        if (parts.length === 3) {
-          const btnToday = document.getElementById("btnJumpToday");
-          if (btnToday) btnToday.textContent = `${Number(parts[1])}/${Number(parts[2])} 오늘`;
-        }
+        const colEl = document.getElementById("collectedDateLabel");
+        if (colEl) colEl.textContent = String(payload.todayDate);
+      }
+      // Keep todayDateKey strictly synced to real browser KST today (never overwritten by JSON)
+      todayDateKey = getLocalTodayKey();
+      const pcTodayEl = document.getElementById("pcTodayLabel");
+      if (pcTodayEl) pcTodayEl.textContent = todayDateKey;
+      const realParts = todayDateKey.split("-").map(Number);
+      const btnTodayEl = document.getElementById("btnJumpToday");
+      if (btnTodayEl && realParts.length === 3) {
+        btnTodayEl.textContent = `${realParts[1]}/${realParts[2]} 오늘`;
       }
       if (payload.updatedAt) {
         document.getElementById("updatedAtLabel").textContent = `최종 갱신: ${String(payload.updatedAt)}`;
+      }
+      if (payload.latestVideos && typeof payload.latestVideos === "object") {
+        const nextS = Array.isArray(payload.latestVideos.sampro) ? payload.latestVideos.sampro : [];
+        const nextD = Array.isArray(payload.latestVideos.dante) ? payload.latestVideos.dante : [];
+        if (nextS.length > 0) LATEST_VIDEOS.sampro = nextS;
+        if (nextD.length > 0) LATEST_VIDEOS.dante = nextD;
+        renderRefLinksBar();
+        if (nextS.length > 0 || nextD.length > 0) {
+          updatedParts.push(`영상 ${nextS.length + nextD.length}개`);
+        }
+      }
+      if (payload.broadcastUpdatedAt) {
+        BROADCAST_UPDATED_AT = String(payload.broadcastUpdatedAt);
+        const bcEl = document.getElementById("broadcastDateLabel");
+        if (bcEl) bcEl.textContent = BROADCAST_UPDATED_AT;
+      } else if (LATEST_VIDEOS.sampro.length > 0 || LATEST_VIDEOS.dante.length > 0) {
+        const allDates = [...LATEST_VIDEOS.sampro, ...LATEST_VIDEOS.dante]
+          .map((v) => String(v.published || ""))
+          .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
+          .sort();
+        if (allDates.length > 0) {
+          BROADCAST_UPDATED_AT = allDates[allDates.length - 1].replace(/-/g, ".");
+          const bcEl = document.getElementById("broadcastDateLabel");
+          if (bcEl) bcEl.textContent = BROADCAST_UPDATED_AT;
+        }
       }
       if (updatedParts.length === 0) {
         if (!silent) showToast("JSON에 stocks/events/analysis 키가 없습니다.");
@@ -3356,6 +3466,7 @@
       activeDateKey = pickDefaultEventDate(todayDateKey);
 
       // Initial render
+      renderRefLinksBar();
       renderKPIs();
       renderCalendar();
       renderAllStocks();
