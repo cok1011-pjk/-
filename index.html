@@ -1,2152 +1,1021 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>국내 주식 검색기 · 일정 캘린더 (포터블)</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --bg-soft: #111c33;
-      --card: #1e293b;
-      --card-hover: #253449;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.16);
-      --green: #10b981;
-      --green-soft: rgba(16, 185, 129, 0.16);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.16);
-      --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.16);
-      --purple: #8b5cf6;
-      --purple-soft: rgba(139, 92, 246, 0.16);
-      --radius: 12px;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>주식 캘린더 & 단테 스크리너 v2 (KIS 연동판)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-2: #162033;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --up: #f43f5e;
+    --down: #60a5fa;
+    --ok: #10b981;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px; line-height: 1.5;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button, input { font-family: inherit; font-size: 13px; color: var(--text); }
 
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
-      font-size: 14px;
-      line-height: 1.5;
-      min-height: 100vh;
-    }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 11px 18px;
+  }
+  .topbar-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; max-width: 1440px; margin: 0 auto;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .status-strip {
+    max-width: 1440px; margin: 7px auto 0;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; font-size: 12px; color: var(--muted);
+  }
+  .src-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .src-pill { padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--panel-2); font-size: 11px; }
+  .src-pill.ok { border-color: rgba(16,185,129,.45); color: #6ee7b7; }
+  .src-pill.fail { border-color: rgba(239,68,68,.45); color: #fca5a5; }
 
-    a { color: #60a5fa; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: 13px;
-      color: var(--text);
-    }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    border: 1px solid transparent; white-space: nowrap;
+  }
+  .badge-live { background: rgba(16,185,129,.16); color: #6ee7b7; border-color: rgba(16,185,129,.45); }
+  .badge-closed { background: rgba(148,163,184,.16); color: #cbd5e1; border-color: rgba(148,163,184,.35); }
+  .badge-prov { background: rgba(245,158,11,.18); color: #fcd34d; border-color: rgba(245,158,11,.5); }
+  .badge-conf { background: rgba(16,185,129,.18); color: #6ee7b7; border-color: rgba(16,185,129,.5); }
+  .badge-wait { background: rgba(148,163,184,.15); color: #94a3b8; border-color: rgba(148,163,184,.3); }
+  .badge-red { background: rgba(239,68,68,.18); color: #fca5a5; border-color: rgba(239,68,68,.5); }
+  .badge-buy { background: rgba(244,63,94,.2); color: #fda4af; border-color: rgba(244,63,94,.55); }
+  .badge-watch { background: rgba(148,163,184,.16); color: #cbd5e1; border-color: rgba(148,163,184,.35); }
+  .badge-accum { background: rgba(167,139,250,.18); color: #ddd6fe; border-color: rgba(167,139,250,.45); }
+  .badge-gong { background: rgba(45,212,191,.16); color: #99f6e4; border-color: rgba(45,212,191,.45); }
+  .badge-pos { background: rgba(16,185,129,.18); color: #6ee7b7; border-color: rgba(16,185,129,.4); }
+  .badge-neg { background: rgba(239,68,68,.18); color: #fca5a5; border-color: rgba(239,68,68,.4); }
 
-    /* Sticky Topbar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-    }
-    .topbar-inner {
-      max-width: 1360px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px 16px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: -0.5px;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
-    }
-    .brand h1 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-    }
-    .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
+  .btn {
+    background: var(--panel); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600;
+  }
+  .btn:hover { background: #26354d; }
+  .btn-primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .btn-primary:hover { background: #0369a1; }
+  .btn-toggle.on { background: rgba(16,185,129,.18); border-color: rgba(16,185,129,.55); color: #6ee7b7; }
+  .btn-sm { padding: 4px 9px; font-size: 12px; border-radius: 6px; }
 
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .status-strip {
-      max-width: 1360px;
-      margin: 8px auto 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px 12px;
-      font-size: 11.5px;
-      color: var(--muted);
-      border-top: 1px solid rgba(51, 65, 85, 0.55);
-      padding-top: 7px;
-    }
-    .status-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+  .container { max-width: 1440px; margin: 0 auto; padding: 14px 18px 48px; }
+  .url-bar {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px;
+  }
+  .url-bar label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .url-bar input[type="text"] {
+    flex: 1; min-width: 220px; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 7px; padding: 5px 10px; font-size: 12px;
+  }
 
-    /* Buttons & Badges */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      cursor: pointer;
-      font-weight: 600;
-      transition: background 0.15s, border-color 0.15s, transform 0.08s;
-      white-space: nowrap;
-    }
-    .btn:hover { background: var(--card-hover); border-color: #475569; }
-    .btn:active { transform: translateY(1px); }
-    .btn-primary {
-      background: #2563eb;
-      border-color: #3b82f6;
-      color: #fff;
-    }
-    .btn-primary:hover { background: #1d4ed8; }
-    .btn-green {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
-    }
-    .btn-green:hover { background: rgba(16, 185, 129, 0.28); }
-    .btn-red {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-    }
-    .btn-red:hover { background: rgba(239, 68, 68, 0.26); }
-    .btn-sm { padding: 4px 9px; font-size: 12px; border-radius: 7px; }
-    .btn.loading { opacity: 0.7; pointer-events: none; }
+  .notice-box {
+    background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.45);
+    color: #fde68a; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 13px;
+  }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      border: 1px solid transparent;
-      white-space: nowrap;
-    }
-    .b-blue { background: var(--accent-soft); color: #93c5fd; border-color: rgba(59,130,246,0.35); }
-    .b-green { background: var(--green-soft); color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
-    .b-amber { background: var(--amber-soft); color: #fcd34d; border-color: rgba(245,158,11,0.35); }
-    .b-red { background: var(--red-soft); color: #fca5a5; border-color: rgba(239,68,68,0.4); }
-    .b-purple { background: var(--purple-soft); color: #c4b5fd; border-color: rgba(139,92,246,0.35); }
-    .b-gray { background: rgba(148,163,184,0.12); color: #cbd5e1; border-color: rgba(148,163,184,0.28); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center; justify-content: space-between; }
+  .tab-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab {
+    background: var(--panel-2); border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 9px; cursor: pointer; font-weight: 700; color: var(--muted);
+  }
+  .tab.active { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
 
-    /* Toggle Switch */
-    .auto-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      font-size: 12px;
-    }
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 36px;
-      height: 20px;
-    }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute;
-      inset: 0;
-      cursor: pointer;
-      background: #475569;
-      border-radius: 999px;
-      transition: .2s;
-    }
-    .slider:before {
-      content: "";
-      position: absolute;
-      height: 14px;
-      width: 14px;
-      left: 3px;
-      bottom: 3px;
-      background: #fff;
-      border-radius: 50%;
-      transition: .2s;
-    }
-    input:checked + .slider { background: #10b981; }
-    input:checked + .slider:before { transform: translateX(16px); }
-    .countdown { font-variant-numeric: tabular-nums; color: #cbd5e1; font-weight: 600; }
+  .panel {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px;
+  }
+  .panel-title {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin: 0 0 10px; font-size: 15px; font-weight: 800;
+  }
 
-    /* Main Layout */
-    .container {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 16px;
-    }
+  /* 오늘 매수 가능 종목 요약 바 */
+  .today-picks {
+    background: linear-gradient(135deg, rgba(16,185,129,.12), rgba(15,23,42,.9));
+    border: 1px solid rgba(16,185,129,.4);
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;
+  }
+  .pick-cards {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-top: 8px;
+  }
+  .pick-card {
+    background: var(--panel-2); border: 1px solid rgba(16,185,129,.45);
+    border-radius: 10px; padding: 10px; cursor: pointer; transition: transform .12s, border-color .15s;
+  }
+  .pick-card:hover { transform: translateY(-1px); border-color: #6ee7b7; }
+  .pick-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+  .score-pill {
+    font-size: 13px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    background: rgba(244,63,94,.2); color: #fda4af; border: 1px solid rgba(244,63,94,.5);
+  }
+  .score-pill.low {
+    background: rgba(148,163,184,.18); color: #cbd5e1; border-color: rgba(148,163,184,.35);
+  }
 
-    /* Summary Cards */
-    .summary-grid {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    @media (max-width: 1024px) {
-      .summary-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 600px) {
-      .summary-grid { grid-template-columns: 1fr; }
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-    }
-    .summary-card { cursor: pointer; transition: border-color 0.15s, background 0.15s; }
-    .summary-card:hover { border-color: #475569; background: var(--card-hover); }
-    .summary-title {
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-    .summary-value {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-    }
-    .summary-picks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .pick-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
-      border-radius: 8px;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .pick-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+  /* 달력 메인 레이아웃 */
+  .cal-layout {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(330px, 0.9fr); gap: 14px; align-items: start;
+  }
+  @media (max-width: 1040px) { .cal-layout { grid-template-columns: 1fr; } }
 
-    /* Tabs */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-    }
-    .tab-btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .tab-btn:hover { color: var(--text); background: rgba(30,41,59,0.7); }
-    .tab-btn.active {
-      background: var(--accent-soft);
-      border-color: rgba(59,130,246,0.45);
-      color: #93c5fd;
-    }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-dow { text-align: center; font-size: 11px; color: var(--muted); padding: 4px 0; font-weight: 700; }
+  .cal-day {
+    min-height: 76px; background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 5px; cursor: pointer; font-size: 11px;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .cal-day.other { opacity: 0.35; }
+  .cal-day.today { border-color: #38bdf8; box-shadow: inset 0 0 0 1px rgba(56,189,248,.4); }
+  .cal-day.active { border-color: #6ee7b7; background: rgba(16,185,129,.12); }
+  .cal-day .dn { font-weight: 800; display: flex; justify-content: space-between; }
+  .cal-chip {
+    font-size: 10px; padding: 1px 4px; border-radius: 4px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .cal-chip.buy { background: rgba(244,63,94,.22); color: #fda4af; }
+  .cal-chip.cand { background: rgba(245,158,11,.22); color: #fde68a; }
+  .cal-chip.conf { background: rgba(16,185,129,.25); color: #6ee7b7; }
 
-    /* Filters */
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .pill {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .pill:hover { color: var(--text); border-color: #475569; }
-    .pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .pill.danger.active {
-      background: var(--red);
-      border-color: var(--red);
-    }
-    .input, .select, .textarea {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 10px;
-      outline: none;
-    }
-    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+  .split-section-title {
+    font-size: 13px; font-weight: 800; margin: 10px 0 6px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .stock-row {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 9px;
+    padding: 9px 10px; margin-bottom: 7px; cursor: pointer; transition: border-color .15s;
+  }
+  .stock-row:hover { border-color: var(--accent); }
+  .stock-row.buyable { border-color: rgba(244,63,94,.45); }
+  .stock-row.excluded { border-color: rgba(239,68,68,.55); background: rgba(69,10,10,.26); }
 
-    /* Red Alert Section */
-    .alert-section {
-      background: rgba(127, 29, 29, 0.22);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      margin-bottom: 16px;
-    }
-    .alert-section h3 {
-      margin: 0 0 8px;
-      font-size: 13.5px;
-      color: #fca5a5;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+  .stock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+  .up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--muted); }
 
-    /* Stock Grid */
-    .stock-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 12px;
-    }
-    .stock-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      cursor: pointer;
-      transition: transform 0.1s, border-color 0.15s, background 0.15s;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .stock-card:hover {
-      border-color: #60a5fa;
-      background: var(--card-hover);
-      transform: translateY(-1px);
-    }
-    .stock-card.flagged {
-      border-color: rgba(239, 68, 68, 0.65);
-      background: rgba(69, 10, 10, 0.22);
-    }
-    .stock-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .stock-name {
-      font-size: 15.5px;
-      font-weight: 700;
-    }
-    .stock-meta {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .stock-price {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-    .stock-price .px { font-size: 15px; font-weight: 700; }
-    .stock-price .chg { font-size: 11.5px; }
-    .up { color: #f87171; }
-    .down { color: #60a5fa; }
-    .flat { color: var(--muted); }
+  .mini-bars { display: flex; align-items: flex-end; gap: 2px; height: 32px; padding-top: 4px; }
+  .mini-bar { flex: 1; min-width: 3px; border-radius: 2px 2px 0 0; }
+  .mini-bar.pos { background: rgba(244,63,94,.85); }
+  .mini-bar.neg { background: rgba(96,165,250,.85); }
+  .mini-bar.prov { outline: 1px dashed #fcd34d; }
 
-    .stock-metrics {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: rgba(15, 23, 42, 0.52);
-      border: 1px solid rgba(51, 65, 85, 0.7);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 11.5px;
-    }
-    .metric-label { color: var(--muted); font-size: 11px; }
-    .metric-val { font-weight: 600; font-variant-numeric: tabular-nums; }
-    .event-line {
-      font-size: 12px;
-      color: #cbd5e1;
-      background: rgba(59, 130, 246, 0.08);
-      border-left: 3px solid var(--accent);
-      padding: 5px 8px;
-      border-radius: 4px;
-    }
-    .flag-line {
-      font-size: 11.5px;
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.14);
-      border-left: 3px solid var(--red);
-      padding: 5px 8px;
-      border-radius: 4px;
-    }
+  .score-bar-row { margin-bottom: 8px; }
+  .score-bar-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
+  .score-track { height: 9px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .score-fill { height: 100%; border-radius: 999px; }
 
-    /* Calendar Layout */
-    .cal-layout {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 14px;
-    }
-    @media (max-width: 960px) {
-      .cal-layout { grid-template-columns: 1fr; }
-    }
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .cal-weekdays, .cal-days {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-    }
-    .cal-weekdays div {
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--muted);
-      padding: 4px 0;
-      font-weight: 600;
-    }
-    .cal-weekdays div:first-child { color: #f87171; }
-    .cal-weekdays div:last-child { color: #60a5fa; }
-    .cal-cell {
-      min-height: 76px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 6px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transition: border-color 0.12s, background 0.12s;
-    }
-    @media (max-width: 600px) {
-      .cal-cell { min-height: 58px; padding: 4px; }
-    }
-    .cal-cell:hover { border-color: #60a5fa; background: #162238; }
-    .cal-cell.other { opacity: 0.35; }
-    .cal-cell.today { border-color: var(--amber); box-shadow: inset 0 0 0 1px rgba(245,158,11,0.4); }
-    .cal-cell.selected { border-color: var(--accent); background: rgba(59, 130, 246, 0.14); }
-    .cal-daynum { font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
-    .cal-dot-row { display: flex; flex-wrap: wrap; gap: 3px; }
-    .cal-pill {
-      font-size: 10px;
-      padding: 1px 4px;
-      border-radius: 4px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 100%;
-    }
-    .cal-pill.호재 { background: var(--green-soft); color: #6ee7b7; }
-    .cal-pill.악재 { background: var(--red-soft); color: #fca5a5; }
-    .cal-pill.중립 { background: var(--accent-soft); color: #93c5fd; }
-    .cal-pill.후보 { border: 1px dashed var(--amber); background: var(--amber-soft); color: #fcd34d; }
+  .strategy-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0;
+  }
+  @media (max-width: 720px) { .strategy-grid { grid-template-columns: repeat(2, 1fr); } }
+  .strat-cell {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 6px; text-align: center;
+  }
+  .strat-cell .lbl { font-size: 10px; color: var(--muted); }
+  .strat-cell .val { font-size: 14px; font-weight: 800; margin-top: 2px; }
+  .strat-cell .sub { font-size: 10px; color: var(--muted); margin-top: 3px; line-height: 1.25; }
+  .strat-cell.stop { border-color: rgba(239,68,68,.55); }
+  .strat-cell.stop .val { color: #fca5a5; }
+  .strat-cell.buy .val { color: #7dd3fc; }
+  .strat-cell.target .val { color: #6ee7b7; }
 
-    .event-item {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
-      margin-bottom: 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+  .dante-box {
+    background: rgba(56,189,248,.08); border: 1px solid rgba(56,189,248,.35);
+    border-radius: 10px; padding: 11px 12px; margin-top: 10px; font-size: 13px;
+  }
 
-    /* Tables */
-    .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-    }
-    th, td {
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: middle;
-    }
-    th {
-      color: var(--muted);
-      font-weight: 600;
-      background: rgba(15,23,42,0.55);
-      white-space: nowrap;
-    }
-    tr:hover td { background: rgba(255,255,255,0.02); }
+  /* 상세 모달 */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 90;
+    background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal {
+    width: 100%; max-width: 960px; max-height: 92vh; overflow-y: auto;
+    background: var(--panel); border: 1px solid #475569; border-radius: 14px;
+    padding: 18px; box-shadow: 0 25px 50px rgba(0,0,0,.55);
+  }
+  .modal-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px;
+  }
+  .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 820px) { .modal-grid { grid-template-columns: 1fr; } }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(4px);
-      z-index: 80;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 960px;
-      max-height: 92vh;
-      overflow-y: auto;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      padding: 18px 20px;
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-    .modal-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 14px;
-    }
-    @media (max-width: 820px) {
-      .modal-grid { grid-template-columns: 1fr; }
-    }
-    .chart-box {
-      background: #0b1220;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-    }
-    .chart-box img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 6px;
-      background: #fff;
-    }
-    .strategy-5 {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-    }
-    @media (max-width: 600px) {
-      .strategy-5 { grid-template-columns: repeat(2, 1fr); }
-    }
-    .s-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .s-box label { font-size: 11px; color: var(--muted); }
-    .s-box input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--border);
-      padding: 3px 2px;
-      font-weight: 700;
-      outline: none;
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    @media (max-width: 600px) {
-      .form-grid { grid-template-columns: 1fr; }
-    }
-    .section-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-    .section-box h4 {
-      margin: 0 0 9px;
-      font-size: 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .muted { color: var(--muted); }
-    .small { font-size: 12px; }
-    .mt-2 { margin-top: 8px; }
-    .mt-3 { margin-top: 12px; }
-    .flex { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      z-index: 120;
-      background: #1e293b;
-      border: 1px solid var(--accent);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 10px;
-      box-shadow: var(--shadow);
-      font-size: 12.5px;
-      display: none;
-    }
-    .toast.show { display: block; }
-  </style>
+  .chart-wrap {
+    background: #fff; border-radius: 8px; overflow: hidden; margin-top: 8px;
+    min-height: 200px; display: flex; align-items: center; justify-content: center;
+  }
+  .chart-wrap img { width: 100%; height: auto; display: block; }
+
+  .event-item, .video-item {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 9px 10px; margin-bottom: 7px; display: flex; justify-content: space-between; gap: 8px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
+  th { color: var(--muted); }
+  .hidden { display: none !important; }
+</style>
 </head>
 <body>
 
 <header class="topbar">
-  <div class="topbar-inner">
+  <div class="topbar-row">
     <div class="brand">
-      <div class="brand-logo">KR</div>
-      <div>
-        <h1>국내 주식 검색기 · 일정 캘린더</h1>
-        <div class="brand-sub">포터블 단일 HTML · 가짜 데이터 없음 · 역매공파/오돌이 3단계</div>
-      </div>
+      <h1>📅 주식 캘린더 & 단테 스크리너 <span style="font-size:12px;color:var(--accent);">v2</span></h1>
+      <span id="sessionBadge" class="badge badge-closed">세션 확인중</span>
+      <span id="supplyStatusBadge" class="badge badge-wait">수급 대기</span>
     </div>
     <div class="controls">
-      <div class="auto-box" title="탭이 열려 있는 동안 5분(300초)마다 자동 전체 갱신을 실행합니다.">
-        <label class="switch">
-          <input type="checkbox" id="autoRefreshToggle" checked />
-          <span class="slider"></span>
-        </label>
-        <span>자동갱신 <span id="countdownText" class="countdown">05:00</span></span>
-      </div>
-      <button class="btn btn-primary" id="refreshNowBtn">🔄 지금 갱신</button>
+      <span id="countdownText" style="font-size:12px;color:var(--muted);">다음 자동갱신 05:00</span>
+      <button id="autoRefreshBtn" class="btn btn-toggle on" type="button">5분 자동갱신: ON</button>
+      <button id="refreshNowBtn" class="btn btn-primary" type="button">지금 갱신</button>
     </div>
   </div>
   <div class="status-strip">
-    <div>마지막 갱신(KST): <strong id="lastUpdatedText" style="color:#e2e8f0">초기 시드 로드 (미갱신)</strong></div>
-    <div class="status-badges" id="sourceStatusBadges"></div>
+    <div>최종 업데이트: <strong id="updatedAtText">-</strong> · 거래일: <strong id="tradeDateText">-</strong> · 배점: 수급30/뉴스20/영상15/단테35 (70↑ 추천)</div>
+    <div id="sourcePills" class="src-pills"></div>
   </div>
 </header>
 
 <main class="container">
-  <!-- 상단 요약: 오늘 볼 것 교집합 -->
-  <section class="summary-grid" id="summarySection">
-    <div class="card">
-      <div class="summary-title">
-        <span>오늘 볼 것 (일정 × 수급 × 차트 교집합)</span>
-        <span class="badge b-blue" id="intersectionBadge">0종목</span>
-      </div>
-      <div class="small muted" id="intersectionDesc">예정 재료 + 20일 비개인 수급 + 단테 대기/타점 종목을 우선 노출합니다.</div>
-      <div class="summary-picks" id="intersectionPicks"></div>
-    </div>
-    <div class="card summary-card" id="sumFlaggedCard">
-      <div class="summary-title"><span>제외 경고 (빨간불)</span><span class="badge b-red">우선 분리</span></div>
-      <div class="summary-value" style="color:#fca5a5" id="sumFlaggedCount">0건</div>
-      <div class="small muted">악재 공시·증자·설거지 경고 확인</div>
-    </div>
-    <div class="card summary-card" id="sumCandidateCard">
-      <div class="summary-title"><span>후보 일정 검토 대기</span><span class="badge b-amber">후보</span></div>
-      <div class="summary-value" style="color:#fcd34d" id="sumCandidateCount">0건</div>
-      <div class="small muted">클릭해 확정 승격 / 삭제</div>
-    </div>
-    <div class="card summary-card" id="sumStageCard">
-      <div class="summary-title"><span>단테 3단계 현황</span><span class="badge b-gray">12종목 기준</span></div>
-      <div style="font-size:15px;font-weight:700;margin-top:4px" id="sumStageCounts">타점 0 · 대기 0 · 관찰 0</div>
-      <div class="small muted" id="sumLogCount">포착 로그 0건 기록됨</div>
-    </div>
+  <section class="url-bar">
+    <label for="dataUrlInput">원격 데이터 URL</label>
+    <input id="dataUrlInput" type="text" placeholder="https://raw.githubusercontent.com/.../data/latest_data.json" />
+    <button id="saveUrlBtn" class="btn btn-sm" type="button">URL 저장 & 불러오기</button>
+    <button id="resetUrlBtn" class="btn btn-sm" type="button">기본값</button>
+    <label class="btn btn-sm" style="cursor:pointer;">
+      로컬 JSON 열기
+      <input id="localFileInput" type="file" accept=".json,application/json" style="display:none;" />
+    </label>
   </section>
 
-  <!-- 메인 탭 -->
+  <div id="noticeBox" class="notice-box hidden"></div>
+
   <nav class="tabs">
-    <button class="tab-btn active" data-tab="stocks">📊 종목 검색기</button>
-    <button class="tab-btn" data-tab="calendar">📅 일정 (달력)</button>
-    <button class="tab-btn" data-tab="news">📰 뉴스 · 리포트</button>
-    <button class="tab-btn" data-tab="logs">🧾 포착 로그 (성적표)</button>
-    <button class="tab-btn" data-tab="settings">⚙️ 연동 · 설정</button>
+    <div class="tab-group">
+      <button class="tab active" data-tab="calendar">달력 (기본 화면)</button>
+      <button class="tab" data-tab="screener">전체 스크리너</button>
+      <button class="tab" data-tab="videos">유튜브 3채널 (삼프로·손경제·단테)</button>
+      <button class="tab" data-tab="log">포착 수익률 로그</button>
+    </div>
+    <div class="tab-group" id="summaryBadges"></div>
   </nav>
 
-  <!-- TAB 1: 종목 -->
-  <section id="tab-stocks" class="tab-panel active">
-    <div class="toolbar">
-      <div class="filter-group" id="stockFilterPills">
-        <button class="pill active" data-filter="all">전체</button>
-        <button class="pill danger" data-filter="flagged">🚨 빨간불 경고</button>
-        <button class="pill" data-filter="clean">제외 경고 없음</button>
-        <button class="pill" data-filter="타점">타점</button>
-        <button class="pill" data-filter="대기">대기</button>
-        <button class="pill" data-filter="관찰">관찰</button>
-        <button class="pill" data-filter="hasEvent">일정 있음</button>
-        <button class="pill" data-filter="supplyPlus">20일 수급+</button>
+  <!-- TAB 1 (기본 첫 화면): 달력 + 오늘 매수 가능 종목 요약 -->
+  <section id="tab-calendar">
+    <div class="today-picks">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <div style="font-size:15px;font-weight:800;">
+          🎯 오늘 매수 가능 종목 <span style="font-size:12px;color:#6ee7b7;font-weight:600;">(70점↑ · 제외 경고 없음)</span>
+        </div>
+        <span id="todayPickCount" style="font-size:12px;color:var(--muted);">0종목</span>
       </div>
-      <div class="filter-group">
-        <input class="input" id="stockSearch" type="search" placeholder="종목명 · 코드 · 섹터 검색" style="width:190px" />
-        <select class="select" id="stockSort">
-          <option value="default">정렬: 기본 (경고 분리)</option>
-          <option value="stage">단테 단계순 (타점→대기→관찰)</option>
-          <option value="supply">20일 비개인 수급순</option>
-          <option value="event">다가오는 일정순</option>
-        </select>
-      </div>
+      <div id="todayPickCards" class="pick-cards"></div>
     </div>
 
-    <div id="flaggedSection" class="alert-section" style="display:none">
-      <h3>🚨 제외 조건 (빨간불) 우선 경고 종목 — 기본 가점과 무관하게 상단 분리</h3>
-      <div class="stock-grid" id="flaggedGrid"></div>
-    </div>
-
-    <div class="stock-grid" id="stockGrid"></div>
-  </section>
-
-  <!-- TAB 2: 일정 (달력) -->
-  <section id="tab-calendar" class="tab-panel">
     <div class="cal-layout">
-      <div class="card">
-        <div class="cal-header">
-          <div class="flex">
-            <button class="btn btn-sm" id="calPrevBtn">◀ 이전달</button>
-            <strong id="calMonthTitle" style="font-size:16px">2026년 12월</strong>
-            <button class="btn btn-sm" id="calNextBtn">다음달 ▶</button>
-          </div>
-          <button class="btn btn-sm" id="calTodayBtn">오늘 (12/21)</button>
+      <div class="panel">
+        <div class="cal-head">
+          <button id="prevMonthBtn" class="btn btn-sm" type="button">◀ 이전달</button>
+          <h2 id="calTitle" style="margin:0;font-size:16px;font-weight:800;">-</h2>
+          <button id="nextMonthBtn" class="btn btn-sm" type="button">다음달 ▶</button>
         </div>
-        <div class="cal-weekdays">
-          <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
-        </div>
-        <div class="cal-days mt-2" id="calDaysGrid"></div>
-        <div class="flex mt-3 small muted">
-          <span class="badge b-green">호재</span>
-          <span class="badge b-red">악재</span>
-          <span class="badge b-blue">중립</span>
-          <span class="badge b-amber">후보(검토 필요)</span>
-          <span>날짜 클릭 → 우측 상세 & 관련 종목 이동</span>
-        </div>
+        <div class="cal-grid" id="calDowRow"></div>
+        <div class="cal-grid" id="calDaysGrid"></div>
       </div>
 
-      <div>
-        <div class="section-box">
-          <h4>
-            <span id="selectedDateTitle">2026-12-21 일정</span>
-            <button class="btn btn-sm btn-primary" id="openAddEventBtn">+ 새 일정 추가</button>
-          </h4>
-          <div id="selectedDateEvents"></div>
-        </div>
+      <div class="panel">
+        <h2 class="panel-title">
+          <span id="selectedDateTitle">오늘 기준 진입 가능 / 관망 종목</span>
+          <button id="resetDateBtn" class="btn btn-sm" type="button">오늘로</button>
+        </h2>
 
-        <div class="section-box">
-          <h4>
-            <span>후보 일정 검토함 (승격 / 삭제)</span>
-            <span class="badge b-amber" id="candidatePanelBadge">0건</span>
-          </h4>
-          <div id="candidateEventsList"></div>
+        <div class="split-section-title">
+          <span style="color:#fda4af;">① 진입 가능 종목 (70점↑ · 경고 없음)</span>
+          <span id="dayBuyCount" style="font-size:11px;color:var(--muted);">0건</span>
         </div>
+        <div id="dayBuyableList"></div>
 
-        <div class="section-box" id="addEventBox" style="display:none">
-          <h4><span>새 일정 등록 (`localStorage` 저장)</span><button class="btn btn-sm" id="closeAddEventBtn">닫기</button></h4>
-          <form id="addEventForm" class="form-grid">
-            <input class="input" type="date" id="evDate" required />
-            <select class="select" id="evSentiment">
-              <option value="호재">호재</option>
-              <option value="악재">악재</option>
-              <option value="중립" selected>중립</option>
-            </select>
-            <input class="input" type="text" id="evTitle" placeholder="일정 제목 (예: CES 신제품 공개)" required style="grid-column:1/-1" />
-            <select class="select" id="evConfidence">
-              <option value="확정">확정</option>
-              <option value="추정">추정</option>
-              <option value="후보" selected>후보</option>
-            </select>
-            <input class="input" type="text" id="evCategory" placeholder="구분 (거시/수급/실적/학회 등)" value="개별" />
-            <input class="input" type="text" id="evCodes" placeholder="관련 종목코드 쉼표구분 (예: 066570,068270)" style="grid-column:1/-1" />
-            <input class="input" type="text" id="evSource" placeholder="출처 (예: DART, 한국경제)" />
-            <input class="input" type="url" id="evSourceUrl" placeholder="출처 링크 URL (선택)" />
-            <textarea class="textarea" id="evBasis" rows="2" placeholder="예상 근거 / 체크 포인트" style="grid-column:1/-1"></textarea>
-            <div style="grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px">
-              <button class="btn btn-primary" type="submit">일정 저장</button>
-            </div>
-          </form>
+        <div class="split-section-title" style="margin-top:14px;">
+          <span style="color:#cbd5e1;">② 관망해야 하는 종목 (70점 미만 또는 경고)</span>
+          <span id="dayWatchCount" style="font-size:11px;color:var(--muted);">0건</span>
         </div>
+        <div id="dayWatchList"></div>
+
+        <div class="split-section-title" style="margin-top:14px;">
+          <span style="color:#fde68a;">📌 선택 날짜 일정 (후보 → 확정)</span>
+          <span id="dayEventCount" style="font-size:11px;color:var(--muted);">0건</span>
+        </div>
+        <div id="dayEventList"></div>
       </div>
     </div>
   </section>
 
-  <!-- TAB 3: 뉴스 · 리포트 -->
-  <section id="tab-news" class="tab-panel">
-    <div class="card mb-3">
-      <div class="toolbar">
-        <div>
-          <strong style="font-size:15px">화이트리스트 경제 언론사 뉴스 · 미래형 키워드 추출</strong>
-          <div class="small muted">연합뉴스 · 연합인포맥스 · 한국경제 · 매일경제 · 서울경제 · 머니투데이 · 이데일리 · 조선비즈 · 전자신문</div>
-        </div>
-        <div class="flex">
-          <label class="small flex" style="cursor:pointer">
-            <input type="checkbox" id="whitelistOnlyChk" checked /> 화이트리스트 언론사만 보기
-          </label>
-          <label class="small flex" style="cursor:pointer">
-            <input type="checkbox" id="futureOnlyChk" /> 미래형 키워드만
-          </label>
-          <button class="btn btn-sm btn-primary" id="fetchNewsBtn">뉴스 RSS 다시 가져오기</button>
-        </div>
-      </div>
-      <div class="small muted" style="margin-bottom:10px">
-        미래형 키워드: <span class="badge b-blue">예정</span> <span class="badge b-blue">출시</span> <span class="badge b-blue">승인</span> <span class="badge b-blue">임상</span> <span class="badge b-blue">발표</span> <span class="badge b-blue">수주</span> <span class="badge b-blue">컨퍼런스</span>
-        · 브라우저(`file://`)에서 CORS 프록시가 막히면 가짜 기사를 만들지 않고 원문 검색 직링크를 제공합니다.
-      </div>
-      <div id="newsFeedContainer"></div>
-      <div class="section-box mt-3">
-        <h4><span>종목별 빠른 직링크 (Google News · 네이버 금융 · DART 공시)</span></h4>
-        <div id="directLinksGrid" class="flex"></div>
-      </div>
+  <!-- TAB 2: 전체 스크리너 -->
+  <section id="tab-screener" class="hidden">
+    <div class="panel" style="margin-bottom:14px;">
+      <h2 class="panel-title">
+        <span>전체 추적 종목 (총점순 · 클릭 시 상세 모달)</span>
+        <span id="screenerCount" style="font-size:12px;color:var(--muted);">0종목</span>
+      </h2>
+      <div id="screenerGrid" class="stock-grid"></div>
     </div>
   </section>
 
-  <!-- TAB 4: 포착 로그 (성적표) -->
-  <section id="tab-logs" class="tab-panel">
-    <div class="card">
-      <div class="toolbar">
-        <div>
-          <strong style="font-size:15px">포착일 기준 사후 수익률 로그 (성적표)</strong>
-          <div class="small muted">`타점` 또는 관심 포착 종목의 포착일/포착가를 `localStorage`에 기록하고 갱신가 기준 현재 및 5·10·20일 경과 수익률을 추적합니다.</div>
-        </div>
-        <button class="btn btn-sm btn-primary" id="autoLogTapointBtn">`타점` 종목 일괄 기록</button>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>포착일</th>
-              <th>종목</th>
-              <th>상태</th>
-              <th>포착가</th>
-              <th>현재가(갱신가)</th>
-              <th>현재 수익률</th>
-              <th>경과일</th>
-              <th>5일</th>
-              <th>10일</th>
-              <th>20일</th>
-              <th>관리</th>
-            </tr>
-          </thead>
-          <tbody id="logsTableBody"></tbody>
-        </table>
-      </div>
-    </div>
+  <!-- TAB 3: 유튜브 3채널 -->
+  <section id="tab-videos" class="panel hidden">
+    <h2 class="panel-title">
+      <span>최신 유튜브 3채널 (삼프로TV · 이진우의 손에 잡히는 경제 · 주식단테)</span>
+      <span id="videoCount" style="font-size:12px;color:var(--muted);">0건</span>
+    </h2>
+    <div id="videoList"></div>
   </section>
 
-  <!-- TAB 5: 연동 · 설정 -->
-  <section id="tab-settings" class="tab-panel">
-    <div class="cal-layout">
-      <div class="card">
-        <h3 style="margin-top:0">원격 JSON 연동 & 로컬 백업</h3>
-        <div class="section-box">
-          <h4>원격 `data/latest_data.json` URL (GitHub Raw / Vercel)</h4>
-          <input class="input" id="remoteUrlInput" type="url" style="width:100%" placeholder="https://raw.githubusercontent.com/cok1011-pjk/-/main/data/latest_data.json" />
-          <div class="flex mt-2">
-            <button class="btn btn-primary btn-sm" id="saveRemoteUrlBtn">URL 저장 & 즉시 테스트</button>
-            <button class="btn btn-sm" id="resetRemoteUrlBtn">기본 URL 복원</button>
-          </div>
-          <div class="small muted mt-2">
-            집/GitHub Actions에서 `update_all.py`를 돌려 `data/latest_data.json`을 푸시해 두면, PC방에서도 이 앱을 열자마자 5분마다 자동 반영됩니다.
-          </div>
-        </div>
-
-        <div class="section-box">
-          <h4>로컬 JSON 파일 직접 불러오기 / 내보내기</h4>
-          <div class="flex">
-            <label class="btn btn-green btn-sm" style="cursor:pointer">
-              📂 JSON 파일 불러오기
-              <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none" />
-            </label>
-            <button class="btn btn-sm" id="exportJsonBtn">💾 현재 데이터 백업 (JSON)</button>
-            <button class="btn btn-red btn-sm" id="resetLocalBtn">초기 기준 시드로 리셋</button>
-          </div>
-          <div class="small muted mt-2">
-            PC방 공용 PC는 브라우저 종료 시 `localStorage`가 초기화될 수 있습니다. 수정한 전략·후보 승격·포착 로그는 JSON 백업으로 저장하세요.
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3 style="margin-top:0">최근 갱신 진단 로그 (정직한 상태 표기)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>시각(KST)</th><th>소스</th><th>상태</th><th>상세</th></tr>
-            </thead>
-            <tbody id="diagLogBody"></tbody>
-          </table>
-        </div>
-      </div>
+  <!-- TAB 4: 포착 로그 -->
+  <section id="tab-log" class="panel hidden">
+    <h2 class="panel-title">
+      <span>포착일 사후 수익률 로그 (브라우저 localStorage 저장)</span>
+      <button id="clearLogBtn" class="btn btn-sm" type="button">전체 삭제</button>
+    </h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>포착일</th><th>종목</th><th>총점</th><th>포착가</th><th>현재가</th><th>수익률</th><th>메모</th><th>관리</th></tr>
+        </thead>
+        <tbody id="captureLogBody"></tbody>
+      </table>
     </div>
   </section>
 </main>
 
 <!-- 종목 상세 모달 -->
-<div class="modal-backdrop" id="stockModal">
+<div id="detailModalBackdrop" class="modal-backdrop hidden">
   <div class="modal" role="dialog" aria-modal="true">
     <div class="modal-head">
-      <div>
-        <div class="flex">
-          <h2 id="mTitle" style="margin:0;font-size:19px">종목명</h2>
-          <span class="badge b-gray" id="mCodeMarket"></span>
-          <span id="mStageBadge"></span>
-          <span id="mFlagBadge"></span>
-        </div>
-        <div class="small muted mt-2" id="mSubtitle"></div>
-      </div>
-      <div class="flex">
-        <button class="btn btn-sm btn-green" id="mAddLogBtn">🧾 관심 포착 기록</button>
-        <button class="btn btn-sm" id="mCloseBtn">닫기 ✕</button>
-      </div>
+      <div id="modalHeaderLeft"></div>
+      <button id="closeModalBtn" class="btn btn-sm" type="button">닫기 ✕</button>
     </div>
-
-    <div class="modal-grid">
-      <!-- Left: Charts & News/Report -->
-      <div>
-        <div class="section-box">
-          <h4>
-            <span>③ 네이버 금융 실차트 (강제 재로딩)</span>
-            <div class="flex" id="chartTabs">
-              <button class="btn btn-sm btn-primary" data-tf="day">일봉</button>
-              <button class="btn btn-sm" data-tf="week">주봉</button>
-              <button class="btn btn-sm" data-tf="month">월봉</button>
-              <button class="btn btn-sm" id="mReloadChartBtn">↻</button>
-            </div>
-          </h4>
-          <div class="chart-box">
-            <img id="mChartImg" alt="네이버 금융 캔들 차트" />
-            <div id="mChartError" class="small muted" style="display:none;padding:24px 8px">
-              오프라인/차단 상태로 차트 이미지를 불러오지 못했습니다. (가짜 차트 대체 없음)
-            </div>
-            <div class="small muted mt-2" id="mChartCaption"></div>
-          </div>
-        </div>
-
-        <div class="section-box">
-          <h4>
-            <span>④ 5칸 가격 전략 (매수 / 손절 / 1·2·3차 매물대)</span>
-            <button class="btn btn-sm btn-primary" id="mSaveStrategyBtn">전략 저장</button>
-          </h4>
-          <div class="strategy-5">
-            <div class="s-box"><label>매수</label><input id="stBuy" type="text" placeholder="확인필요" /></div>
-            <div class="s-box"><label>손절</label><input id="stStop" type="text" placeholder="확인필요" /></div>
-            <div class="s-box"><label>1차 목표</label><input id="stT1" type="text" placeholder="확인필요" /></div>
-            <div class="s-box"><label>2차 목표</label><input id="stT2" type="text" placeholder="확인필요" /></div>
-            <div class="s-box"><label>3차 목표</label><input id="stT3" type="text" placeholder="확인필요" /></div>
-          </div>
-          <input class="input mt-2" id="stMemo" placeholder="차트/매물대 메모" style="width:100%" />
-        </div>
-
-        <div class="section-box">
-          <h4><span>⑤ 관련 뉴스 · 공시 · 리포트 일정 힌트</span></h4>
-          <div class="flex small" style="margin-bottom:8px">
-            <span class="badge b-purple" id="mReportBadge">추정치: 미확인</span>
-            <span id="mReportHint" class="muted">리포트 목표주가 점수 배제 (일정 힌트 슬롯만 사용)</span>
-          </div>
-          <div class="flex small" style="margin-bottom:8px" id="mExternalLinks"></div>
-          <div id="mNewsList"></div>
-        </div>
-      </div>
-
-      <!-- Right: Events, 20d Supply, Dante Stage & Exclude Flags -->
-      <div>
-        <div class="section-box">
-          <h4><span>① 다가오는 관련 일정 (클릭 시 달력 이동)</span></h4>
-          <div id="mEventsList"></div>
-        </div>
-
-        <div class="section-box">
-          <h4>
-            <span>② 롤링 20일 수급 누적 / 연속 매수일</span>
-            <span class="badge b-gray" id="mSupplyStatus">확인필요</span>
-          </h4>
-          <div class="form-grid small">
-            <label>현재가(원)<input class="input mt-2" id="mPriceInput" type="number" placeholder="null(확인필요)" style="width:100%" /></label>
-            <label>등락률(%)<input class="input mt-2" id="mChgInput" type="number" step="0.01" placeholder="예: 1.25" style="width:100%" /></label>
-            <label>20일 외국인 누적<input class="input mt-2" id="mSupForeign" type="number" placeholder="확인필요" style="width:100%" /></label>
-            <label>20일 기관 누적<input class="input mt-2" id="mSupInst" type="number" placeholder="확인필요" style="width:100%" /></label>
-            <label>연속 매수일 수<input class="input mt-2" id="mSupConsec" type="number" placeholder="확인필요" style="width:100%" /></label>
-            <label>전일 대비 변화<input class="input mt-2" id="mSupDelta" type="number" placeholder="확인필요" style="width:100%" /></label>
-          </div>
-          <div class="flex mt-2" style="justify-content:space-between">
-            <span class="small muted" id="mNonRetailSummary">비개인 합계: 확인필요</span>
-            <button class="btn btn-sm btn-primary" id="mSaveSupplyBtn">수급/가격 저장</button>
-          </div>
-          <div class="table-wrap mt-2" style="max-height:150px;overflow-y:auto">
-            <table>
-              <thead><tr><th>일자</th><th>외국인</th><th>기관</th><th>비개인</th></tr></thead>
-              <tbody id="mSupplyHistBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="section-box">
-          <h4>
-            <span>단테 3단계 & 제외 경고(빨간불) 설정</span>
-            <button class="btn btn-sm btn-primary" id="mSaveDanteBtn">상태 저장</button>
-          </h4>
-          <div class="form-grid">
-            <label class="small">단테 3단계
-              <select class="select mt-2" id="mDanteStage" style="width:100%">
-                <option value="관찰">관찰 (112일선 아래 · 보류)</option>
-                <option value="대기">대기 (112일선 회복 · 눌림 대기)</option>
-                <option value="타점">타점 (112일선 지지 · 경고 없음)</option>
-              </select>
-            </label>
-            <label class="small">112일선 상태
-              <input class="input mt-2" id="mMa112Status" placeholder="예: 확인필요 / 위 / 아래" style="width:100%" />
-            </label>
-          </div>
-          <input class="input mt-2" id="mDanteNote" placeholder="차트 상태 메모" style="width:100%" />
-          <div class="mt-3">
-            <div class="small" style="font-weight:600;color:#fca5a5;margin-bottom:6px">제외 경고 (빨간불)</div>
-            <div id="mFlagsList"></div>
-            <div class="flex mt-2">
-              <input class="input" id="mNewFlagInput" placeholder="예: 대량거래 장대음봉 설거지 경고" style="flex:1" />
-              <button class="btn btn-sm btn-red" id="mAddFlagBtn">경고 추가</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div id="modalBody"></div>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
-
 <script>
 (() => {
-  "use strict";
+  const DEFAULT_DATA_URL = "https://raw.githubusercontent.com/cok1011-pjk/-/main/data/latest_data.json";
+  const STORAGE_URL = "kis_screener_data_url_v2";
+  const STORAGE_CONFIRMED = "kis_screener_confirmed_events_v2";
+  const STORAGE_LOGS = "kis_screener_capture_logs_v2";
+  const REFRESH_INTERVAL_SEC = 300;
 
-  const STORAGE_KEY = "kr_stock_calendar_portable_v2";
-  const DEFAULT_REMOTE_URL = "https://raw.githubusercontent.com/cok1011-pjk/-/main/data/latest_data.json";
-  const AUTO_REFRESH_SEC = 300;
-  const WHITELIST_PRESS = ["연합뉴스","연합인포맥스","한국경제","매일경제","서울경제","머니투데이","이데일리","조선비즈","전자신문"];
-  const FUTURE_KEYWORDS = ["예정","출시","승인","임상","발표","수주","컨퍼런스"];
-  const EXCLUDE_KEYWORDS = ["유상증자","감자","상장폐지","관리종목","불성실공시","거래정지","횡령","배임"];
+  let appData = null;
+  let modalCode = null;
+  let chartPeriod = "day";
+  let chartBustTs = Date.now();
+  let autoRefreshOn = true;
+  let remainingSec = REFRESH_INTERVAL_SEC;
 
-  // Built-in seed (no fabricated live prices or supply numbers!)
-  const BUILTIN_SEED = {
-    schema_version: "2.0.0",
-    updated_at: null,
-    updated_at_kst: "기준 시드 (미갱신 · 실시간 수치 없음)",
-    source_mode: "seed_baseline",
-    stocks: [
-      { code:"290550", name:"디케이티", market:"KOSDAQ", sector:"전자부품/스마트폰·전장", price:null, change_pct:null, price_status:"확인필요", dante_stage:"관찰", dante_note:"112일선 위치 및 매집봉 여부 차트 확인 필요", ma112_status:"확인필요", supply_20d:{ foreign_net:null, inst_net:null, non_retail_net:null, consecutive_buy_days:null, prev_day_delta:null, status:"확인필요", history:[] }, exclude_flags:[], strategy:{ buy:null, stop:null, target1:null, target2:null, target3:null, memo:"실차트 확인 후 입력" }, report_hint:{ estimate_badge:"미확인", schedule_hint:"추정치 상향/하향 및 일정 힌트 슬롯" }, news:[] },
-      { code:"121600", name:"나노신소재", market:"KOSDAQ", sector:"2차전지·나노소재(CNT)", price:null, change_pct:null, price_status:"확인필요", dante_stage:"관찰", dante_note:"112일선 위치 및 역배열 바닥 박스 확인 필요", ma112_status:"확인필요", supply_20d:{ foreign_net:null, inst_net:null, non_retail_net:null, consecutive_buy_days:null, prev_day_delta:null, status:"확인필요", history:[] }, exclude_flags:[], strategy:{ buy:null, stop:null, target1:null, target2:null, target3:null, memo:"실차트 확인 후 입력" }, report_hint:{ estimate_badge:"미확인", schedule_hint:"2차전지 업황·증설 일정 힌트 확인 필요" }, news:[] },
-      { code:"322000", name:"HD현대에너지솔루션", market:"KOSPI", sector:"태양광·신재생에너지", price:null, change_pct:null, price_status:"확인필요", dante_stage:"관찰", dante_note:"112일선 돌파 여부 및 거래량 확인 필요", ma112_status:"확인필요", supply_20d:{ foreign_net:null, inst_net:null, non_retail_net:null, consecutive_buy_days:null, prev_day_delta:null, status:"확인필요", history:[] }, exclude_flags:[], strategy:{ buy:null, stop:null, target1:null, target2:null, target3:null, memo:"실차트 확인 후 입력" }, report_hint:{ estimate_badge:"미확인", schedule_hint:"글로벌 정책·수주 공시 힌트 확인 필요" }, news:[] },
-      { code:"096530", name:"씨젠", market:"KOSDAQ", sector:"진단키트·바이오", price:null, change_pct:null, price_status:"확인필요", dante_stage:"관찰", dante_note:"112일선 지지/이탈 여부 확인 필요", ma112_status:"확인필요", supply_20d:{ foreign_net:null, inst_net:null, non_retail_net:null, consecutive_buy_days:null, prev_day_delta:null, status:"확인필요", history:[] }, exclude_flags:[], strategy:{ buy:null, stop:null, target1:null, target2:null, target3:null, memo:"실차트 확인 후 입력" }, report_hint:{ estimate_badge:"미확인", schedule_hint:"신제품·학회/승인 일정 힌트 확인 필요" }, news:[] },
-      { code:"328130", name:"루닛", market:"KOSDAQ", sector:"의료AI", price:null, change_pct:null, price_status:"확인필요", dante_stage:"관찰", dante_note:"유상증자·재무건전성·대량거래 음봉 여부 필수 점검", ma112_status:"확인필요", supply_20d:{ foreign_net:null, inst_net:null, non_retail_net:null, consecutive_buy_days:null, prev_day_delta:null, status:"확인필요", history:[] }, exclude_flags:[{ type:"주의·확인필요", reason:"재무·증자/전환사채 및 공시 이력 최신 확인 필요 (DART 확인)" }], strategy:{ buy:null, stop:null, target1:null, target2:null, target3:null, memo:"제외 경고 해소 전 매수 보류" }, report_hint:{ estimate_badge:"미확인", schedule_hint:"학회/임상 발표·FDA 승인 등 일정 힌트 슬롯" }, news:[] },
-      { code:"352820", name:"하이브", market:"KOSPI", sector:"엔터테인먼트", price:null, change_pct:null, price_status:"확인필요", dante_stage:"관찰", dante_note:"112일선 회복 및 눌림목 지지 여부 확인 필요", ma112_status:"확인필요", supply_20d:{ foreign_net:null, inst_net:null, non_retail_net:null, consecutive_buy_days:null, prev_day_delta:null, status:"확인필요", history:[] }, exclude_flags:[], strategy:{ buy:null, stop:null, target1:null, target2:null, target3:null, memo:"실차트 확인 후 입력" }, report_hint:{ estimate_badge:"미확인", schedule_hint:"아티스트 컴백·월드투어 발표 일정 힌트 확인 필요" }, news:[] },
-      { code:"373220", name:"LG에너지솔루션", market:"KOSPI", sector:"2차전지 셀", price:null, change_pct:null, price_status:"확인필요", dante_stage:"관찰", dante_note:"지수 정기변경 및 112일선 위치 확인 필요", ma112_status:"확인필요", supply_20d:{ foreign_net:null, inst_net:null, non_retail_net:null, consecutive_buy_days:null, prev_day_delta:null, status:"확인필요", history:[] }, exclude_flags:[], strategy:{ buy:null, stop:null, target1:null, target2:null, target3:null, memo:"실차트 확인 후 입력" }, report_hint:{ estimate_badge:"미확인", schedule_hint:"실적 잠정발표·ESS/EV 수주 힌트 확인 필요" }, news:[] },
-      { code:"003670", name:"포스코퓨처엠", market:"KOSPI", sector:"2차전지 양·음극재", price:null, change_pct:null, price_status:"확인필요", dante_stage:"관찰", dante_note:"112일선 회복 여부 및 수급 전환 확인 필요", ma112_status:"확인필요", supply_20d:{ foreign_net:null, inst_net:null, non_retail_net:null, consecutive_buy_days:null, prev_day_delta:null, status:"확인필요", history:[] }, exclude_flags:[], strategy:{ buy:null, stop:null, target1:null, target2:null, target3:null, memo:"실차트 확인 후 입력" }, report_hint:{ estimate_badge:"미확인", schedule_hint:"양·음극재 공급계약/증설 일정 힌트 확인 필요" }, news:[] },
-      { code:"068270", name:"셀트리온", market:"KOSPI", sector:"바이오·시밀러", price:null, change_pct:null, price_status:"확인필요", dante_stage:"관찰", dante_note:"112일선 지지 여부 및 비개인 수급 확인 필요", ma112_status:"확인필요", supply_20d:{ foreign_net:null, inst_net:null, non_retail_net:null, consecutive_buy_days:null, prev_day_delta:null, status:"확인필요", history:[] }, exclude_flags:[], strategy:{ buy:null, stop:null, target1:null, target2:null, target3:null, memo:"실차트 확인 후 입력" }, report_hint:{ estimate_badge:"미확인", schedule_hint:"글로벌 품목허가·JP모건 헬스케어(1월) 일정 힌트 슬롯" }, news:[] },
-      { code:"066570", name:"LG전자", market:"KOSPI", sector:"가전·전장·AI", price:null, change_pct:null, price_status:"확인필요", dante_stage:"관찰", dante_note:"112일선 위치 및 CES 2027 전후 수급 확인 필요", ma112_status:"확인필요", supply_20d:{ foreign_net:null, inst_net:null, non_retail_net:null, consecutive_buy_days:null, prev_day_delta:null, status:"확인필요", history:[] }, exclude_flags:[], strategy:{ buy:null, stop:null, target1:null, target2:null, target3:null, memo:"실차트 확인 후 입력" }, report_hint:{ estimate_badge:"미확인", schedule_hint:"4분기 잠정실적·신제품 공개 일정 힌트 슬롯" }, news:[] },
-      { code:"036810", name:"에프에스티", market:"KOSDAQ", sector:"반도체 장비·소재(EUV 펠리클)", price:null, change_pct:null, price_status:"확인필요", dante_stage:"관찰", dante_note:"112일선 위치 및 거래량 동반 돌파 확인 필요", ma112_status:"확인필요", supply_20d:{ foreign_net:null, inst_net:null, non_retail_net:null, consecutive_buy_days:null, prev_day_delta:null, status:"확인필요", history:[] }, exclude_flags:[], strategy:{ buy:null, stop:null, target1:null, target2:null, target3:null, memo:"실차트 확인 후 입력" }, report_hint:{ estimate_badge:"미확인", schedule_hint:"EUV 펠리클·장비 수주 일정 힌트 슬롯" }, news:[] },
-      { code:"247540", name:"에코프로비엠", market:"KOSDAQ", sector:"2차전지 양극재", price:null, change_pct:null, price_status:"확인필요", dante_stage:"관찰", dante_note:"112일선 아래/위 여부 및 공매도·수급 확인 필요", ma112_status:"확인필요", supply_20d:{ foreign_net:null, inst_net:null, non_retail_net:null, consecutive_buy_days:null, prev_day_delta:null, status:"확인필요", history:[] }, exclude_flags:[], strategy:{ buy:null, stop:null, target1:null, target2:null, target3:null, memo:"실차트 확인 후 입력" }, report_hint:{ estimate_badge:"미확인", schedule_hint:"양극재 출하·리밸런싱 수급 힌트 슬롯" }, news:[] }
-    ],
-    events: [
-      { id:"evt-20261209-fomc", date:"2026-12-09", title:"미국 FOMC 회의 (수정 경제전망·점도표 발표)", sentiment:"중립", confidence:"확정", category:"거시", source:"키움투자자산운용 연간 투자 캘린더", source_url:"https://www.kiwoomam.com/lounge/KI0502010102M?kijaNo=564", basis:"12/8~9 FOMC 금리 결정 및 점도표 발표. 성장주·2차전지·바이오 밸류에이션 변동성 영향", related_codes:["373220","003670","247540","121600","068270","328130"] },
-      { id:"evt-20261210-krx-expiry", date:"2026-12-10", title:"국내 선물·옵션 동시만기일 / 미국 CPI 발표", sentiment:"중립", confidence:"확정", category:"수급", source:"하나은행 FX Market Monthly Letter", source_url:"https://biz.hanabank.com/cont/download/file/202612_FX_Market_Monthly_Letter.pdf", basis:"만기일 기관/외국인 프로그램 수급 변동성 및 미 물가지표 발표", related_codes:["373220","066570","068270","352820","247540"] },
-      { id:"evt-20261211-krx-rebal", date:"2026-12-11", title:"코스피200·코스닥150 정기변경", sentiment:"중립", confidence:"확정", category:"수급", source:"하나은행 FX Market Monthly Letter", source_url:"https://biz.hanabank.com/cont/download/file/202612_FX_Market_Monthly_Letter.pdf", basis:"지수 정기변경에 따른 패시브 자금 유출입 및 단기 수급 변동", related_codes:["247540","036810","096530","373220","068270","066570"] },
-      { id:"evt-20261218-us-witching", date:"2026-12-18", title:"미국 네 마녀의 날 · S&P500/나스닥/FTSE 리밸런싱 & BOJ 결정", sentiment:"악재", confidence:"확정", category:"수급", source:"키움투자자산운용 / 메가경제", source_url:"https://www.kiwoomam.com/lounge/KI0502010102M?kijaNo=564", basis:"글로벌 패시브 리밸런싱 및 12/17~18 BOJ 통화정책 회의 겹침으로 단기 등락 주의", related_codes:["373220","003670","247540","066570","068270"] },
-      { id:"evt-20261225-holiday", date:"2026-12-25", title:"국내·미국 증시 휴장 (크리스마스)", sentiment:"중립", confidence:"확정", category:"휴장", source:"키움투자자산운용 연간 투자 캘린더", source_url:"https://www.kiwoomam.com/lounge/KI0502010102M?kijaNo=564", basis:"연말 거래량 감소 구간 진입, 휴장 전후 수급 공백 참고", related_codes:[] },
-      { id:"evt-20261230-close", date:"2026-12-30", title:"국내 증시 2026년 폐장일", sentiment:"중립", confidence:"확정", category:"거시", source:"키움투자자산운용 연간 투자 캘린더", source_url:"https://www.kiwoomam.com/lounge/KI0502010102M?kijaNo=564", basis:"연말 마지막 거래일, 2027년 초 연초 효과 준비", related_codes:["290550","121600","322000","096530","328130","352820","373220","003670","068270","066570","036810","247540"] },
-      { id:"evt-20261231-holiday", date:"2026-12-31", title:"국내 증시 휴장 (연말)", sentiment:"중립", confidence:"확정", category:"휴장", source:"키움투자자산운용 연간 투자 캘린더", source_url:"https://www.kiwoomam.com/lounge/KI0502010102M?kijaNo=564", basis:"한국거래소 휴장일", related_codes:[] }
-    ],
-    news_feed: [],
-    candidate_events: []
-  };
+  const now = new Date();
+  const todayYmd = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+  let calYear = now.getFullYear();
+  let calMonth = now.getMonth();
+  let selectedDate = todayYmd;
 
-  function getKstNow() {
-    const d = new Date();
-    const utc = d.getTime() + d.getTimezoneOffset() * 60000;
-    return new Date(utc + 9 * 3600000);
+  const $ = (id) => document.getElementById(id);
+  const fmtNum = (n) => Number(n || 0).toLocaleString("ko-KR");
+  const fmtSigned = (n) => (Number(n || 0) > 0 ? "+" : "") + fmtNum(n);
+  const fmtPct = (n) => (Number(n || 0) > 0 ? "+" : "") + Number(n || 0).toFixed(2) + "%";
+  const dirClass = (n) => (Number(n || 0) > 0 ? "up" : Number(n || 0) < 0 ? "down" : "flat");
+
+  function loadConfirmedSet() {
+    try { return new Set(JSON.parse(localStorage.getItem(STORAGE_CONFIRMED) || "[]")); } catch { return new Set(); }
   }
-  function formatKst(d = getKstNow()) {
-    const p = n => String(n).padStart(2, "0");
-    return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())} KST`;
+  function saveConfirmedSet(s) {
+    localStorage.setItem(STORAGE_CONFIRMED, JSON.stringify(Array.from(s)));
   }
-  function todayIso() {
-    const d = getKstNow();
-    const p = n => String(n).padStart(2, "0");
-    return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+  function loadCaptureLogs() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_LOGS) || "[]"); } catch { return []; }
   }
-  function esc(str) {
-    return String(str ?? "").replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+  function saveCaptureLogs(logs) {
+    localStorage.setItem(STORAGE_LOGS, JSON.stringify(logs));
   }
-  function fmtNum(val) {
-    if (val === null || val === undefined || val === "" || Number.isNaN(Number(val))) return "확인필요";
-    return Number(val).toLocaleString("ko-KR");
-  }
-  function fmtSigned(val, suffix = "") {
-    if (val === null || val === undefined || val === "" || Number.isNaN(Number(val))) return "확인필요";
-    const n = Number(val);
-    return `${n > 0 ? "+" : ""}${n.toLocaleString("ko-KR")}${suffix}`;
-  }
-  function showToast(msg) {
-    const el = document.getElementById("toast");
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+  function getDataUrl() { return localStorage.getItem(STORAGE_URL) || DEFAULT_DATA_URL; }
+
+  function showNotice(msg) {
+    const box = $("noticeBox");
+    if (!msg) { box.classList.add("hidden"); box.textContent = ""; return; }
+    box.textContent = msg; box.classList.remove("hidden");
   }
 
-  // App State
-  let state = loadState();
-  let currentFilter = "all";
-  let currentModalCode = null;
-  let currentChartTf = "day";
-  let chartTs = Date.now();
-  let calYear = 2026;
-  let calMonth = 11; // 0-indexed -> December 2026
-  let selectedDate = "2026-12-21";
-  let countdown = AUTO_REFRESH_SEC;
-  let autoEnabled = true;
-
-  function loadState() {
+  async function fetchData(forceBust = true) {
+    const baseUrl = getDataUrl().trim();
+    const url = forceBust ? baseUrl + (baseUrl.includes("?") ? "&" : "?") + "t=" + Date.now() : baseUrl;
+    $("updatedAtText").textContent = "불러오는 중...";
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.data && Array.isArray(parsed.data.stocks)) {
-          return parsed;
-        }
-      }
-    } catch (_) {}
-    return {
-      data: JSON.parse(JSON.stringify(BUILTIN_SEED)),
-      remoteUrl: DEFAULT_REMOTE_URL,
-      autoRefresh: true,
-      logs: [],
-      diag: [],
-      sourceStatus: {
-        remote: { label: "미확인", cls: "b-gray", detail: "아직 갱신 안 됨" },
-        rss: { label: "미확인", cls: "b-gray", detail: "아직 갱신 안 됨" },
-        chart: { label: "대기", cls: "b-blue", detail: "종목 클릭 시 실차트 로드" },
-        storage: { label: "내장시드", cls: "b-amber", detail: "초기 기준 스키마" }
-      },
-      lastRefreshKst: "기준 시드 (미갱신)"
-    };
-  }
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      state.sourceStatus.storage = { label: "캐시저장", cls: "b-green", detail: "localStorage 동기화" };
-    } catch (e) {
-      state.sourceStatus.storage = { label: "저장실패", cls: "b-red", detail: e.message };
+      const resp = await fetch(url, { cache: "no-store" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      appData = await resp.json();
+      chartBustTs = Date.now();
+      remainingSec = REFRESH_INTERVAL_SEC;
+      renderAll();
+      if (appData.initialized === false && appData.notice) showNotice(appData.notice);
+      else showNotice("");
+    } catch (err) {
+      $("updatedAtText").textContent = "원격 로딩 실패";
+      showNotice(`원격 JSON을 불러오지 못했습니다 (${err.message}). URL 확인 또는 [로컬 JSON 열기]를 이용해 주세요.`);
+      if (!appData) renderAll();
     }
   }
-  function addDiag(source, status, detail) {
-    state.diag.unshift({ time: formatKst().slice(11, 19), source, status, detail });
-    state.diag = state.diag.slice(0, 30);
+
+  function renderHeader() {
+    const d = appData || {};
+    const session = d.marketSession || "휴장";
+    const sBadge = $("sessionBadge");
+    sBadge.textContent = session;
+    sBadge.className = "badge " + (session === "장중" ? "badge-live" : "badge-closed");
+
+    const supStatus = d.supplyStatus || "대기";
+    const supBadge = $("supplyStatusBadge");
+    supBadge.textContent = supStatus === "잠정" ? "수급 잠정(장중 가집계)" : (supStatus === "확정" ? "수급 확정(장마감)" : "수급 대기");
+    supBadge.className = "badge " + (supStatus === "잠정" ? "badge-prov" : (supStatus === "확정" ? "badge-conf" : "badge-wait"));
+
+    $("updatedAtText").textContent = d.updatedAtKST || "-";
+    $("tradeDateText").textContent = d.tradeDate ? `${d.tradeDate.slice(0,4)}-${d.tradeDate.slice(4,6)}-${d.tradeDate.slice(6,8)}` : "-";
+
+    const pills = $("sourcePills");
+    pills.innerHTML = "";
+    const ss = d.sourceStatus || {};
+    [["kis","KIS"], ["news","뉴스"], ["youtube","유튜브3채널"], ["dart","DART"]].forEach(([k, label]) => {
+      const info = ss[k];
+      if (!info) return;
+      const el = document.createElement("span");
+      el.className = "src-pill " + (info.ok ? "ok" : "fail");
+      el.textContent = `${label}: ${info.ok ? "정상" : "확인필요"}`;
+      el.title = info.message || "";
+      pills.appendChild(el);
+    });
+
+    const stocks = d.stocks || [];
+    const buyableCnt = stocks.filter((s) => s.score?.buyable).length;
+    const exclCnt = stocks.filter((s) => s.tech?.excluded).length;
+    $("summaryBadges").innerHTML = `
+      <span class="badge badge-buy">진입가능 ${buyableCnt}</span>
+      <span class="badge badge-watch">관망 ${Math.max(0, stocks.length - buyableCnt)}</span>
+      <span class="badge badge-red">경고 ${exclCnt}</span>
+    `;
   }
 
-  function getStockByCode(code) {
-    return state.data.stocks.find(s => s.code === code);
-  }
-  function getEventsForCode(code) {
-    return (state.data.events || []).filter(ev => Array.isArray(ev.related_codes) && ev.related_codes.includes(code))
-      .sort((a, b) => a.date.localeCompare(b.date));
-  }
-  function getUpcomingEvent(code) {
-    const today = todayIso();
-    const list = getEventsForCode(code);
-    return list.find(ev => ev.date >= today) || list[0] || null;
-  }
-  function stageBadgeHtml(stage) {
-    if (stage === "타점") return `<span class="badge b-green">타점</span>`;
-    if (stage === "대기") return `<span class="badge b-amber">대기</span>`;
-    return `<span class="badge b-gray">관찰</span>`;
-  }
-  function sentimentBadgeHtml(sent) {
-    if (sent === "호재") return `<span class="badge b-green">호재</span>`;
-    if (sent === "악재") return `<span class="badge b-red">악재</span>`;
-    return `<span class="badge b-blue">중립</span>`;
-  }
-  function confBadgeHtml(conf) {
-    if (conf === "확정") return `<span class="badge b-purple">확정</span>`;
-    if (conf === "추정") return `<span class="badge b-blue">추정</span>`;
-    return `<span class="badge b-amber">후보</span>`;
+  function buildMiniBars(hist) {
+    if (!hist || !hist.length) return `<div style="font-size:11px;color:var(--muted);">누적 수급 데이터 대기중</div>`;
+    const maxAbs = Math.max(1, ...hist.map((r) => Math.abs(Number(r.fi || 0))));
+    return `<div class="mini-bars">` + hist.map((r) => {
+      const fi = Number(r.fi || 0);
+      const h = Math.max(12, Math.round((Math.abs(fi) / maxAbs) * 100));
+      const dt = r.date ? `${r.date.slice(4,6)}/${r.date.slice(6,8)}` : "";
+      const tip = `${dt} [${r.status || "확정"}] 외:${fmtSigned(r.foreign)} / 기:${fmtSigned(r.inst)}`;
+      return `<div class="mini-bar ${fi >= 0 ? "pos" : "neg"} ${r.isProvisional ? "prov" : ""}" style="height:${h}%;" title="${tip}"></div>`;
+    }).join("") + `</div>`;
   }
 
-  // Rendering
-  function renderStatusBar() {
-    document.getElementById("lastUpdatedText").textContent = state.lastRefreshKst;
-    const ss = state.sourceStatus;
-    document.getElementById("sourceStatusBadges").innerHTML = [
-      `<span class="badge ${ss.remote.cls}" title="${esc(ss.remote.detail)}">원격JSON: ${esc(ss.remote.label)}</span>`,
-      `<span class="badge ${ss.rss.cls}" title="${esc(ss.rss.detail)}">뉴스RSS: ${esc(ss.rss.label)}</span>`,
-      `<span class="badge ${ss.chart.cls}" title="${esc(ss.chart.detail)}">네이버차트: ${esc(ss.chart.label)}</span>`,
-      `<span class="badge ${ss.storage.cls}" title="${esc(ss.storage.detail)}">저장소: ${esc(ss.storage.label)}</span>`
-    ].join("");
-  }
-
-  function renderSummary() {
-    const stocks = state.data.stocks;
-    const flagged = stocks.filter(s => Array.isArray(s.exclude_flags) && s.exclude_flags.length > 0);
-    const tapoint = stocks.filter(s => s.dante_stage === "타점").length;
-    const wait = stocks.filter(s => s.dante_stage === "대기").length;
-    const watch = stocks.filter(s => s.dante_stage === "관찰").length;
-    const candCount = (state.data.candidate_events || []).length;
-
-    // Intersection: event + non-retail supply > 0 + stage 대기/타점 (no red flag)
-    let strictPicks = stocks.filter(s => {
-      const noFlag = !s.exclude_flags || s.exclude_flags.length === 0;
-      const hasEv = !!getUpcomingEvent(s.code);
-      const supOk = s.supply_20d && typeof s.supply_20d.non_retail_net === "number" && s.supply_20d.non_retail_net > 0;
-      const stageOk = s.dante_stage === "타점" || s.dante_stage === "대기";
-      return noFlag && hasEv && supOk && stageOk;
-    }).slice(0, 5);
-
-    const descEl = document.getElementById("intersectionDesc");
-    let displayPicks = strictPicks;
-    if (strictPicks.length === 0) {
-      descEl.textContent = "실시간 수급/112일선 미확인 상태 — 다가오는 확정 일정 보유(경고 제외) 우선 점검 후보를 표시합니다.";
-      displayPicks = stocks.filter(s => (!s.exclude_flags || s.exclude_flags.length === 0) && getUpcomingEvent(s.code)).slice(0, 5);
-    } else {
-      descEl.textContent = "예정 재료 + 20일 비개인 수급(+) + 단테 대기/타점(경고 없음) 핵심 교집합입니다.";
+  function renderTodayPicks() {
+    const stocks = (appData && appData.stocks) || [];
+    const picks = stocks.filter((s) => s.score?.buyable).slice(0, 6);
+    $("todayPickCount").textContent = `${picks.length}종목`;
+    const el = $("todayPickCards");
+    if (!picks.length) {
+      el.innerHTML = `<div style="color:var(--muted);font-size:12px;">현재 70점 이상·제외 경고 없는 매수 가능 종목이 없습니다. (데이터 수집 후 자동 표시)</div>`;
+      return;
     }
-
-    document.getElementById("intersectionBadge").textContent = `${strictPicks.length}종목 교집합`;
-    document.getElementById("intersectionPicks").innerHTML = displayPicks.map(s => {
-      const ev = getUpcomingEvent(s.code);
-      return `<button class="pick-chip" data-open-code="${esc(s.code)}">
-        ${stageBadgeHtml(s.dante_stage)}
-        <strong>${esc(s.name)}</strong>
-        <span class="muted small">${ev ? esc(ev.date.slice(5)) : ""}</span>
-      </button>`;
-    }).join("") || `<span class="small muted">표시할 종목이 없습니다.</span>`;
-
-    document.getElementById("sumFlaggedCount").textContent = `${flagged.length}건`;
-    document.getElementById("sumCandidateCount").textContent = `${candCount}건`;
-    document.getElementById("sumStageCounts").textContent = `타점 ${tapoint} · 대기 ${wait} · 관찰 ${watch}`;
-    document.getElementById("sumLogCount").textContent = `포착 로그 ${state.logs.length}건 기록됨`;
-  }
-
-  function buildStockCardHtml(s) {
-    const isFlagged = Array.isArray(s.exclude_flags) && s.exclude_flags.length > 0;
-    const ev = getUpcomingEvent(s.code);
-    const sup = s.supply_20d || {};
-    const chgCls = s.change_pct > 0 ? "up" : (s.change_pct < 0 ? "down" : "flat");
-    const nonRetailCls = sup.non_retail_net > 0 ? "up" : (sup.non_retail_net < 0 ? "down" : "flat");
-
-    return `<div class="stock-card ${isFlagged ? "flagged" : ""}" data-open-code="${esc(s.code)}">
-      <div class="stock-head">
-        <div>
-          <div class="flex" style="gap:6px">
-            <span class="stock-name">${esc(s.name)}</span>
-            ${stageBadgeHtml(s.dante_stage)}
-            ${isFlagged ? `<span class="badge b-red">빨간불 ${s.exclude_flags.length}</span>` : ""}
+    el.innerHTML = picks.map((s) => {
+      const sc = s.score || {};
+      const st = s.tech?.strategy || {};
+      const refB = st.referenceBar || s.tech?.referenceBar;
+      const stopTxt = refB ? `손절(기준봉 ${refB.mmdd}) ${fmtNum(st.stopPrice)}원` : `손절 기준봉 확인필요`;
+      return `
+        <div class="pick-card" data-open="${s.code}">
+          <div class="pick-top">
+            <div>
+              <div style="font-weight:800;font-size:14px;">${s.name}</div>
+              <div style="font-size:11px;color:var(--muted);">${s.code} · ${s.tech?.dantePosition || ""}</div>
+            </div>
+            <span class="score-pill">${Number(sc.total || 0).toFixed(1)}점</span>
           </div>
-          <div class="stock-meta">${esc(s.code)} · ${esc(s.market)} · ${esc(s.sector || "")}</div>
+          <div style="margin-top:6px;display:flex;justify-content:space-between;font-size:12px;">
+            <strong>${fmtNum(s.price)}원</strong>
+            <span class="${dirClass(s.changePct)}">${fmtPct(s.changePct)}</span>
+          </div>
+          <div style="margin-top:4px;font-size:11px;color:var(--muted);">${stopTxt}</div>
         </div>
-        <div class="stock-price">
-          <div class="px">${s.price !== null ? fmtNum(s.price) + "원" : '<span class="muted">확인필요</span>'}</div>
-          <div class="chg ${chgCls}">${s.change_pct !== null ? fmtSigned(s.change_pct, "%") : esc(s.price_status || "시드기준")}</div>
-        </div>
-      </div>
-
-      ${isFlagged ? `<div class="flag-line">🚨 ${esc(s.exclude_flags[0].type)}: ${esc(s.exclude_flags[0].reason)}</div>` : ""}
-
-      <div class="stock-metrics">
-        <div>
-          <div class="metric-label">20일 비개인 수급</div>
-          <div class="metric-val ${nonRetailCls}">${sup.non_retail_net !== null ? fmtSigned(sup.non_retail_net) : "확인필요"}</div>
-        </div>
-        <div>
-          <div class="metric-label">연속 매수일</div>
-          <div class="metric-val">${sup.consecutive_buy_days !== null ? sup.consecutive_buy_days + "일" : "확인필요"}</div>
-        </div>
-      </div>
-
-      ${ev ? `<div class="event-line">📅 ${esc(ev.date)} · ${esc(ev.title)} ${confBadgeHtml(ev.confidence)}</div>` : `<div class="small muted">등록된 관련 일정 없음</div>`}
-
-      <div class="flex" style="justify-content:space-between;font-size:11.5px">
-        <span class="muted">112일선: ${esc(s.ma112_status || "확인필요")}</span>
-        <span style="color:#60a5fa;font-weight:600">차트·전략 보기 →</span>
-      </div>
-    </div>`;
+      `;
+    }).join("");
+    el.querySelectorAll("[data-open]").forEach((card) => {
+      card.addEventListener("click", () => openModal(card.dataset.open));
+    });
   }
 
-  function renderStocks() {
-    const q = (document.getElementById("stockSearch").value || "").trim().toLowerCase();
-    const sortBy = document.getElementById("stockSort").value;
-    const stageRank = { "타점": 0, "대기": 1, "관찰": 2 };
-
-    let list = state.data.stocks.filter(s => {
-      const hay = `${s.code} ${s.name} ${s.sector || ""} ${s.market}`.toLowerCase();
-      if (q && !hay.includes(q)) return false;
-      const isFlagged = Array.isArray(s.exclude_flags) && s.exclude_flags.length > 0;
-      if (currentFilter === "flagged") return isFlagged;
-      if (currentFilter === "clean") return !isFlagged;
-      if (currentFilter === "타점" || currentFilter === "대기" || currentFilter === "관찰") return s.dante_stage === currentFilter;
-      if (currentFilter === "hasEvent") return !!getUpcomingEvent(s.code);
-      if (currentFilter === "supplyPlus") return s.supply_20d && Number(s.supply_20d.non_retail_net) > 0;
-      return true;
-    });
-
-    list.sort((a, b) => {
-      if (sortBy === "stage") return (stageRank[a.dante_stage] ?? 9) - (stageRank[b.dante_stage] ?? 9);
-      if (sortBy === "supply") return (Number(b.supply_20d?.non_retail_net ?? -1e18)) - (Number(a.supply_20d?.non_retail_net ?? -1e18));
-      if (sortBy === "event") {
-        const ea = getUpcomingEvent(a.code)?.date || "9999-99-99";
-        const eb = getUpcomingEvent(b.code)?.date || "9999-99-99";
-        return ea.localeCompare(eb);
-      }
-      return 0;
-    });
-
-    const flaggedSec = document.getElementById("flaggedSection");
-    if (currentFilter === "all" && !q) {
-      const flagged = list.filter(s => Array.isArray(s.exclude_flags) && s.exclude_flags.length > 0);
-      const normal = list.filter(s => !s.exclude_flags || s.exclude_flags.length === 0);
-      if (flagged.length > 0) {
-        flaggedSec.style.display = "block";
-        document.getElementById("flaggedGrid").innerHTML = flagged.map(buildStockCardHtml).join("");
-      } else {
-        flaggedSec.style.display = "none";
-      }
-      document.getElementById("stockGrid").innerHTML = normal.map(buildStockCardHtml).join("") || `<div class="muted small">조건에 맞는 종목이 없습니다.</div>`;
-    } else {
-      flaggedSec.style.display = "none";
-      document.getElementById("stockGrid").innerHTML = list.map(buildStockCardHtml).join("") || `<div class="muted small">조건에 맞는 종목이 없습니다.</div>`;
-    }
+  function stockRowHtml(s) {
+    const sc = s.score || {};
+    const t = s.tech || {};
+    const sup = s.supply || {};
+    const st = t.strategy || {};
+    const refB = st.referenceBar || t.referenceBar;
+    const cls = sc.buyable ? "buyable" : (t.excluded ? "excluded" : "");
+    return `
+      <div class="stock-row ${cls}" data-open="${s.code}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+          <div>
+            <strong>${s.name}</strong> <span style="font-size:11px;color:var(--muted);">${s.code}</span>
+            <div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:4px;">
+              <span class="badge ${sc.buyable ? "badge-buy" : "badge-watch"}">${sc.verdict || "관망"}</span>
+              <span class="badge ${sup.status === "잠정" ? "badge-prov" : (sup.status === "확정" ? "badge-conf" : "badge-wait")}">수급 ${sup.status || "대기"}</span>
+              ${t.excluded ? `<span class="badge badge-red">⚠ ${(t.excludeReasons || [])[0] || "제외"}</span>` : ""}
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <span class="score-pill ${sc.buyable ? "" : "low"}">${Number(sc.total || 0).toFixed(1)}점</span>
+            <div style="font-size:12px;font-weight:700;margin-top:3px;">${fmtNum(s.price)}원 <span class="${dirClass(s.changePct)}">${fmtPct(s.changePct)}</span></div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:5px;">
+          ${t.dantePosition || ""} · ${refB ? `기준봉(${refB.mmdd}) 손절 ${fmtNum(st.stopPrice)}원` : "손절: 기준봉 확인필요"}
+        </div>
+      </div>
+    `;
   }
 
   function renderCalendar() {
-    document.getElementById("calMonthTitle").textContent = `${calYear}년 ${calMonth + 1}월`;
-    const firstDay = new Date(calYear, calMonth, 1).getDay();
-    const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-    const prevDays = new Date(calYear, calMonth, 0).getDate();
-    const today = todayIso();
+    const stocks = (appData && appData.stocks) || [];
+    const events = (appData && appData.events) || [];
+    const confirmed = loadConfirmedSet();
+
+    $("calTitle").textContent = `${calYear}년 ${calMonth + 1}월`;
+    const dowRow = $("calDowRow");
+    if (!dowRow.children.length) {
+      ["일","월","화","수","목","금","토"].forEach((w) => {
+        const d = document.createElement("div"); d.className = "cal-dow"; d.textContent = w; dowRow.appendChild(d);
+      });
+    }
 
     const byDate = {};
-    for (const ev of (state.data.events || [])) {
-      (byDate[ev.date] = byDate[ev.date] || []).push(ev);
+    events.forEach((e) => { (byDate[e.date] = byDate[e.date] || []).push(e); });
+
+    const first = new Date(calYear, calMonth, 1);
+    const startDay = new Date(calYear, calMonth, 1 - first.getDay());
+    const grid = $("calDaysGrid");
+    grid.innerHTML = "";
+    const todayBuyCount = stocks.filter((s) => s.score?.buyable).length;
+
+    for (let i = 0; i < 42; i++) {
+      const cur = new Date(startDay);
+      cur.setDate(startDay.getDate() + i);
+      const ymd = `${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,"0")}-${String(cur.getDate()).padStart(2,"0")}`;
+      const dayEvents = byDate[ymd] || [];
+      const isToday = ymd === todayYmd;
+
+      const cell = document.createElement("div");
+      cell.className = "cal-day" + (cur.getMonth() !== calMonth ? " other" : "") + (isToday ? " today" : "") + (selectedDate === ymd ? " active" : "");
+      cell.innerHTML = `
+        <div class="dn"><span>${cur.getDate()}</span>${isToday && todayBuyCount ? `<span style="color:#fda4af;font-size:10px;">★${todayBuyCount}</span>` : ""}</div>
+        ${isToday && todayBuyCount ? `<span class="cal-chip buy">진입가능 ${todayBuyCount}</span>` : ""}
+        ${dayEvents.slice(0, 2).map((e) => `<span class="cal-chip ${confirmed.has(e.id) ? "conf" : "cand"}">${e.name}</span>`).join("")}
+        ${dayEvents.length > 2 ? `<span class="cal-chip cand">+${dayEvents.length - 2}</span>` : ""}
+      `;
+      cell.addEventListener("click", () => {
+        selectedDate = ymd;
+        renderCalendar();
+      });
+      grid.appendChild(cell);
     }
-    for (const ev of (state.data.candidate_events || [])) {
-      (byDate[ev.date] = byDate[ev.date] || []).push({ ...ev, isCandidate: true });
-    }
 
-    let html = "";
-    const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
-    for (let i = 0; i < totalCells; i++) {
-      let y = calYear, m = calMonth, d, other = false;
-      if (i < firstDay) {
-        d = prevDays - firstDay + 1 + i;
-        m = calMonth - 1;
-        if (m < 0) { m = 11; y--; }
-        other = true;
-      } else if (i >= firstDay + daysInMonth) {
-        d = i - firstDay - daysInMonth + 1;
-        m = calMonth + 1;
-        if (m > 11) { m = 0; y++; }
-        other = true;
-      } else {
-        d = i - firstDay + 1;
-      }
-      const iso = `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-      const evs = byDate[iso] || [];
-      const pills = evs.slice(0, 2).map(ev =>
-        `<div class="cal-pill ${ev.isCandidate ? "후보" : esc(ev.sentiment || "중립")}">${esc(ev.title)}</div>`
-      ).join("") + (evs.length > 2 ? `<div class="cal-pill 중립">+${evs.length-2}건</div>` : "");
-      html += `<div class="cal-cell ${other ? "other" : ""} ${iso === today ? "today" : ""} ${iso === selectedDate ? "selected" : ""}" data-date="${iso}">
-        <div class="cal-daynum"><span>${d}</span>${evs.length ? `<span class="small muted">${evs.length}</span>` : ""}</div>
-        <div class="cal-dot-row">${pills}</div>
-      </div>`;
-    }
-    document.getElementById("calDaysGrid").innerHTML = html;
+    // 선택 날짜 우측 패널: ① 진입 가능 / ② 관망 / ③ 일정
+    const dayEvents = byDate[selectedDate] || [];
+    const linkedCodes = new Set(dayEvents.map((e) => e.code));
+    const dayLabel = selectedDate === todayYmd ? `${selectedDate} (오늘)` : selectedDate;
+    $("selectedDateTitle").textContent = `${dayLabel} 종목 분류`;
 
-    // Selected date events
-    document.getElementById("selectedDateTitle").textContent = `${selectedDate} 일정`;
-    const dayEvents = (state.data.events || []).filter(ev => ev.date === selectedDate);
-    document.getElementById("selectedDateEvents").innerHTML = dayEvents.length
-      ? dayEvents.map(ev => {
-          const chips = (ev.related_codes || []).map(c => {
-            const st = getStockByCode(c);
-            return `<button class="pick-chip" data-open-code="${esc(c)}">${st ? esc(st.name) : esc(c)}</button>`;
-          }).join("");
-          return `<div class="event-item">
-            <div class="flex" style="justify-content:space-between">
-              <div class="flex">${sentimentBadgeHtml(ev.sentiment)} ${confBadgeHtml(ev.confidence)} <span class="badge b-gray">${esc(ev.category || "기타")}</span></div>
-              <button class="btn btn-sm btn-red" data-del-event="${esc(ev.id)}">삭제</button>
-            </div>
-            <strong>${esc(ev.title)}</strong>
-            <div class="small muted">${esc(ev.basis || "")}</div>
-            <div class="small muted">출처: ${ev.source_url ? `<a href="${esc(ev.source_url)}" target="_blank" rel="noopener">${esc(ev.source || "링크")}</a>` : esc(ev.source || "미기재")}</div>
-            ${chips ? `<div class="flex">${chips}</div>` : ""}
-          </div>`;
-        }).join("")
-      : `<div class="small muted">선택한 날짜에 등록된 확정/추정 일정이 없습니다.</div>`;
+    // 오늘이면 전체 종목 기준, 다른 날짜면 해당 날짜 일정 연결 종목 우선(없으면 현재 스코어 기준 참고)
+    const pool = (selectedDate !== todayYmd && linkedCodes.size > 0)
+      ? stocks.filter((s) => linkedCodes.has(s.code))
+      : stocks;
+    const buyable = pool.filter((s) => s.score?.buyable);
+    const watch = pool.filter((s) => !s.score?.buyable);
 
-    // Candidate review panel
-    const cands = state.data.candidate_events || [];
-    document.getElementById("candidatePanelBadge").textContent = `${cands.length}건`;
-    document.getElementById("candidateEventsList").innerHTML = cands.length
-      ? cands.map(ev => `
-          <div class="event-item">
-            <div class="flex" style="justify-content:space-between">
-              <span class="small muted">📅 ${esc(ev.date)} · ${esc(ev.source || "뉴스후보")}</span>
-              ${sentimentBadgeHtml(ev.sentiment)}
-            </div>
-            <div class="small"><strong>${esc(ev.title)}</strong></div>
-            <div class="small muted">${esc(ev.basis || "")}</div>
-            <div class="flex">
-              <button class="btn btn-sm btn-green" data-promote-cand="${esc(ev.id)}">✓ 확정 승격</button>
-              <button class="btn btn-sm btn-red" data-del-cand="${esc(ev.id)}">삭제</button>
-              ${ev.source_url ? `<a class="btn btn-sm" href="${esc(ev.source_url)}" target="_blank" rel="noopener">원문</a>` : ""}
-            </div>
-          </div>
-        `).join("")
-      : `<div class="small muted">검토 대기 중인 후보 일정이 없습니다. 뉴스 RSS 탭에서 후보로 추가할 수 있습니다.</div>`;
-  }
+    $("dayBuyCount").textContent = `${buyable.length}종목`;
+    $("dayWatchCount").textContent = `${watch.length}종목`;
+    $("dayEventCount").textContent = `${dayEvents.length}건`;
 
-  function renderNews() {
-    const wlOnly = document.getElementById("whitelistOnlyChk").checked;
-    const futOnly = document.getElementById("futureOnlyChk").checked;
-    let items = (state.data.news_feed || []).filter(it => {
-      if (wlOnly && !it.is_whitelist) return false;
-      if (futOnly && !it.has_future_kw) return false;
-      return true;
+    const buyEl = $("dayBuyableList");
+    buyEl.innerHTML = buyable.length
+      ? buyable.map(stockRowHtml).join("")
+      : `<div style="font-size:12px;color:var(--muted);padding:6px;">해당 날짜 기준 진입 가능(70점↑·무경고) 종목이 없습니다.</div>`;
+
+    const watchEl = $("dayWatchList");
+    watchEl.innerHTML = watch.length
+      ? watch.map(stockRowHtml).join("")
+      : `<div style="font-size:12px;color:var(--muted);padding:6px;">관망 종목이 없습니다.</div>`;
+
+    [buyEl, watchEl].forEach((container) => {
+      container.querySelectorAll("[data-open]").forEach((row) => {
+        row.addEventListener("click", () => openModal(row.dataset.open));
+      });
     });
 
-    document.getElementById("newsFeedContainer").innerHTML = items.length
-      ? items.map((it, idx) => `
+    const evEl = $("dayEventList");
+    if (!dayEvents.length) {
+      evEl.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:6px;">선택한 날짜에 등록된 후보/확정 일정이 없습니다.</div>`;
+    } else {
+      evEl.innerHTML = dayEvents.map((e) => {
+        const isC = confirmed.has(e.id);
+        const impCls = e.impact === "호재" ? "badge-pos" : (e.impact === "악재" ? "badge-neg" : "badge-wait");
+        return `
           <div class="event-item">
-            <div class="flex" style="justify-content:space-between">
-              <div class="flex">
-                <span class="badge ${it.is_whitelist ? "b-green" : "b-gray"}">${esc(it.press || "언론사")}</span>
-                ${it.name ? `<button class="pick-chip" data-open-code="${esc(it.code)}">${esc(it.name)}</button>` : ""}
-                ${it.has_future_kw ? `<span class="badge b-blue">미래형 키워드</span>` : ""}
-                ${it.has_exclude_kw ? `<span class="badge b-red">제외 키워드</span>` : ""}
+            <div style="min-width:0;">
+              <div style="font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px;align-items:center;">
+                <strong>${e.name}</strong> · ${e.source || ""}
+                <span class="badge ${isC ? "badge-conf" : "badge-prov"}">${isC ? "확정" : "후보"}</span>
+                <span class="badge ${impCls}">${e.impact || "중립"} · ${e.direction || "확인"}</span>
               </div>
-              <button class="btn btn-sm" data-news-to-cand="${idx}">+ 후보 일정으로</button>
+              <div style="font-size:13px;font-weight:600;margin-top:3px;"><a href="${e.url}" target="_blank" rel="noopener">${e.title}</a></div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px;">${e.impactBasis || ""}</div>
             </div>
-            <div><a href="${esc(it.link)}" target="_blank" rel="noopener"><strong>${esc(it.title)}</strong></a></div>
-            <div class="small muted">${esc(it.pub_date || "")}</div>
+            <div style="display:flex;flex-direction:column;gap:4px;flex-shrink:0;">
+              <button class="btn btn-sm ${isC ? "" : "btn-primary"}" data-promote="${e.id}">${isC ? "후보로" : "확정승격"}</button>
+              <button class="btn btn-sm" data-open="${e.code}">상세</button>
+            </div>
           </div>
-        `).join("")
-      : `<div class="event-item small muted">현재 수집된 RSS 뉴스가 없습니다. 상단 <strong>지금 갱신</strong> 또는 <strong>뉴스 RSS 다시 가져오기</strong>를 눌러 보세요. CORS 프록시 차단 시 아래 종목별 직링크를 바로 열 수 있습니다.</div>`;
-
-    // Direct links per stock
-    document.getElementById("directLinksGrid").innerHTML = state.data.stocks.map(s => {
-      const gUrl = `https://news.google.com/search?q=${encodeURIComponent(s.name + " 주식")}&hl=ko&gl=KR&ceid=KR:ko`;
-      const nUrl = `https://finance.naver.com/item/main.naver?code=${s.code}`;
-      const dUrl = `https://dart.fss.or.kr/dsab007/main.do?textCrpNm=${encodeURIComponent(s.name)}`;
-      return `<div class="pick-chip" style="cursor:default">
-        <strong>${esc(s.name)}</strong>
-        <a href="${gUrl}" target="_blank" rel="noopener">뉴스</a>·
-        <a href="${nUrl}" target="_blank" rel="noopener">네이버</a>·
-        <a href="${dUrl}" target="_blank" rel="noopener">DART</a>
-      </div>`;
-    }).join("");
+        `;
+      }).join("");
+      evEl.querySelectorAll("[data-promote]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const s = loadConfirmedSet();
+          if (s.has(btn.dataset.promote)) s.delete(btn.dataset.promote); else s.add(btn.dataset.promote);
+          saveConfirmedSet(s);
+          renderCalendar();
+        });
+      });
+      evEl.querySelectorAll("[data-open]").forEach((btn) => {
+        btn.addEventListener("click", () => openModal(btn.dataset.open));
+      });
+    }
   }
 
-  function renderLogs() {
-    const body = document.getElementById("logsTableBody");
-    if (!state.logs.length) {
-      body.innerHTML = `<tr><td colspan="11" class="muted" style="text-align:center;padding:20px">아직 기록된 포착 로그가 없습니다. 종목 상세 창의 <strong>관심 포착 기록</strong> 버튼을 눌러 추가하세요.</td></tr>`;
+  function renderScreener() {
+    const stocks = (appData && appData.stocks) || [];
+    $("screenerCount").textContent = `${stocks.length}종목`;
+    const grid = $("screenerGrid");
+    if (!stocks.length) {
+      grid.innerHTML = `<div style="color:var(--muted);padding:12px;">첫 데이터 수집이 완료되면 100점 종합 스코어 순으로 표시됩니다.</div>`;
       return;
     }
-    const today = new Date(todayIso() + "T00:00:00");
-    body.innerHTML = state.logs.map(log => {
-      const st = getStockByCode(log.code);
-      const curPx = st && st.price !== null ? Number(st.price) : null;
-      const entryPx = log.entry_price !== null ? Number(log.entry_price) : null;
-      const ret = (curPx !== null && entryPx > 0) ? ((curPx - entryPx) / entryPx * 100) : null;
-      const elapsed = Math.max(0, Math.floor((today - new Date(log.date + "T00:00:00")) / 86400000));
-      const snapStr = (key, need) => {
-        if (log[key] !== undefined && log[key] !== null) return `${log[key] > 0 ? "+" : ""}${log[key].toFixed(2)}%`;
-        return elapsed >= need ? (ret !== null ? `${ret > 0 ? "+" : ""}${ret.toFixed(2)}%*` : "확인필요") : `${need - elapsed}일 후`;
-      };
-      const retCls = ret > 0 ? "up" : (ret < 0 ? "down" : "flat");
-      return `<tr>
-        <td>${esc(log.date)}</td>
-        <td><a href="#" data-open-code="${esc(log.code)}"><strong>${esc(log.name)}</strong></a> <span class="muted small">${esc(log.code)}</span></td>
-        <td>${stageBadgeHtml(log.stage || "관찰")}</td>
-        <td>${entryPx !== null ? fmtNum(entryPx) + "원" : "확인필요"}</td>
-        <td>${curPx !== null ? fmtNum(curPx) + "원" : "확인필요"}</td>
-        <td class="${retCls}"><strong>${ret !== null ? fmtSigned(ret.toFixed(2), "%") : "확인필요"}</strong></td>
-        <td>${elapsed}일</td>
-        <td>${snapStr("ret5", 5)}</td>
-        <td>${snapStr("ret10", 10)}</td>
-        <td>${snapStr("ret20", 20)}</td>
-        <td><button class="btn btn-sm btn-red" data-del-log="${esc(log.id)}">삭제</button></td>
-      </tr>`;
-    }).join("");
+    grid.innerHTML = stocks.map(stockRowHtml).join("");
+    grid.querySelectorAll("[data-open]").forEach((row) => {
+      row.addEventListener("click", () => openModal(row.dataset.open));
+    });
   }
 
-  function renderSettings() {
-    document.getElementById("remoteUrlInput").value = state.remoteUrl || DEFAULT_REMOTE_URL;
-    document.getElementById("diagLogBody").innerHTML = state.diag.length
-      ? state.diag.map(d => `<tr>
-          <td style="white-space:nowrap">${esc(d.time)}</td>
-          <td>${esc(d.source)}</td>
-          <td><span class="badge ${d.status === "성공" ? "b-green" : (d.status === "실패" ? "b-red" : "b-amber")}">${esc(d.status)}</span></td>
-          <td class="small muted">${esc(d.detail)}</td>
-        </tr>`).join("")
-      : `<tr><td colspan="4" class="muted" style="text-align:center">아직 갱신 기록이 없습니다.</td></tr>`;
+  function renderVideos() {
+    const videos = (appData && appData.videos) || [];
+    $("videoCount").textContent = `${videos.length}건`;
+    const el = $("videoList");
+    if (!videos.length) {
+      el.innerHTML = `<div style="color:var(--muted);padding:12px;">불러온 유튜브 3채널 영상이 없습니다.</div>`;
+      return;
+    }
+    el.innerHTML = videos.map((v) => `
+      <div class="video-item">
+        <div>
+          <div style="font-size:11px;color:var(--accent);font-weight:700;">${v.channel} · ${(v.published || "").slice(0, 10)}</div>
+          <div style="font-size:14px;font-weight:700;margin-top:2px;"><a href="${v.url}" target="_blank" rel="noopener">${v.title}</a></div>
+          ${v.description ? `<div style="font-size:12px;color:var(--muted);margin-top:3px;">${v.description.slice(0, 140)}...</div>` : ""}
+        </div>
+        <a class="btn btn-sm" href="${v.url}" target="_blank" rel="noopener">시청 ↗</a>
+      </div>
+    `).join("");
+  }
+
+  function renderCaptureLog() {
+    const logs = loadCaptureLogs();
+    const priceMap = Object.fromEntries(((appData && appData.stocks) || []).map((s) => [s.code, Number(s.price || 0)]));
+    const body = $("captureLogBody");
+    if (!logs.length) {
+      body.innerHTML = `<tr><td colspan="8" style="color:var(--muted);text-align:center;padding:18px;">저장된 포착 기록이 없습니다. 종목 상세 모달에서 [📌 포착 기록 저장]을 눌러보세요.</td></tr>`;
+      return;
+    }
+    body.innerHTML = logs.map((l) => {
+      const curP = priceMap[l.code] || 0;
+      const ret = (l.capturePrice > 0 && curP > 0) ? ((curP - l.capturePrice) / l.capturePrice * 100) : null;
+      return `
+        <tr>
+          <td>${l.date}</td>
+          <td><strong>${l.name}</strong> <span style="color:var(--muted);">${l.code}</span></td>
+          <td>${Number(l.score || 0).toFixed(1)}점</td>
+          <td>${fmtNum(l.capturePrice)}원</td>
+          <td>${curP > 0 ? fmtNum(curP) + "원" : "-"}</td>
+          <td class="${ret === null ? "flat" : dirClass(ret)}" style="font-weight:700;">${ret === null ? "-" : fmtPct(ret)}</td>
+          <td>${l.memo || ""}</td>
+          <td><button class="btn btn-sm" data-del-log="${l.id}">삭제</button></td>
+        </tr>
+      `;
+    }).join("");
+    body.querySelectorAll("[data-del-log]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        saveCaptureLogs(loadCaptureLogs().filter((x) => x.id !== btn.dataset.delLog));
+        renderCaptureLog();
+      });
+    });
+  }
+
+  function scoreBarHtml(label, item, color) {
+    const score = Number(item?.score || 0);
+    const max = Number(item?.max || 1);
+    const avail = item?.available !== false;
+    const pct = Math.max(0, Math.min(100, (score / max) * 100));
+    return `
+      <div class="score-bar-row">
+        <div class="score-bar-head">
+          <span><strong>${label}</strong> <span style="color:var(--muted);font-size:11px;">${avail ? (item?.note || "") : "미확인 (0점 처리)"}</span></span>
+          <span><strong>${avail ? score.toFixed(1) : "미확인"}</strong> / ${max}</span>
+        </div>
+        <div class="score-track"><div class="score-fill" style="width:${avail ? pct : 0}%;background:${color};"></div></div>
+      </div>
+    `;
+  }
+
+  function openModal(code) {
+    const stocks = (appData && appData.stocks) || [];
+    const s = stocks.find((x) => x.code === code);
+    if (!s) return;
+    modalCode = code;
+    renderModal(s);
+    $("detailModalBackdrop").classList.remove("hidden");
+  }
+
+  function renderModal(s) {
+    const sc = s.score || {};
+    const bd = sc.breakdown || {};
+    const t = s.tech || {};
+    const sup = s.supply || {};
+    const st = t.strategy || {};
+    const refB = st.referenceBar || t.referenceBar;
+    const events = ((appData && appData.events) || []).filter((e) => e.code === s.code);
+    const vids = s.matchedVideos || [];
+    const chartUrl = (chartPeriod === "week" ? s.naverChartWeek : chartPeriod === "month" ? s.naverChartMonth : s.naverChartDay)
+      || `https://ssl.pstatic.net/imgfinance/chart/item/candle/${chartPeriod}/${s.code}.png`;
+
+    $("modalHeaderLeft").innerHTML = `
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-size:20px;font-weight:800;">${s.name} <span style="font-size:13px;color:var(--muted);">${s.code}</span></h2>
+        <span class="badge ${sc.buyable ? "badge-buy" : "badge-watch"}">${sc.verdict || "관망"} (${Number(sc.total || 0).toFixed(1)}점)</span>
+        <span class="badge ${sup.status === "잠정" ? "badge-prov" : (sup.status === "확정" ? "badge-conf" : "badge-wait")}">수급 ${sup.status || "대기"}</span>
+        ${t.excluded ? `<span class="badge badge-red">⚠ ${(t.excludeReasons || []).join(", ")}</span>` : ""}
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px;">
+        현재가 <strong>${fmtNum(s.price)}원</strong> <span class="${dirClass(s.changePct)}">${fmtSigned(s.change)} (${fmtPct(s.changePct)})</span>
+        · 유효 가중치 기준: <strong>${Number(sc.effectiveScorePct || 0).toFixed(1)}%</strong> (${sc.effectiveWeight || 0}/100점 확인)
+      </div>
+    `;
+
+    $("modalBody").innerHTML = `
+      <div class="modal-grid">
+        <div class="panel" style="background:var(--panel-2);">
+          <div style="font-weight:800;margin-bottom:8px;">📊 100점 종합 점수 내역</div>
+          ${scoreBarHtml("수급 (20일 롤링)", bd.supply, "#f43f5e")}
+          ${scoreBarHtml("뉴스·일정 이슈", bd.news, "#f59e0b")}
+          ${scoreBarHtml("영상 (삼프로·손경제·단테)", bd.youtube, "#a78bfa")}
+          ${scoreBarHtml("단테 기법 차트", bd.technical, "#38bdf8")}
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;">판정 근거: ${sc.verdictReason || ""}</div>
+        </div>
+
+        <div class="panel" style="background:var(--panel-2);">
+          <div style="font-weight:800;margin-bottom:6px;display:flex;justify-content:space-between;">
+            <span>💰 수급 상황 (20거래일 롤링)</span>
+            <span class="badge ${sup.status === "잠정" ? "badge-prov" : "badge-conf"}">${sup.status || "대기"}</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;margin-bottom:6px;">
+            <div>외국인: <strong class="${dirClass(sup.foreign20d)}">${fmtSigned(sup.foreign20d)}</strong></div>
+            <div>기관: <strong class="${dirClass(sup.inst20d)}">${fmtSigned(sup.inst20d)}</strong></div>
+            <div>합계: <strong class="${dirClass(sup.fi20d)}">${fmtSigned(sup.fi20d)}</strong></div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">
+            순매수 일수: <strong>${sup.fiPosDays || 0}/${sup.daysCount || 0}일</strong> · 연속 매수: <strong>${sup.consecutiveFiBuyDays || 0}일</strong> · 전일대비 <span class="${dirClass(sup.prevDelta?.fi)}">${fmtSigned(sup.prevDelta?.fi)}</span>
+          </div>
+          ${buildMiniBars(sup.history20d)}
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <div style="font-weight:800;margin-bottom:6px;">🎯 매물대 & 기준봉 기준 가격 전략</div>
+        <div class="strategy-grid">
+          <div class="strat-cell buy"><div class="lbl">매수가</div><div class="val">${fmtNum(st.buyPrice)}원</div><div class="sub">${st.buyBasis || ""}</div></div>
+          <div class="strat-cell stop">
+            <div class="lbl">손절가 (기준봉 우선)</div>
+            <div class="val">${st.stopPrice > 0 ? fmtNum(st.stopPrice) + "원" : "기준봉 확인필요"}</div>
+            <div class="sub">${st.stopBasis || "기준봉 확인필요"}</div>
+          </div>
+          <div class="strat-cell target"><div class="lbl">1차 매도(목표)</div><div class="val">${fmtNum(st.target1)}원</div><div class="sub">${st.target1Basis || ""}</div></div>
+          <div class="strat-cell target"><div class="lbl">2차 매도(목표)</div><div class="val">${fmtNum(st.target2)}원</div><div class="sub">${st.target2Basis || ""}</div></div>
+          <div class="strat-cell target"><div class="lbl">3차 매도(목표)</div><div class="val">${fmtNum(st.target3)}원</div><div class="sub">${st.target3Basis || ""}</div></div>
+        </div>
+      </div>
+
+      <div class="dante-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
+          <strong>🧠 단테 기법 해설 — 현재 위치: ${t.dantePosition || "역매공파(초기 탐색)"}</strong>
+          <div style="display:flex;gap:4px;">
+            ${refB ? `<span class="badge badge-accum">기준봉 ${refB.mmdd} (거래량 ${refB.volRatio}배)</span>` : `<span class="badge badge-wait">기준봉 확인필요</span>`}
+            ${t.gongguri ? `<span class="badge badge-gong">공구리</span>` : ""}
+            ${t.seolgeojiWarning ? `<span class="badge badge-red">설거지 경고</span>` : ""}
+          </div>
+        </div>
+        <div style="color:#e2e8f0;">${t.danteComment || ""}</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:5px;">
+          EMA112: ${fmtNum(Math.round(t.ema112 || 0))}원 · EMA224: ${fmtNum(Math.round(t.ema224 || 0))}원 · EMA448: ${fmtNum(Math.round(t.ema448 || 0))}원
+        </div>
+      </div>
+
+      <div class="modal-grid" style="margin-top:12px;">
+        <div class="panel" style="background:var(--panel-2);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong>📈 네이버 금융 실차트</strong>
+            <div style="display:flex;gap:4px;">
+              <button class="btn btn-sm ${chartPeriod === "day" ? "btn-primary" : ""}" data-mcp="day">일봉</button>
+              <button class="btn btn-sm ${chartPeriod === "week" ? "btn-primary" : ""}" data-mcp="week">주봉</button>
+              <button class="btn btn-sm ${chartPeriod === "month" ? "btn-primary" : ""}" data-mcp="month">월봉</button>
+            </div>
+          </div>
+          <div class="chart-wrap"><img src="${chartUrl}?t=${chartBustTs}" alt="${s.name} 차트" /></div>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <button class="btn btn-sm btn-primary" id="modalSaveLogBtn">📌 포착 기록 저장</button>
+            <a class="btn btn-sm" href="https://finance.naver.com/item/main.naver?code=${s.code}" target="_blank" rel="noopener">네이버금융 ↗</a>
+          </div>
+        </div>
+
+        <div class="panel" style="background:var(--panel-2);">
+          <div style="font-weight:800;margin-bottom:6px;">📰 이슈·뉴스 + 예상 영향 및 방향</div>
+          ${events.length ? events.slice(0, 5).map((e) => {
+            const impCls = e.impact === "호재" ? "badge-pos" : (e.impact === "악재" ? "badge-neg" : "badge-wait");
+            return `
+              <div style="font-size:12px;padding:7px 8px;background:var(--bg);border:1px solid var(--border);border-radius:7px;margin-bottom:6px;">
+                <div style="display:flex;gap:4px;align-items:center;margin-bottom:2px;">
+                  <span style="color:var(--accent);font-weight:700;">${e.date}</span>
+                  <span class="badge ${impCls}">${e.impact || "중립"} · ${e.direction || "확인"}</span>
+                </div>
+                <a href="${e.url}" target="_blank" rel="noopener">${e.title}</a>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px;">${e.impactBasis || ""}</div>
+              </div>
+            `;
+          }).join("") : `<div style="font-size:12px;color:var(--muted);margin-bottom:8px;">관련 뉴스/공시 일정이 없습니다.</div>`}
+
+          <div style="font-weight:800;margin:10px 0 6px;">🎬 관련 유튜브 3채널 언급 (${vids.length}건)</div>
+          ${vids.length ? vids.map((v) => `
+            <div style="font-size:12px;padding:6px 8px;background:var(--bg);border:1px solid var(--border);border-radius:7px;margin-bottom:5px;">
+              <span style="color:#c4b5fd;font-weight:700;">[${v.channelShort || v.channel}]</span>
+              <a href="${v.url}" target="_blank" rel="noopener">${v.title}</a>
+            </div>
+          `).join("") : `<div style="font-size:12px;color:var(--muted);">최근 삼프로·손경제·단테 영상 내 직접 언급 없음</div>`}
+        </div>
+      </div>
+    `;
+
+    $("modalBody").querySelectorAll("[data-mcp]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        chartPeriod = btn.dataset.mcp;
+        chartBustTs = Date.now();
+        renderModal(s);
+      });
+    });
+
+    const saveBtn = $("modalSaveLogBtn");
+    if (saveBtn) {
+      saveBtn.addEventListener("click", () => {
+        const logs = loadCaptureLogs();
+        const memo = prompt(`${s.name}(${s.code}) 포착 메모:`, `${t.dantePosition || ""}`);
+        if (memo === null) return;
+        logs.unshift({
+          id: `${s.code}-${Date.now()}`,
+          date: todayYmd,
+          code: s.code,
+          name: s.name,
+          score: Number(sc.total || 0),
+          capturePrice: Number(s.price || 0),
+          memo: memo.trim(),
+        });
+        saveCaptureLogs(logs);
+        renderCaptureLog();
+        alert("포착 기록이 저장되었습니다.");
+      });
+    }
   }
 
   function renderAll() {
-    renderStatusBar();
-    renderSummary();
-    renderStocks();
+    renderHeader();
+    renderTodayPicks();
     renderCalendar();
-    renderNews();
-    renderLogs();
-    renderSettings();
-    if (currentModalCode) openStockModal(currentModalCode, false);
-  }
-
-  // Modal
-  function loadModalChart(code, tf) {
-    currentChartTf = tf;
-    const img = document.getElementById("mChartImg");
-    const err = document.getElementById("mChartError");
-    const cap = document.getElementById("mChartCaption");
-    const url = `https://ssl.pstatic.net/imgfinance/chart/item/candle/${tf}/${code}.png?t=${chartTs}`;
-    err.style.display = "none";
-    img.style.display = "inline-block";
-    img.onload = () => {
-      state.sourceStatus.chart = { label: "실시간", cls: "b-green", detail: `${tf} 차트 로드 완료` };
-      renderStatusBar();
-    };
-    img.onerror = () => {
-      img.style.display = "none";
-      err.style.display = "block";
-      state.sourceStatus.chart = { label: "오프라인/차단", cls: "b-red", detail: "네이버 차트 이미지 로드 실패" };
-      renderStatusBar();
-    };
-    img.src = url;
-    cap.textContent = `네이버 금융 공개 캔들 (${tf === "day" ? "일봉" : tf === "week" ? "주봉" : "월봉"}) · 캐시방지 ts=${chartTs}`;
-    document.querySelectorAll("#chartTabs button[data-tf]").forEach(b => {
-      b.classList.toggle("btn-primary", b.dataset.tf === tf);
-    });
-  }
-
-  function openStockModal(code, refreshChart = true) {
-    const s = getStockByCode(code);
-    if (!s) return;
-    currentModalCode = code;
-    document.getElementById("mTitle").textContent = s.name;
-    document.getElementById("mCodeMarket").textContent = `${s.code} · ${s.market}`;
-    document.getElementById("mStageBadge").innerHTML = stageBadgeHtml(s.dante_stage);
-    document.getElementById("mFlagBadge").innerHTML = (s.exclude_flags?.length) ? `<span class="badge b-red">빨간불 ${s.exclude_flags.length}</span>` : `<span class="badge b-green">경고 없음</span>`;
-    document.getElementById("mSubtitle").textContent = `${s.sector || ""} · 현재가: ${s.price !== null ? fmtNum(s.price) + "원" : "확인필요"} (${s.price_status || "시드"})`;
-
-    if (refreshChart) loadModalChart(code, currentChartTf);
-
-    // Strategy
-    const st = s.strategy || {};
-    document.getElementById("stBuy").value = st.buy ?? "";
-    document.getElementById("stStop").value = st.stop ?? "";
-    document.getElementById("stT1").value = st.target1 ?? "";
-    document.getElementById("stT2").value = st.target2 ?? "";
-    document.getElementById("stT3").value = st.target3 ?? "";
-    document.getElementById("stMemo").value = st.memo ?? "";
-
-    // Events
-    const evs = getEventsForCode(code);
-    document.getElementById("mEventsList").innerHTML = evs.length
-      ? evs.map(ev => `<div class="event-item" style="cursor:pointer" data-jump-date="${esc(ev.date)}">
-          <div class="flex" style="justify-content:space-between">
-            <strong>${esc(ev.date)}</strong>
-            <div class="flex">${sentimentBadgeHtml(ev.sentiment)} ${confBadgeHtml(ev.confidence)}</div>
-          </div>
-          <div class="small">${esc(ev.title)}</div>
-          <div class="small muted">클릭하면 달력 탭 ${esc(ev.date)}로 이동 →</div>
-        </div>`).join("")
-      : `<div class="small muted">연결된 일정이 없습니다. 달력 탭에서 추가할 수 있습니다.</div>`;
-
-    // Supply
-    const sup = s.supply_20d || {};
-    document.getElementById("mSupplyStatus").textContent = sup.status || "확인필요";
-    document.getElementById("mPriceInput").value = s.price ?? "";
-    document.getElementById("mChgInput").value = s.change_pct ?? "";
-    document.getElementById("mSupForeign").value = sup.foreign_net ?? "";
-    document.getElementById("mSupInst").value = sup.inst_net ?? "";
-    document.getElementById("mSupConsec").value = sup.consecutive_buy_days ?? "";
-    document.getElementById("mSupDelta").value = sup.prev_day_delta ?? "";
-    document.getElementById("mNonRetailSummary").textContent = `20일 비개인 합계: ${sup.non_retail_net !== null ? fmtSigned(sup.non_retail_net) : "확인필요"}`;
-    const hist = Array.isArray(sup.history) ? sup.history : [];
-    document.getElementById("mSupplyHistBody").innerHTML = hist.length
-      ? hist.slice().reverse().map(h => `<tr><td>${esc(h.date)}</td><td>${fmtSigned(h.foreign)}</td><td>${fmtSigned(h.inst)}</td><td>${fmtSigned(h.non_retail)}</td></tr>`).join("")
-      : `<tr><td colspan="4" class="muted" style="text-align:center">누적 일별 수급 기록 없음 (update_all.py 연동 또는 수동 입력)</td></tr>`;
-
-    // Dante & Flags
-    document.getElementById("mDanteStage").value = s.dante_stage || "관찰";
-    document.getElementById("mMa112Status").value = s.ma112_status || "확인필요";
-    document.getElementById("mDanteNote").value = s.dante_note || "";
-    document.getElementById("mFlagsList").innerHTML = (s.exclude_flags || []).length
-      ? s.exclude_flags.map((f, i) => `<div class="flag-line flex" style="justify-content:space-between;margin-bottom:5px">
-          <span><strong>${esc(f.type)}:</strong> ${esc(f.reason)}</span>
-          <button class="btn btn-sm" data-del-flag="${i}">해제</button>
-        </div>`).join("")
-      : `<div class="small muted">등록된 제외 경고 없음</div>`;
-
-    // Report hint & News
-    const rh = s.report_hint || {};
-    document.getElementById("mReportBadge").textContent = `추정치: ${rh.estimate_badge || "미확인"}`;
-    document.getElementById("mReportHint").textContent = rh.schedule_hint || "리포트 목표가 점수 배제 (일정 힌트 슬롯)";
-    document.getElementById("mExternalLinks").innerHTML = `
-      <a class="btn btn-sm" href="https://finance.naver.com/item/main.naver?code=${s.code}" target="_blank" rel="noopener">네이버 금융 ↗</a>
-      <a class="btn btn-sm" href="https://dart.fss.or.kr/dsab007/main.do?textCrpNm=${encodeURIComponent(s.name)}" target="_blank" rel="noopener">DART 공시 ↗</a>
-      <a class="btn btn-sm" href="https://news.google.com/search?q=${encodeURIComponent(s.name + " 주식")}&hl=ko&gl=KR&ceid=KR:ko" target="_blank" rel="noopener">Google 뉴스 ↗</a>
-    `;
-    const sn = s.news || (state.data.news_feed || []).filter(n => n.code === code);
-    document.getElementById("mNewsList").innerHTML = sn.length
-      ? sn.slice(0, 5).map(n => `<div class="small" style="margin-bottom:6px">
-          <span class="badge b-gray">${esc(n.press || "언론")}</span>
-          <a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a>
-        </div>`).join("")
-      : `<div class="small muted">수집된 종목 뉴스 없음 (위 직링크 참고)</div>`;
-
-    document.getElementById("stockModal").classList.add("open");
-  }
-
-  // Network Refresh (honest fallback — never fake!)
-  async function fetchRemoteJson() {
-    const rawUrl = (state.remoteUrl || DEFAULT_REMOTE_URL).trim();
-    if (!rawUrl) {
-      state.sourceStatus.remote = { label: "미설정", cls: "b-gray", detail: "연동 URL 없음" };
-      return false;
-    }
-    const bustUrl = rawUrl + (rawUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
-    try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 8000);
-      const res = await fetch(bustUrl, { cache: "no-store", signal: ctrl.signal });
-      clearTimeout(timer);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      if (!json || !Array.isArray(json.stocks)) throw new Error("유효한 stocks 스키마 아님");
-
-      // Preserve user local edits for flags/strategy/events if needed? Merge cleanly by code
-      const oldMap = new Map(state.data.stocks.map(s => [s.code, s]));
-      state.data.stocks = json.stocks.map(ns => {
-        const old = oldMap.get(ns.code) || {};
-        return {
-          ...old,
-          ...ns,
-          strategy: (ns.strategy && (ns.strategy.buy || ns.strategy.stop)) ? ns.strategy : (old.strategy || ns.strategy),
-          exclude_flags: Array.isArray(ns.exclude_flags) && ns.exclude_flags.length ? ns.exclude_flags : (old.exclude_flags || [])
-        };
-      });
-      if (Array.isArray(json.events) && json.events.length) {
-        const existingIds = new Set(state.data.events.map(e => e.id));
-        for (const ev of json.events) if (!existingIds.has(ev.id)) state.data.events.push(ev);
-      }
-      if (Array.isArray(json.news_feed) && json.news_feed.length) {
-        state.data.news_feed = json.news_feed;
-      }
-      if (Array.isArray(json.candidate_events) && json.candidate_events.length) {
-        const cIds = new Set((state.data.candidate_events || []).map(c => c.id));
-        for (const c of json.candidate_events) if (!cIds.has(c.id)) state.data.candidate_events.push(c);
-      }
-      state.sourceStatus.remote = { label: "실시간", cls: "b-green", detail: `원격 JSON 동기화 (${json.stocks.length}종목)` };
-      addDiag("원격JSON", "성공", `${rawUrl} 로드 완료`);
-      return true;
-    } catch (e) {
-      state.sourceStatus.remote = { label: "실패/캐시유지", cls: "b-red", detail: `오류: ${e.message}` };
-      addDiag("원격JSON", "실패", `${e.message} — 기존 데이터 유지`);
-      return false;
+    renderScreener();
+    renderVideos();
+    renderCaptureLog();
+    if (modalCode) {
+      const s = ((appData && appData.stocks) || []).find((x) => x.code === modalCode);
+      if (s) renderModal(s);
     }
   }
 
-  async function fetchGoogleNewsRssBrowser() {
-    const query = "삼성전자 OR LG에너지솔루션 OR 셀트리온 OR 하이브 OR 에코프로비엠 OR 루닛 주식";
-    const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=ko&gl=KR&ceid=KR:ko&t=${Date.now()}`;
-    const proxies = [
-      { name: "rss2json", url: `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`, mode: "json" },
-      { name: "allorigins", url: `https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`, mode: "xml" }
-    ];
-    for (const p of proxies) {
-      try {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 8000);
-        const res = await fetch(p.url, { cache: "no-store", signal: ctrl.signal });
-        clearTimeout(timer);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        let parsed = [];
-        if (p.mode === "json") {
-          const data = await res.json();
-          if (!data || !Array.isArray(data.items)) throw new Error("RSS JSON 파싱 실패");
-          parsed = data.items.slice(0, 25).map(it => {
-            const title = it.title || "";
-            const press = title.includes(" - ") ? title.split(" - ").pop().trim() : (it.author || "");
-            const matched = state.data.stocks.find(s => title.includes(s.name));
-            return {
-              title,
-              link: it.link || "",
-              pub_date: it.pubDate || "",
-              press,
-              code: matched ? matched.code : "",
-              name: matched ? matched.name : "",
-              is_whitelist: WHITELIST_PRESS.some(w => press.includes(w) || title.includes(w)),
-              has_future_kw: FUTURE_KEYWORDS.some(k => title.includes(k)),
-              has_exclude_kw: EXCLUDE_KEYWORDS.some(k => title.includes(k))
-            };
-          });
-        } else {
-          const xmlText = await res.text();
-          const doc = new DOMParser().parseFromString(xmlText, "text/xml");
-          const nodes = Array.from(doc.querySelectorAll("item")).slice(0, 25);
-          if (!nodes.length) throw new Error("RSS 항목 없음");
-          parsed = nodes.map(node => {
-            const title = node.querySelector("title")?.textContent?.trim() || "";
-            const link = node.querySelector("link")?.textContent?.trim() || "";
-            const pub_date = node.querySelector("pubDate")?.textContent?.trim() || "";
-            const press = node.querySelector("source")?.textContent?.trim() || (title.includes(" - ") ? title.split(" - ").pop().trim() : "");
-            const matched = state.data.stocks.find(s => title.includes(s.name));
-            return {
-              title, link, pub_date, press,
-              code: matched ? matched.code : "",
-              name: matched ? matched.name : "",
-              is_whitelist: WHITELIST_PRESS.some(w => press.includes(w) || title.includes(w)),
-              has_future_kw: FUTURE_KEYWORDS.some(k => title.includes(k)),
-              has_exclude_kw: EXCLUDE_KEYWORDS.some(k => title.includes(k))
-            };
-          });
-        }
-        state.data.news_feed = parsed;
-        // Auto-extract future keyword whitelist items into candidate_events
-        const cIds = new Set((state.data.candidate_events || []).map(c => c.title));
-        for (const it of parsed) {
-          if (it.is_whitelist && it.has_future_kw && !cIds.has(it.title)) {
-            state.data.candidate_events.unshift({
-              id: `cand-${Date.now()}-${Math.floor(Math.random()*9999)}`,
-              date: todayIso(),
-              title: it.title,
-              sentiment: it.has_exclude_kw ? "악재" : "호재",
-              confidence: "후보",
-              category: "뉴스후보",
-              source: it.press || "Google News RSS",
-              source_url: it.link,
-              basis: "화이트리스트 + 미래형 키워드 자동 추출 (검토 후 확정 승격)",
-              related_codes: it.code ? [it.code] : []
-            });
-            cIds.add(it.title);
-          }
-        }
-        state.sourceStatus.rss = { label: `실시간(${p.name})`, cls: "b-green", detail: `${parsed.length}건 수신` };
-        addDiag("뉴스RSS", "성공", `${p.name} 프록시로 ${parsed.length}건 수신`);
-        return true;
-      } catch (e) {
-        addDiag(`뉴스RSS(${p.name})`, "실패", e.message);
-      }
-    }
-    state.sourceStatus.rss = { label: "오프라인/차단", cls: "b-red", detail: "CORS 프록시 차단 — 직링크 사용" };
-    return false;
+  function switchTab(tabName) {
+    document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === tabName));
+    ["calendar", "screener", "videos", "log"].forEach((n) => $("tab-" + n).classList.toggle("hidden", n !== tabName));
   }
 
-  async function refreshAll(reason = "수동") {
-    const btn = document.getElementById("refreshNowBtn");
-    btn.classList.add("loading");
-    btn.textContent = "갱신 중…";
-    chartTs = Date.now();
-    countdown = AUTO_REFRESH_SEC;
-
-    await Promise.allSettled([fetchRemoteJson(), fetchGoogleNewsRssBrowser()]);
-    state.lastRefreshKst = `${formatKst()} (${reason})`;
-    if (currentModalCode) loadModalChart(currentModalCode, currentChartTf);
-    saveState();
-    renderAll();
-
-    btn.classList.remove("loading");
-    btn.textContent = "🔄 지금 갱신";
-    showToast(`전체 갱신 시도 완료 (${reason}) — 상단 배지에서 성공/실패 확인`);
+  function updateCountdown() {
+    const mm = String(Math.floor(remainingSec / 60)).padStart(2, "0");
+    const ss = String(remainingSec % 60).padStart(2, "0");
+    $("countdownText").textContent = autoRefreshOn ? `다음 자동갱신 ${mm}:${ss}` : "자동갱신 꺼짐";
   }
 
-  // Auto-refresh timer (5 min = 300s)
-  function startTimer() {
-    setInterval(() => {
-      if (!autoEnabled) return;
-      countdown--;
-      if (countdown <= 0) {
-        countdown = AUTO_REFRESH_SEC;
-        refreshAll("5분 자동");
-      }
-      const m = String(Math.floor(countdown / 60)).padStart(2, "0");
-      const s = String(countdown % 60).padStart(2, "0");
-      document.getElementById("countdownText").textContent = `${m}:${s}`;
-    }, 1000);
-  }
-
-  // Event Bindings
-  function switchTab(tabId) {
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
-    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tabId}`));
-  }
-
-  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-  document.getElementById("sumFlaggedCard").addEventListener("click", () => {
-    switchTab("stocks");
-    currentFilter = "flagged";
-    document.querySelectorAll("#stockFilterPills .pill").forEach(p => p.classList.toggle("active", p.dataset.filter === "flagged"));
-    renderStocks();
+  // 이벤트 바인딩
+  $("dataUrlInput").value = getDataUrl();
+  $("saveUrlBtn").addEventListener("click", () => {
+    const v = $("dataUrlInput").value.trim();
+    if (!v) return;
+    localStorage.setItem(STORAGE_URL, v);
+    fetchData(true);
   });
-  document.getElementById("sumCandidateCard").addEventListener("click", () => switchTab("calendar"));
-  document.getElementById("sumStageCard").addEventListener("click", () => switchTab("logs"));
-
-  document.getElementById("refreshNowBtn").addEventListener("click", () => refreshAll("수동"));
-  document.getElementById("autoRefreshToggle").addEventListener("change", e => {
-    autoEnabled = e.target.checked;
-    state.autoRefresh = autoEnabled;
-    if (autoEnabled) countdown = AUTO_REFRESH_SEC;
-    document.getElementById("countdownText").textContent = autoEnabled ? "05:00" : "OFF";
-    saveState();
+  $("resetUrlBtn").addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_URL);
+    $("dataUrlInput").value = DEFAULT_DATA_URL;
+    fetchData(true);
   });
-
-  document.getElementById("stockFilterPills").addEventListener("click", e => {
-    const pill = e.target.closest(".pill");
-    if (!pill) return;
-    currentFilter = pill.dataset.filter;
-    document.querySelectorAll("#stockFilterPills .pill").forEach(p => p.classList.toggle("active", p === pill));
-    renderStocks();
-  });
-  document.getElementById("stockSearch").addEventListener("input", renderStocks);
-  document.getElementById("stockSort").addEventListener("change", renderStocks);
-
-  // Calendar controls
-  document.getElementById("calPrevBtn").addEventListener("click", () => {
-    calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar();
-  });
-  document.getElementById("calNextBtn").addEventListener("click", () => {
-    calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar();
-  });
-  document.getElementById("calTodayBtn").addEventListener("click", () => {
-    const t = getKstNow(); calYear = t.getFullYear(); calMonth = t.getMonth(); selectedDate = todayIso(); renderCalendar();
-  });
-  document.getElementById("calDaysGrid").addEventListener("click", e => {
-    const cell = e.target.closest(".cal-cell");
-    if (!cell) return;
-    selectedDate = cell.dataset.date;
-    document.getElementById("evDate").value = selectedDate;
-    renderCalendar();
-  });
-  document.getElementById("openAddEventBtn").addEventListener("click", () => {
-    document.getElementById("evDate").value = selectedDate;
-    document.getElementById("addEventBox").style.display = "block";
-  });
-  document.getElementById("closeAddEventBtn").addEventListener("click", () => {
-    document.getElementById("addEventBox").style.display = "none";
-  });
-  document.getElementById("addEventForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const codes = document.getElementById("evCodes").value.split(",").map(s => s.trim()).filter(Boolean);
-    state.data.events.push({
-      id: `evt-user-${Date.now()}`,
-      date: document.getElementById("evDate").value,
-      title: document.getElementById("evTitle").value.trim(),
-      sentiment: document.getElementById("evSentiment").value,
-      confidence: document.getElementById("evConfidence").value,
-      category: document.getElementById("evCategory").value.trim() || "개별",
-      source: document.getElementById("evSource").value.trim() || "직접입력",
-      source_url: document.getElementById("evSourceUrl").value.trim(),
-      basis: document.getElementById("evBasis").value.trim(),
-      related_codes: codes
-    });
-    selectedDate = document.getElementById("evDate").value;
-    e.target.reset();
-    document.getElementById("addEventBox").style.display = "none";
-    saveState(); renderAll(); showToast("새 일정이 저장되었습니다.");
-  });
-
-  // Global delegated clicks
-  document.body.addEventListener("click", e => {
-    const openEl = e.target.closest("[data-open-code]");
-    if (openEl) {
-      e.preventDefault();
-      openStockModal(openEl.dataset.openCode, true);
-      return;
-    }
-    const jumpEl = e.target.closest("[data-jump-date]");
-    if (jumpEl) {
-      const dt = jumpEl.dataset.jumpDate;
-      const [y, m] = dt.split("-").map(Number);
-      calYear = y; calMonth = m - 1; selectedDate = dt;
-      document.getElementById("stockModal").classList.remove("open");
-      switchTab("calendar"); renderCalendar();
-      return;
-    }
-    const promoteEl = e.target.closest("[data-promote-cand]");
-    if (promoteEl) {
-      const id = promoteEl.dataset.promoteCand;
-      const idx = state.data.candidate_events.findIndex(c => c.id === id);
-      if (idx >= 0) {
-        const ev = state.data.candidate_events.splice(idx, 1)[0];
-        ev.confidence = "확정";
-        ev.category = "뉴스확정";
-        state.data.events.push(ev);
-        saveState(); renderAll(); showToast("후보 일정을 확정으로 승격했습니다.");
-      }
-      return;
-    }
-    const delCand = e.target.closest("[data-del-cand]");
-    if (delCand) {
-      state.data.candidate_events = state.data.candidate_events.filter(c => c.id !== delCand.dataset.delCand);
-      saveState(); renderAll(); showToast("후보 일정을 삭제했습니다.");
-      return;
-    }
-    const delEv = e.target.closest("[data-del-event]");
-    if (delEv) {
-      state.data.events = state.data.events.filter(ev => ev.id !== delEv.dataset.delEvent);
-      saveState(); renderAll(); showToast("일정을 삭제했습니다.");
-      return;
-    }
-    const nToC = e.target.closest("[data-news-to-cand]");
-    if (nToC) {
-      const wlOnly = document.getElementById("whitelistOnlyChk").checked;
-      const futOnly = document.getElementById("futureOnlyChk").checked;
-      const filtered = (state.data.news_feed || []).filter(it => (!wlOnly || it.is_whitelist) && (!futOnly || it.has_future_kw));
-      const it = filtered[Number(nToC.dataset.newsToCand)];
-      if (it) {
-        state.data.candidate_events.unshift({
-          id: `cand-man-${Date.now()}`,
-          date: todayIso(),
-          title: it.title,
-          sentiment: it.has_exclude_kw ? "악재" : "호재",
-          confidence: "후보",
-          category: "뉴스후보",
-          source: it.press || "뉴스",
-          source_url: it.link,
-          basis: "뉴스 탭에서 사용자가 후보 일정으로 전송",
-          related_codes: it.code ? [it.code] : []
-        });
-        saveState(); renderAll(); showToast("달력 탭 후보 일정 검토함으로 보냈습니다.");
-      }
-      return;
-    }
-    const delLog = e.target.closest("[data-del-log]");
-    if (delLog) {
-      state.logs = state.logs.filter(l => l.id !== delLog.dataset.delLog);
-      saveState(); renderAll();
-      return;
-    }
-    const delFlag = e.target.closest("[data-del-flag]");
-    if (delFlag && currentModalCode) {
-      const s = getStockByCode(currentModalCode);
-      if (s && s.exclude_flags) {
-        s.exclude_flags.splice(Number(delFlag.dataset.delFlag), 1);
-        saveState(); renderAll();
-      }
-      return;
-    }
-  });
-
-  // News controls
-  document.getElementById("whitelistOnlyChk").addEventListener("change", renderNews);
-  document.getElementById("futureOnlyChk").addEventListener("change", renderNews);
-  document.getElementById("fetchNewsBtn").addEventListener("click", async () => {
-    await fetchGoogleNewsRssBrowser(); saveState(); renderAll(); showToast("뉴스 RSS 갱신 시도 완료");
-  });
-
-  // Logs controls
-  document.getElementById("autoLogTapointBtn").addEventListener("click", () => {
-    const tps = state.data.stocks.filter(s => s.dante_stage === "타점");
-    if (!tps.length) { showToast("현재 '타점' 상태인 종목이 없습니다."); return; }
-    let added = 0;
-    for (const s of tps) {
-      if (!state.logs.some(l => l.code === s.code && l.date === todayIso())) {
-        state.logs.unshift({ id:`log-${Date.now()}-${s.code}`, date:todayIso(), code:s.code, name:s.name, stage:s.dante_stage, entry_price:s.price });
-        added++;
-      }
-    }
-    saveState(); renderAll(); showToast(`타점 종목 ${added}건 기록 완료`);
-  });
-
-  // Modal controls
-  document.getElementById("mCloseBtn").addEventListener("click", () => {
-    document.getElementById("stockModal").classList.remove("open"); currentModalCode = null;
-  });
-  document.getElementById("stockModal").addEventListener("click", e => {
-    if (e.target.id === "stockModal") { e.target.classList.remove("open"); currentModalCode = null; }
-  });
-  document.querySelectorAll("#chartTabs button[data-tf]").forEach(b => b.addEventListener("click", () => {
-    if (currentModalCode) loadModalChart(currentModalCode, b.dataset.tf);
-  }));
-  document.getElementById("mReloadChartBtn").addEventListener("click", () => {
-    chartTs = Date.now(); if (currentModalCode) loadModalChart(currentModalCode, currentChartTf);
-  });
-  document.getElementById("mSaveStrategyBtn").addEventListener("click", () => {
-    const s = getStockByCode(currentModalCode); if (!s) return;
-    s.strategy = {
-      buy: document.getElementById("stBuy").value.trim() || null,
-      stop: document.getElementById("stStop").value.trim() || null,
-      target1: document.getElementById("stT1").value.trim() || null,
-      target2: document.getElementById("stT2").value.trim() || null,
-      target3: document.getElementById("stT3").value.trim() || null,
-      memo: document.getElementById("stMemo").value.trim()
-    };
-    saveState(); renderAll(); showToast("5칸 가격 전략을 저장했습니다.");
-  });
-  document.getElementById("mSaveSupplyBtn").addEventListener("click", () => {
-    const s = getStockByCode(currentModalCode); if (!s) return;
-    const parseOpt = id => { const v = document.getElementById(id).value.trim(); return v === "" ? null : Number(v); };
-    s.price = parseOpt("mPriceInput");
-    s.change_pct = parseOpt("mChgInput");
-    s.price_status = s.price !== null ? "수동입력" : "확인필요";
-    const f = parseOpt("mSupForeign"), inst = parseOpt("mSupInst");
-    const nr = (f !== null || inst !== null) ? (Number(f || 0) + Number(inst || 0)) : null;
-    const hist = Array.isArray(s.supply_20d?.history) ? s.supply_20d.history : [];
-    if (nr !== null) {
-      const idx = hist.findIndex(h => h.date === todayIso());
-      const rec = { date: todayIso(), foreign: Number(f || 0), inst: Number(inst || 0), non_retail: nr };
-      if (idx >= 0) hist[idx] = rec; else hist.push(rec);
-    }
-    s.supply_20d = {
-      foreign_net: f, inst_net: inst, non_retail_net: nr,
-      consecutive_buy_days: parseOpt("mSupConsec"),
-      prev_day_delta: parseOpt("mSupDelta"),
-      status: nr !== null ? "수동/누적저장" : "확인필요",
-      history: hist.slice(-20)
-    };
-    saveState(); renderAll(); showToast("수급/가격 데이터를 저장했습니다.");
-  });
-  document.getElementById("mSaveDanteBtn").addEventListener("click", () => {
-    const s = getStockByCode(currentModalCode); if (!s) return;
-    s.dante_stage = document.getElementById("mDanteStage").value;
-    s.ma112_status = document.getElementById("mMa112Status").value.trim() || "확인필요";
-    s.dante_note = document.getElementById("mDanteNote").value.trim();
-    saveState(); renderAll(); showToast("단테 3단계 상태를 저장했습니다.");
-  });
-  document.getElementById("mAddFlagBtn").addEventListener("click", () => {
-    const s = getStockByCode(currentModalCode); if (!s) return;
-    const reason = document.getElementById("mNewFlagInput").value.trim();
-    if (!reason) return;
-    s.exclude_flags = s.exclude_flags || [];
-    s.exclude_flags.push({ type: "수동경고", reason });
-    document.getElementById("mNewFlagInput").value = "";
-    saveState(); renderAll(); showToast("제외 경고(빨간불)를 추가했습니다.");
-  });
-  document.getElementById("mAddLogBtn").addEventListener("click", () => {
-    const s = getStockByCode(currentModalCode); if (!s) return;
-    state.logs.unshift({ id:`log-${Date.now()}`, date:todayIso(), code:s.code, name:s.name, stage:s.dante_stage, entry_price:s.price });
-    saveState(); renderAll(); showToast(`${s.name} 포착 로그에 기록했습니다.`);
-  });
-
-  // Settings controls
-  document.getElementById("saveRemoteUrlBtn").addEventListener("click", async () => {
-    state.remoteUrl = document.getElementById("remoteUrlInput").value.trim();
-    saveState(); await fetchRemoteJson(); saveState(); renderAll();
-  });
-  document.getElementById("resetRemoteUrlBtn").addEventListener("click", () => {
-    state.remoteUrl = DEFAULT_REMOTE_URL;
-    document.getElementById("remoteUrlInput").value = DEFAULT_REMOTE_URL;
-    saveState(); showToast("기본 원격 URL로 복원했습니다.");
-  });
-  document.getElementById("importJsonInput").addEventListener("change", e => {
-    const file = e.target.files[0]; if (!file) return;
+  $("localFileInput").addEventListener("change", (ev) => {
+    const file = ev.target.files?.[0];
+    if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const json = JSON.parse(reader.result);
-        if (json.data && Array.isArray(json.data.stocks)) {
-          state = json;
-        } else if (Array.isArray(json.stocks)) {
-          state.data = json;
-        } else {
-          throw new Error("올바른 스키마가 아닙니다.");
-        }
-        state.lastRefreshKst = `${formatKst()} (로컬JSON)`;
-        state.sourceStatus.remote = { label: "로컬불러오기", cls: "b-green", detail: file.name };
-        addDiag("로컬JSON", "성공", `${file.name} 불러옴`);
-        saveState(); renderAll(); showToast("JSON 파일을 불러왔습니다.");
-      } catch (err) {
-        showToast("JSON 파싱 오류: " + err.message);
+        appData = JSON.parse(String(reader.result));
+        chartBustTs = Date.now();
+        showNotice("");
+        renderAll();
+      } catch (e) {
+        alert("유효한 JSON 파일이 아닙니다: " + e.message);
       }
     };
     reader.readAsText(file, "utf-8");
   });
-  document.getElementById("exportJsonBtn").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `stock_screener_backup_${todayIso()}.json`;
-    a.click();
-    URL.revokeObjectURL(a.href);
-    showToast("백업 JSON 다운로드를 시작했습니다.");
+  $("refreshNowBtn").addEventListener("click", () => fetchData(true));
+  $("autoRefreshBtn").addEventListener("click", () => {
+    autoRefreshOn = !autoRefreshOn;
+    const b = $("autoRefreshBtn");
+    b.classList.toggle("on", autoRefreshOn);
+    b.textContent = `5분 자동갱신: ${autoRefreshOn ? "ON" : "OFF"}`;
+    if (autoRefreshOn) remainingSec = REFRESH_INTERVAL_SEC;
+    updateCountdown();
   });
-  document.getElementById("resetLocalBtn").addEventListener("click", () => {
-    if (!confirm("모든 로컬 수정/로그를 지우고 초기 기준 시드로 복구할까요?")) return;
-    localStorage.removeItem(STORAGE_KEY);
-    state = loadState();
-    renderAll();
-    showToast("초기 기준 시드로 복구되었습니다.");
+  document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => switchTab(t.dataset.tab)));
+  $("prevMonthBtn").addEventListener("click", () => { calMonth -= 1; if (calMonth < 0) { calMonth = 11; calYear -= 1; } renderCalendar(); });
+  $("nextMonthBtn").addEventListener("click", () => { calMonth += 1; if (calMonth > 11) { calMonth = 0; calYear += 1; } renderCalendar(); });
+  $("resetDateBtn").addEventListener("click", () => { calYear = now.getFullYear(); calMonth = now.getMonth(); selectedDate = todayYmd; renderCalendar(); });
+  $("clearLogBtn").addEventListener("click", () => { if (confirm("포착 로그를 모두 삭제할까요?")) { saveCaptureLogs([]); renderCaptureLog(); } });
+  $("closeModalBtn").addEventListener("click", () => { modalCode = null; $("detailModalBackdrop").classList.add("hidden"); });
+  $("detailModalBackdrop").addEventListener("click", (e) => {
+    if (e.target === $("detailModalBackdrop")) { modalCode = null; $("detailModalBackdrop").classList.add("hidden"); }
   });
 
-  // Init
-  autoEnabled = state.autoRefresh !== false;
-  document.getElementById("autoRefreshToggle").checked = autoEnabled;
-  renderAll();
-  startTimer();
+  setInterval(() => {
+    if (!autoRefreshOn) return;
+    remainingSec -= 1;
+    if (remainingSec <= 0) fetchData(true);
+    else updateCountdown();
+  }, 1000);
+
+  updateCountdown();
+  fetchData(true);
 })();
 </script>
 </body>
