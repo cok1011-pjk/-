@@ -1,36 +1,74 @@
-name: Daily Stock Data Update
+name: Update Stock Calendar & KIS Supply Data
 
 on:
   schedule:
+    - cron: '*/5 0-6 * * 1-5'
     - cron: '5 8 * * 1-5'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: kis-stock-data-update
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Asia/Seoul
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 1
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.11'
+          cache: 'pip'
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Get current KST date key for token cache
+        id: kst_date
+        run: |
+          echo "today=$(date +%Y%m%d)" >> $GITHUB_OUTPUT
+
+      - name: Restore KIS access token cache
+        uses: actions/cache@v4
+        with:
+          path: data/.kis_token.json
+          key: kis-token-${{ steps.kst_date.outputs.today }}-${{ github.run_id }}
+          restore-keys: |
+            kis-token-${{ steps.kst_date.outputs.today }}-
+            kis-token-
 
       - name: Run update_all.py
-        run: python update_all.py
-
-      - name: Commit and push updated data
+        env:
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: |
-          if [ -f data/latest_data.json ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add data/latest_data.json
-            git diff --staged --quiet || (git commit -m "Update latest_data.json" && git push)
+          python update_all.py
+
+      - name: Commit & push updated JSON files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest_data.json data/supply_history.json
+          if git diff --cached --quiet; then
+            echo "변경된 데이터가 없어 커밋을 건너뜁니다."
+          else
+            git commit -m "chore(data): update KIS supply & calendar data [skip ci]"
+            git pull --rebase origin "${{ github.ref_name }}" || true
+            git push origin "HEAD:${{ github.ref_name }}"
           fi
