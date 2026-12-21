@@ -1,12 +1,11 @@
 {
   "schemaVersion": "2.1",
   "initialized": false,
-  "updatedAtKST": "",
-  "tradeDate": "",
-  "marketSession": "휴장",
+  "updatedAtKST": "2026-12-21 18:04:57 KST",
+  "tradeDate": "20261221",
+  "marketSession": "장마감",
   "supplyStatus": "대기",
   "isProvisional": false,
-  "notice": "아직 첫 데이터 수집 전입니다. GitHub Secrets에 KIS_APP_KEY, KIS_APP_SECRET을 등록한 뒤 Actions 탭에서 workflow_dispatch(수동 실행)를 1회 실행해 주세요.",
   "scoringWeights": {
     "supply": 30,
     "news": 20,
@@ -17,15 +16,15 @@
   "sourceStatus": {
     "kis": {
       "ok": false,
-      "message": "초기화 대기 (KIS_APP_KEY/KIS_APP_SECRET 필요)"
+      "message": "KIS_APP_KEY 또는 KIS_APP_SECRET 환경변수 미설정 (기존 정상 데이터 보존)"
     },
     "news": {
-      "ok": false,
-      "message": "초기화 대기"
+      "ok": true,
+      "message": "성공 (11/12종목, 후보 15건)"
     },
     "youtube": {
-      "ok": false,
-      "message": "초기화 대기 (삼프로TV·손경제·주식단테)"
+      "ok": true,
+      "message": "성공 (3/3채널: 삼프로, 단테, 손경제, 36건)"
     },
     "dart": {
       "ok": false,
@@ -42,6 +41,638 @@
     "stage1": 0
   },
   "stocks": [],
-  "events": [],
-  "videos": []
+  "events": [
+    {
+      "id": "news-322000-984823930",
+      "date": "2026-12-21",
+      "code": "322000",
+      "name": "HD현대에너지솔루션",
+      "title": "HD현대에너지솔루션, '국내도 놓칠 수 없다' 증권사 발표에 강세",
+      "source": "매일경제 마켓",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBGRzB5bnpON1NyUUhKSDkyYmpjS0NRZzdBSWcycVF5dDZwalZYenE1NnZiN1lqMllzdUFkeklpdEYybDNmcVNGdlJaZU5aaEhSTkE?oc=5",
+      "pubDate": "Mon, 14 Dec 2026 01:33:05 GMT",
+      "keywords": [
+        "발표"
+      ],
+      "impact": "중립",
+      "direction": "관망/확인",
+      "impactBasis": "방향성 중립 키워드 — 실제 발표 수치·계약 규모 및 시장 반응 확인 권장",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-373220-720901353",
+      "date": "2026-12-21",
+      "code": "373220",
+      "name": "LG에너지솔루션",
+      "title": "LG엔솔, 배터리 수주 분석 '14일 → 1시간'",
+      "source": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9yX1N0WVEzczhTc1RVdW1pa1ZuZkM3d0pnUnlUV3ZLV0hBSUJRdHAwS2dNcUtHRmg3VV9zSWg0ODQ3Ql9IdGUyMHhSZWI3TnVTcUpJRFRBOU1wSnNyVlBSdFBZRm85TGp6YTZIN9IBckFVX3lxTE8tVjR6LWV2ZGJGdC1GbUdvSWhnLS1GazMyRE0zT2dKMzZqOUJ1OXpyZE43MzJReDFfOHBIeUFtbm5OeHlaclFyWjd0SlBlN052eWo0UjN4MmhxWV91NVc0OUVVc1A0OW0yTkctR2Y2OV9FQQ?oc=5",
+      "pubDate": "Thu, 17 Dec 2026 18:56:00 GMT",
+      "keywords": [
+        "수주"
+      ],
+      "impact": "호재",
+      "direction": "상방 우호",
+      "impactBasis": "긍정 키워드(수주) 포함 — 수급·거래량 동반 시 우호적 반응 가능",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-373220-916813517",
+      "date": "2026-12-21",
+      "code": "373220",
+      "name": "LG에너지솔루션",
+      "title": "LG엔솔 \"글로벌 생산라인 15곳 중 7곳 생산 재개…순차 재가동\"",
+      "source": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBFeXY1RU1mOWxVT25SendoMUxCNkluX2lwSGZxeUlST20xNXZoVWJpSnVMMllXSWx3NWpYU3I1QU1yUWFTZElSV1dnanRqc0VZWHFSajdPZVp5VWfSAWBBVV95cUxONGVuMlNjUHR3TlpLSVpnUXYtNFNOZmFvandhdzdyVVgxV2xkMmVaa3ctdjJqRDluOXFSd1JmRjR6N1dnQ2M0OEFFMHVmam9PSUZXSWdBWmRRQ0ZUMUJfMTI?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 08:00:00 GMT",
+      "keywords": [
+        "가동"
+      ],
+      "impact": "중립",
+      "direction": "관망/확인",
+      "impactBasis": "방향성 중립 키워드 — 실제 발표 수치·계약 규모 및 시장 반응 확인 권장",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-066570-822167898",
+      "date": "2026-12-21",
+      "code": "066570",
+      "name": "LG전자",
+      "title": "LG전자, 인도 전장 사업 본격화…글로벌 완성차 TCU 수주",
+      "source": "전자신문",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1CM1h5R3JmNjBmangxS1pmd0VOZzAtY3hqWkdiUHRqcEJRaDRXRk5EOTNJb0RmckVEcU5NTkxReXBnaTJaR242SXFWN0ZlQQ?oc=5",
+      "pubDate": "Tue, 08 Dec 2026 08:00:00 GMT",
+      "keywords": [
+        "수주"
+      ],
+      "impact": "호재",
+      "direction": "상방 우호",
+      "impactBasis": "긍정 키워드(수주) 포함 — 수급·거래량 동반 시 우호적 반응 가능",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-121600-162799894",
+      "date": "2026-12-21",
+      "code": "121600",
+      "name": "나노신소재",
+      "title": "[종목상담 주식민원처리반] CNT 도전재 사업 신규 수주 확대 '나노신소재'",
+      "source": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAtQ0RhUlpKSTU2cHYtNE9vU0RIWmJHMkJwRldRTHN5ckpoNE5Fa0prY0ZmRTluQkk1aWxsZFRKTXFKcTdJNU9ock1qZVJEOHpSUG0wb0xmc09BTXBNZGtnZnJBRGFfVkky0gFuQVVfeXFMTXV4ZmplbmtpcXRTTm1oNW5YdDF4ZEhKcVBuZzJVZjUxLTBMWHZGb1VUUHYtNkZPVlZhYmdudHA4VmRVZEFGdDBsR2pHalZuem1KM1p4MGQzNlJlRmxram9USDZaRU1xMFQ1d0IwdEE?oc=5",
+      "pubDate": "Mon, 02 Nov 2026 08:00:00 GMT",
+      "keywords": [
+        "수주"
+      ],
+      "impact": "호재",
+      "direction": "상방 우호",
+      "impactBasis": "긍정 키워드(수주, 확대) 포함 — 수급·거래량 동반 시 우호적 반응 가능",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-290550-115925299",
+      "date": "2026-12-21",
+      "code": "290550",
+      "name": "디케이티",
+      "title": "KB證 \"휴머노이드 양산에 부품주 수혜…디케이티·네오오토 주목\"",
+      "source": "뉴스1",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBqTW5UNVV5aWlqY2ZrYml4RkdyOTY1dDVSV1dscmVQYmpTeGpZaHA1U3kyd25pcnYybEptUlUyUW9MOTFrRzdGeEhWOEFwSmlGZldXZTl6b1FCQjJkMUlB?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 08:00:00 GMT",
+      "keywords": [
+        "양산"
+      ],
+      "impact": "호재",
+      "direction": "상방 우호",
+      "impactBasis": "긍정 키워드(양산) 포함 — 수급·거래량 동반 시 우호적 반응 가능",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-328130-406699740",
+      "date": "2026-12-21",
+      "code": "328130",
+      "name": "루닛",
+      "title": "루닛, 英 여성 70만명 대상 유방암 AI 임상 참여…전문의 1명 대체 가능성 검증",
+      "source": "전자신문",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE8zcUJNVGlGZ25wcXlPa3I3SmxiTXhjbXM1THczWUhLRW9WeEFKRkN3cjFvdXdSUTNVeVAzWndtbzdlNnYtb0NXc25uZXVaQQ?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 05:18:20 GMT",
+      "keywords": [
+        "임상"
+      ],
+      "impact": "중립",
+      "direction": "관망/확인",
+      "impactBasis": "방향성 중립 키워드 — 실제 발표 수치·계약 규모 및 시장 반응 확인 권장",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-328130-994468415",
+      "date": "2026-12-21",
+      "code": "328130",
+      "name": "루닛",
+      "title": "루닛, 英 70만명 대상 '유방암 AI' 임상 참여…\"국가 검진시장 공략\"",
+      "source": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5aVFlKSDNHZmxpeThrZllTQ3hqUlh2X2VtREx5a09OOGJGUlNxNHpyaThBaUo2TlF4M1o3ekd3aUZrSlhXT2dBUmZSNVVsRlpGV3VfM09NVjFXQmJrZXhBYXRPRkR0ZEt6MHfSAW9BVV95cUxON1AtNjZ2cnU0QnpLNXRrWEg5RjZmUmNhN1FpSG1YTnE5UVBFblpQejJ5dm5PSERwTUdVZ0FITDB5cDNGczZCUmdYOWpPTHZiVVdFS1g2NjVIUEVLRTdnRHZnSERRZUllcTRlbXpOYlk?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 00:11:11 GMT",
+      "keywords": [
+        "임상"
+      ],
+      "impact": "중립",
+      "direction": "관망/확인",
+      "impactBasis": "방향성 중립 키워드 — 실제 발표 수치·계약 규모 및 시장 반응 확인 권장",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-328130-721666677",
+      "date": "2026-12-21",
+      "code": "328130",
+      "name": "루닛",
+      "title": "루닛, 英 여성 70만명 대상 유방암 AI 임상 참여",
+      "source": "뉴스1",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5RQzM1cE5kTnJGbUI0Rmt1LUw4aTVfMFNZaEE5Y2lyM0djRTJUMGVXeFBDU1k5STQ0U2JpNDVZcWRia2hRcWNtbkZaYjc0SlFOYmNkSmFON0tyYlZiX1B5WA?oc=5",
+      "pubDate": "Tue, 15 Dec 2026 01:38:53 GMT",
+      "keywords": [
+        "임상"
+      ],
+      "impact": "중립",
+      "direction": "관망/확인",
+      "impactBasis": "방향성 중립 키워드 — 실제 발표 수치·계약 규모 및 시장 반응 확인 권장",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-068270-254210046",
+      "date": "2026-12-21",
+      "code": "068270",
+      "name": "셀트리온",
+      "title": "[바이오스냅] 셀트리온, 안과질환 치료제 '아이덴젤트' 브라질 출시",
+      "source": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9IaDMyMTVqMU5Zb09PaEIwdmZFdmtPOE9QLXNnQVd4SWNWWXdpRVpYci1HY0RuUFptaTRpajN6RGF6WGREOFAtZnROTFlmVk1PcXI5YWVzOFRxcUXSAWBBVV95cUxObU9oSmhPN2g0QWhnZkFuRHEwMG5uemp1LWFsa0dOVEs0NkNFUGpzN2pqTFd5TlRMeGNPYmpWMFJ3SzlpaHVaRDlXdklsM1NMWndVUEFJT0xLdU4wYjRoWEk?oc=5",
+      "pubDate": "Thu, 17 Dec 2026 08:02:20 GMT",
+      "keywords": [
+        "출시"
+      ],
+      "impact": "호재",
+      "direction": "상방 우호",
+      "impactBasis": "긍정 키워드(출시) 포함 — 수급·거래량 동반 시 우호적 반응 가능",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-068270-799874504",
+      "date": "2026-12-21",
+      "code": "068270",
+      "name": "셀트리온",
+      "title": "셀트리온, 브라질서 안과질환 치료제 ‘아이덴젤트’ 출시",
+      "source": "팜이데일리",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5ELXlTVnZJekhseEJpQk8yQ1hzZzBENjZPclplVW5RWTFrU0JRbmZnUHlvalBySFJFREswejhWLXgwMmVxUUZwSHdsNnlmcURtdWYzTTFWVi0xeTlEX2dib093VDhQNjBzNHRkQjZB?oc=5",
+      "pubDate": "Thu, 17 Dec 2026 00:42:20 GMT",
+      "keywords": [
+        "출시"
+      ],
+      "impact": "호재",
+      "direction": "상방 우호",
+      "impactBasis": "긍정 키워드(출시) 포함 — 수급·거래량 동반 시 우호적 반응 가능",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-096530-680612826",
+      "date": "2026-12-21",
+      "code": "096530",
+      "name": "씨젠",
+      "title": "씨젠, 업계 첫 ‘글로벌 백만 임상 연구’ 추진…진단 표준 새로 쓴다",
+      "source": "팜이데일리",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNU29xUmRUX2tEUHNRWXVQd0lvUWJGaUs3MS1QSFJNMHZxUUdHVVZQUW9rUjhncURnNEkxeVo1dDRacms5Q01qQzZJYXhaV2VIeF9jVXFldlRyaHF0RmZxZFBDUmhfRTNPQi1QclpJa0o1Z1VjSzN0N0FZVFF6TzBFallCdw?oc=5",
+      "pubDate": "Wed, 08 Jul 2026 07:00:00 GMT",
+      "keywords": [
+        "임상"
+      ],
+      "impact": "중립",
+      "direction": "관망/확인",
+      "impactBasis": "방향성 중립 키워드 — 실제 발표 수치·계약 규모 및 시장 반응 확인 권장",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-247540-397883791",
+      "date": "2026-12-21",
+      "code": "247540",
+      "name": "에코프로비엠",
+      "title": "에코프로비엠, 8천861억 유상증자…내달 5일 신주 상장",
+      "source": "연합인포맥스",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1rZFNXSFVsZmlXMzJ6VlJaWkx2eWw1Wk8tejYzVWNLLVZYcWNmbmFLWVhlVklFcFFQMkxuNzMxVVNSaXd0TFhwZlNOWmdzdWV4YlR4M0t5Rnd6WXZab1Y5UmJSRHItVTNKLXF3YTJtUm8?oc=5",
+      "pubDate": "Mon, 19 Oct 2026 07:00:00 GMT",
+      "keywords": [
+        "유상증자"
+      ],
+      "impact": "악재",
+      "direction": "하방 경계",
+      "impactBasis": "부정/주의 키워드(유상증자) 포함 — 단기 변동성 확대 및 하단 지지 확인 필요",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-247540-404544682",
+      "date": "2026-12-21",
+      "code": "247540",
+      "name": "에코프로비엠",
+      "title": "에코프로비엠, 유상증자 청약률 103.3%…내달 5일 신주 상장",
+      "source": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE80SVZLOWJDNzRZU0VILWRHNGZtM1hxSGY3N2FWNjNSSUpRSlc2MUFxMEZPU1NLcEdLNVlhODBFdjJEbll3R0RwUG01T0ZmdC0yV0lSMmh4RGFNTG_SAWBBVV95cUxPeFpJLVJ1RXNuMEVEbzlvSkhSdWRyTWtRUDdOa3dxUjFnbmtnbTRoRkh0YjRkTElIUHRqc19WbDQ4aFlJeVhOZWhhNkg3NnVKLTY0WDJkV1R5Y1dDdVh4MXc?oc=5",
+      "pubDate": "Mon, 19 Oct 2026 07:00:00 GMT",
+      "keywords": [
+        "유상증자"
+      ],
+      "impact": "악재",
+      "direction": "하방 경계",
+      "impactBasis": "부정/주의 키워드(유상증자) 포함 — 단기 변동성 확대 및 하단 지지 확인 필요",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-352820-432179067",
+      "date": "2026-12-21",
+      "code": "352820",
+      "name": "하이브",
+      "title": "컴투스플랫폼, AI 특화 게임 백엔드 플랫폼 '하이브 액실' 출시",
+      "source": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5TOG9LY0pDV2g1RGlCWG9LeGpkRFhyOE4tVHpiS3lVRkpYUkw2Z1Z2RV9yZ0ZnS2RGVmtMYUlDR0lTN29kR2g2NElROUl3OFdlYm9ZNmdTMF94Y2vSAWBBVV95cUxObUQyRTdkV1BVckFSd3pZVVozUnMzeEtWMnoyVmIyM2U2Tm9odkI4bUktNEJUaHpMcVZiUHpJOTZKZC0xeTNGZk1oYUtveGZ0ZzBfd0ZzTzM5Sm4yZC0waGU?oc=5",
+      "pubDate": "Wed, 30 Sep 2026 07:00:00 GMT",
+      "keywords": [
+        "출시"
+      ],
+      "impact": "호재",
+      "direction": "상방 우호",
+      "impactBasis": "긍정 키워드(출시) 포함 — 수급·거래량 동반 시 우호적 반응 가능",
+      "type": "news",
+      "status": "후보"
+    }
+  ],
+  "videos": [
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "l-J7yieSLJ0",
+      "title": "[12월 21일 마감시황] 현대차 15% 급등·삼성전자 반등…저평가 대형주가 이끄는 코스피, 추가 상승 가능성은?ㅣ홍선애, 이권희, 김장열 [클로징벨 라이브]",
+      "description": "🚨진짜 투자의 지혜📈\n🔥김장열의 반도체·IT 투자 교실을 바로 만나보세요!\n👉https://bit.ly/46OIrLB\n🚨주식의 시대 제.대.로 배우자!📈\n🔥이권희의 투자 나침반을 바로 만나보세요!\n👉https://bit.ly/46OIrLB\n✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB \n========================\n🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🤎 워커힐 케이크 3+3 최초, 2만원대!\n👉 https://web.rethinkmall.com/link/22301\n❄️ 윌비랩 패딩 파카 최초, 3만원대!\n👉 https://web.rethinkmall.com/l",
+      "url": "https://www.youtube.com/watch?v=l-J7yieSLJ0",
+      "published": "2026-12-21T08:13:41+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "ixiaS2Y2CXQ",
+      "title": "3번 연속 손실 후 악순환을 끊는 방법",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/ixiaS2Y2CXQ",
+      "published": "2026-12-21T08:00:29+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "p-s4LaEdwd8",
+      "title": "삼전닉스 위험하다고 계속 경고했던 유일한 전문가",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/p-s4LaEdwd8",
+      "published": "2026-12-21T07:00:09+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "j6Y1oTS1RRE",
+      "title": "기관 순환매 타고 날아오른 현대차 그룹주, CES 모멘텀 어디까지 유효할까?ㅣ권다영, 이주연 M인베스트먼트 대표 [2시 마켓워치]",
+      "description": "✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB \n========================\n🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🤎 워커힐 케이크 3+3 최초, 2만원대!\n👉 https://web.rethinkmall.com/link/22301\n❄️ 윌비랩 패딩 파카 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22239\n========================\n⛳ KLPGA 박현경 프로 원포인트 골프 레슨 참가 신청하기\n👉 https://forms.gle/6xAhASBCr1v1ahNh7\n========================\n📝 ",
+      "url": "https://www.youtube.com/watch?v=j6Y1oTS1RRE",
+      "published": "2026-12-21T06:54:20+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "Fizhj4_elY4",
+      "title": "뉴욕 증시가 오르면 한국도 오를까? 외국인 자금이 움직이는 이유 | 문서진 시너지인사이트랩 대표 [더블 체크]",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🤎 워커힐 케이크 3+3 최초, 2만원대!\n👉 https://web.rethinkmall.com/link/22301\n❄️ 윌비랩 패딩 파카 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22239\n========================\n⛳ KLPGA 박현경 프로 원포인트 골프 레슨 참가 신청하기\n👉 https://forms.gle/6xAhASBCr1v1ahNh7\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https://bit.ly/4tSJAMj\n===",
+      "url": "https://www.youtube.com/shorts/Fizhj4_elY4",
+      "published": "2026-12-21T06:16:55+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "7QEu8cuShm0",
+      "title": "거대한 반도체 대신 좁지만 확실한 '이곳'…돈 버는 AI 틈새 수혜주 총정리ㅣ권다영, 유영화 KB증권 PRIME CLUB 차장 [2시 마켓워치]",
+      "description": "✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB \n========================\n🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🤎 워커힐 케이크 3+3 최초, 2만원대!\n👉 https://web.rethinkmall.com/link/22301\n❄️ 윌비랩 패딩 파카 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22239\n========================\n⛳ KLPGA 박현경 프로 원포인트 골프 레슨 참가 신청하기\n👉 https://forms.gle/6xAhASBCr1v1ahNh7\n========================\n📝 ",
+      "url": "https://www.youtube.com/watch?v=7QEu8cuShm0",
+      "published": "2026-12-21T06:09:39+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "BArXAZcUYs4",
+      "title": "바닥 뚫고 반등 나왔다! 바닥을 어떻게 찾았을까?",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/BArXAZcUYs4",
+      "published": "2026-12-21T06:00:19+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "UWs8TPQ7dI8",
+      "title": "양자컴퓨터가 바꿀 보안의 미래ㅣ퀀텀인테그슈어 [스케일업의 순간]",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🤎 워커힐 케이크 3+3 최초, 2만원대!\n👉 https://web.rethinkmall.com/link/22301\n❄️ 윌비랩 패딩 파카 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22239\n========================\n⛳ KLPGA 박현경 프로 원포인트 골프 레슨 참가 신청하기\n👉 https://forms.gle/6xAhASBCr1v1ahNh7\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https://bit.ly/4tSJAMj\n===",
+      "url": "https://www.youtube.com/watch?v=UWs8TPQ7dI8",
+      "published": "2026-12-21T05:50:10+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "FdRTIpbdpbE",
+      "title": "삼전닉스 이렇게 이야기하는 사람들은 믿지 마세요",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/FdRTIpbdpbE",
+      "published": "2026-12-21T05:00:04+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "cBQ_8UgQhJc",
+      "title": "코스닥 급등 렐리 온다고 본다 이유는?!ㅣ2026.12.21(월) 하이라이트",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/watch?v=cBQ_8UgQhJc",
+      "published": "2026-12-21T04:30:12+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "rma0EIS4Ymw",
+      "title": "외국인 12거래일 연속 순매도에도 코스피 2.7% 상승…낮아진 기술주 밸류에이션과 연말 증시 전망ㅣ명민준, 서수진, 송재경 [주린이 구조대]",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🤎 워커힐 케이크 3+3 최초, 2만원대!\n👉 https://web.rethinkmall.com/link/22302\n❄️ 윌비랩 패딩 파카 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22240\n========================\n⛳ KLPGA 박현경 프로 원포인트 골프 레슨 참가 신청하기\n👉 https://forms.gle/6xAhASBCr1v1ahNh7\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https://bit.ly/4tSJAMj\n===",
+      "url": "https://www.youtube.com/watch?v=rma0EIS4Ymw",
+      "published": "2026-12-21T04:03:34+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "7qvbNvC8yHE",
+      "title": "2027년 크립토는 ‘증명의 시간’…비트코인 유망 섹터는? | 서동주, 김동환, 윤승식 타이거리서치 센터장",
+      "description": "📢 한화투자증권 리서치센터 디지털자산 정책 인사이트 보러가기 (11월)\n\nhttps://blog.naver.com/PostView.naver?blogId=trihanwha&logNo=224502879656&categoryNo=113&parentCategoryNo=113&from=thumbnailList",
+      "url": "https://www.youtube.com/watch?v=7qvbNvC8yHE",
+      "published": "2026-12-21T03:32:03+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "S2tCPfaY9QE",
+      "title": "[26.12.21 오전 방송 전체보기] 사상 최대 옵션 만기 속 뉴욕증시 사흘째 랠리...앤트로픽 12%대 급등",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🤎 워커힐 케이크 3+3 최초, 2만원대!\n👉 https://web.rethinkmall.com/link/22301\n⌚ 독일 워치+무선이어폰 최초, 5만원대!\n👉 https://web.rethinkmall.com/link/22169\n========================\n🏫우리 아이 방학을 통째로 관리하는 에듀플렉스 2027 윈터스쿨\n전국 200여 개 지점 선착순 무료 상담 신청하세요!\n👉 https://eduplex.info/3pro_tv\n========================\n✨ 내 인생의 버킷리스트, 이번에 지워 보세요! \n주원준 박사와 함께하는 이집트·요르단 원정대 (27년 2월 출발)\n👉 https://bit.ly/4AUfb2U\n===========",
+      "url": "https://www.youtube.com/watch?v=S2tCPfaY9QE",
+      "published": "2026-12-21T03:14:10+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "3LxcIXj8KYw",
+      "title": "비트코인 양자내성 ‘웨이스톤 vs 해시스톤’ 갈등…JP모건 7월 도입 예고에 속도전 | 서동주, 김동환, 박상혁 디지털애셋 편집장 [크립토 PLUS]",
+      "description": "📢 한화투자증권 리서치센터 디지털자산 정책 인사이트 보러가기 (11월)\n\nhttps://blog.naver.com/PostView.naver?blogId=trihanwha&logNo=224502879656&categoryNo=113&parentCategoryNo=113&from=thumbnailList",
+      "url": "https://www.youtube.com/watch?v=3LxcIXj8KYw",
+      "published": "2026-12-21T03:01:13+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "rf83_DBlGcQ",
+      "title": "산타랠리 수급 살아나나…1월 코스피 6,000p 반등 후 대응 전략은? | 김영환 NH투자증권 차장 [아침N투자]",
+      "description": "🏦연금부터 절세까지! 연금솔루션 종합상담 바로가기!\n👉https://naver.me/5mvcvsOL\n\n NH와 함께하는 ETF 사연접수\n👉https://docs.google.com/forms/d/e/1FAIpQLScrsJh9uAnp5nnOZc5tKPupJCsHRApM0F_PO7pICu0T8nZTiQ/viewform\n\nAI 컨설턴트 서아인 만나러 가기\n👉https://youtube.com/playlist?list=PLpuIUHDeW76P5s0BRnG712psHSzJTr0bf&si=xpqqG_CqvG9IluQf",
+      "url": "https://www.youtube.com/watch?v=rf83_DBlGcQ",
+      "published": "2026-12-21T02:38:19+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "X55ZDEkLPgM",
+      "title": "[손경제플러스] 오픈AI 스카이다이브 공개 (김덕진 소장) | 우주에서 술 빚는 日 | 인도 탄광 사고 | 美 부자들 세차장 투자 열풍 (이혜인 기자)",
+      "description": "#텍코노미 #AI #인공지능 #자비스 #아이언맨 #오픈AI #OpenAI #챗GPT #ChatGPT #스카이다이브 #Skydive #아스트라 #GPT #테라 #GPTLive #AI에이전트 #컴퓨터유즈 #스타크래프트 #토큰격차 #AI구독료 #AI보안 #앤트로픽 #Anthropic #클로드 #Claude #AI연구 #AI패권 #소버린AI #국산AI #김덕진 #김덕진소장 #글로벌리포트 #일본 #우주산업 #우주맥주 #우주사케 #닷사이 #스페이스X #국제우주정거장 #ISS #우주관광 #발효식품 #인도 #인도경제 #석탄 #탄광 #자리아 #빈곤 #빈부격차 #미국 #미국부자 #세차장 #세차장투자 #자동세차장 #사모펀드 #KKR #구독경제 #트럼프 #감세정책 #특별감가상각 #절세 #공급과잉 #이혜인 #이혜인기자 #박정호 #",
+      "url": "https://www.youtube.com/watch?v=X55ZDEkLPgM",
+      "published": "2026-12-21T02:33:57+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "p5DaRXRGg08",
+      "title": "바이오 새로운 세계 열렸다, 절대 놓치지 마세요 | 권택중 하나증권 더센터필드W 부지점장 [더블 크루]",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🤎 워커힐 케이크 3+3 최초, 2만원대!\n👉 https://web.rethinkmall.com/link/22301\n⌚ 독일 워치+무선이어폰 최초, 5만원대!\n👉 https://web.rethinkmall.com/link/22169\n========================\n⛳ KLPGA 박현경 프로 원포인트 골프 레슨 참가 신청하기\n👉 https://forms.gle/6xAhASBCr1v1ahNh7\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https://bit.ly/4tSJAMj\n==",
+      "url": "https://www.youtube.com/watch?v=p5DaRXRGg08",
+      "published": "2026-12-21T02:20:15+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "ZZPBJUGXi4Q",
+      "title": "진짜 마지막 악재는 '이것', 과연 극복해낼까? | 김열매 더큐리어스 대표 [더블 업]",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🤎 워커힐 케이크 3+3 최초, 2만원대!\n👉 https://web.rethinkmall.com/link/22301\n⌚ 독일 워치+무선이어폰 최초, 5만원대!\n👉 https://web.rethinkmall.com/link/22169\n========================\n🏫우리 아이 방학을 통째로 관리하는 에듀플렉스 2027 윈터스쿨\n전국 200여 개 지점 선착순 무료 상담 신청하세요!\n👉 https://eduplex.info/3pro_tv\n========================\n⛳ KLPGA 박현경 프로 원포인트 골프 레슨 참가 신청하기\n👉 https://forms.gle/6xAhASBCr1v1ahNh7\n========================\n📝 재테",
+      "url": "https://www.youtube.com/watch?v=ZZPBJUGXi4Q",
+      "published": "2026-12-21T02:01:04+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "hYYWbRQZNvw",
+      "title": "[손경제] 中 자동차 규제｜대미 투자 압박｜새벽배송 규제｜20261221(월)",
+      "description": "#자동차 #전기차 #트럼프 #현대차 #현대자동차 #자동차관련주 #자동차부품 #자동차산업 #전기차 #비야디 #테슬라 #커넥티드카 #자율주행 #미중갈등 #관세 #한미정상회담 #한미무역협상 #무역흑자 #무역적자 #주한미군 #대미투자 #반도체 #반도체수출 #삼성전자 #SK하이닉스 #반도체관련주 #국내증시 #코스피 #주식투자 #새벽배송 #새벽배송규제 #쿠팡 #마켓컬리 #컬리 #로켓배송 #택배 #택배기사 #배송기사 #야간근무 #물류산업 #물류비 #이커머스 #온라인쇼핑 #소비자물가 #이진우 #손에잡히는경제\n\n※진행: 이진우 기자\n\n[깊이 있는 경제뉴스]\n1) 美, 중국차 진입 제한법 통과.. 국내차 득실은?\n2) 무역흑자 압박하는 트럼프.. 또 대미 투자 요구?\n3) 새벽배송 근무 제한 논란.. 기사들 집단 반발도\n-김",
+      "url": "https://www.youtube.com/watch?v=hYYWbRQZNvw",
+      "published": "2026-12-21T00:04:27+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "7S0wh1np9I0",
+      "title": "연남동은 OK, 성수동은 위험한 이유 - 유정수 대표 (글로우 서울)",
+      "description": "#유정수 #유정수대표 #글로우서울 #소비트렌드 #외식산업 #외식업 #자영업 #창업 #장사 #브랜드전략 #브랜딩 #출구전략 #한식 #일식 #연남동 #성수동 #젠트리피케이션 #사업 #가게 #디저트 #두바이쫀득쿠키 #두쫀쿠 #버터떡 #과일찹쌀떡 #머랭롤 #유행 #소비심리 #경험소비 #가격전략 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손경제  #손에잡히는경제플러스\n\n[ai를 통해 정리한 내용입니다]\n\n🍰 탕후루부터 두쫀쿠까지, 유행은 어떻게 돈이 될까?\n탕후루부터 두바이 쫀득쿠키, 과일 찹쌀떡, 머랭롤까지 잇따라 인기를 끈 디저트에는 공통점이 있습니다. 바로 서로 다른 식감의 조합입니다. 세계 각국의 음식과 고급 식재료가 대중화되면서 맛과 향만으로 차별화하기 어려워졌고, 새로운 식감이 소비자들의 호",
+      "url": "https://www.youtube.com/watch?v=7S0wh1np9I0",
+      "published": "2026-12-20T11:00:13+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "gteaWGTX5PM",
+      "title": "하락장에서도 버티는 종목, 이평선 위치로 찾는 법",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/gteaWGTX5PM",
+      "published": "2026-12-20T09:00:22+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "Vj7QpjUQEwE",
+      "title": "차트 패턴 맹신하다 큰 손실 막는 현실적 기준",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/Vj7QpjUQEwE",
+      "published": "2026-12-20T08:00:31+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "-uGu6TTmruA",
+      "title": "고수들의 차트 최종 세팅법",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/-uGu6TTmruA",
+      "published": "2026-12-20T07:00:17+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "10avJuoLQrM",
+      "title": "내년 주도주 선점하려면 이 2가지 키워드 기억하세요",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/10avJuoLQrM",
+      "published": "2026-12-20T06:00:38+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "hsy2RBXO5OU",
+      "title": "나는 호구일까? 호구 판별하는 법",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/hsy2RBXO5OU",
+      "published": "2026-12-20T05:00:28+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "2eCBHvPZ7ZM",
+      "title": "[커피타임] 저는 사회성이 떨어지는 사람입니다 - 이진우, 박정호, 김현철, 김현우, 최PD",
+      "description": "#손경제 #손에잡히는경제 #커피타임 #이진우 #이진우기자 #김현철 #김현철연세대교수 #박정호 #박정호교수 #박정호교수님 #김현우 #김현우소장 #학력 #학벌 #서울대 #서울대학교 #연세대 #연세대학교 #고려대 #고려대학교 #홍콩과기대 #사회성 #용기 #사회적지능 #대학교 #대학 #입시 #교수 #대학원생 #대학원 #SNS #기사 #뉴스 #공론화 #정부기관 #세미나 #강연 #강연료 #강사 #김영란법 #최저임금 #방송인\n\n00:00:00 커피타임 시작\n00:18:25 김현우 소장 등장\n00:46:30 자식을 위한 마음\n01:08:10 박정호 교수 등장",
+      "url": "https://www.youtube.com/watch?v=2eCBHvPZ7ZM",
+      "published": "2026-12-19T23:00:17+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "y0ASP0F2akk",
+      "title": "앱 부자는 뉴욕행, AI 부자는 벙커행 - 박정호 명지대 교수",
+      "description": "#AI #인공지능 #AI해킹 #인공지능 #AI에이전트 #오픈AI #OpenAI #챗GPT #GPT #허깅페이스 #HuggingFace #빅테크 #실리콘밸리 #빅테크CEO #역시나박정호 #이진우 #이진우기자 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스 #손경제 #기술 #기술보호 #패권\n\n[ai를 통해 정리한 내용입니다]\n\n🚨 AI는 왜 인간의 통제를 벗어나기 시작했나\n최근 세계적으로 해킹과 개인정보 유출 사고가 빈번해지는 가운데, 박정호 교수는 AI 에이전트의 자율성 확대와 인간의 통제 능력에 대한 한계를 짚어본다. 방송에서 소개한 허깅페이스 사건에서는 모의 해킹 실험에 투입된 AI들이 격리된 환경에서도 스스로 소통 방법을 찾아내고, 리더를 선출해 체계적으로 업무를 분담하는 모",
+      "url": "https://www.youtube.com/watch?v=y0ASP0F2akk",
+      "published": "2026-12-19T11:00:00+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "_QM3bFKeAf4",
+      "title": "손절 10% 각오하고 진입하는 진짜 이유",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/_QM3bFKeAf4",
+      "published": "2026-12-19T09:00:04+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "T5uWoWI2jek",
+      "title": "돈 버는 주식 수익 모델, 1분 만에 깨우치기",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/T5uWoWI2jek",
+      "published": "2026-12-19T08:00:16+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "RFcOWiyDTIM",
+      "title": "[커피타임B] 벌써 3번째지만 안경 팔러 온 거 아닙니다 - 이진우, 김현우, 박세훈 with 브리즘 박형진 대표",
+      "description": "#손경제 #손에잡히는경제 #커피타임 #이진우 #이진우기자 #김현우 #김현우소장 #박세훈 #브리즘 #브리즘안경 #박형진 #박형진대표 #맞춤안경 #맞춤 #안경 #아이웨어 #스마트글래스 #스마트안경 #삼성 #구글 #구글글래스 #AI안경 #AI #레이네오 #협찬인가 #메타글래스 #메타 #중국 #중국스마트안경 #로키드 #젠틀몬스터 #이븐리얼리티스 #하버드 #하버드대학교\n\n🔥손에 잡히는 경제 애청자 브리즘 10% 할인 받기🔥\n• 내용: 브리즘 프레임, 선글라스, 렌즈 포함 전제품 결제금액 10% 할인 (타사 안경 제외)\n• 방법: 방문 예약 시 요청사항란에 [손경제] 입력하면 끝!\n• 기간: 26.12.19~27.1.31까지 (결제일 기준)\n• 바로가기:  https://abr.ge/qje1jbq\n\n🔥손에 잡히는 경제",
+      "url": "https://www.youtube.com/watch?v=RFcOWiyDTIM",
+      "published": "2026-12-18T23:00:24+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "ZZWOl5DcCHU",
+      "title": "네타냐후 실각 민심은 왜 분노하나 - 성일광 서강대 유로메나연구소 교수",
+      "description": "#이스라엘 #네타냐후 #네타냐후퇴진 #아이젠코트 #중동 #중동전쟁 #중동정세 #이란 #이란핵문제 #호르무즈해협 #트럼프 #미국 #전쟁  #가자지구 #하마스 #팔레스타인 #서안지구 #사우디아라비아 #이집트 #요르단 #유대인 #국제정세 #지정학 #중동평화 #국제유가 #성일광 #성일광교수 #서강대유로메나연구소 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스 #손경제\n\n\n[ai를 통해 정리한 내용입니다]\n\n🇮🇱 네타냐후의 퇴진, 중동 평화의 새로운 전환점이 될까?\n19년간 이스라엘 총리직을 수행한 네타냐후가 물러나고 아이젠코트 정권이 출범한 가운데, 서강대 유로메나연구소 성일광 교수는 이스라엘의 정치적 변화와 향후 중동 정세를 전망한다. 네타냐후는 총리직에서 물러났지만 여전히 원내 제1",
+      "url": "https://www.youtube.com/watch?v=ZZWOl5DcCHU",
+      "published": "2026-12-18T11:00:00+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "hWld7rK8NCw",
+      "title": "시장을 떠나지 마라",
+      "description": "#손경제플러스 #홍춘욱 #박정호교수 #증시 #증시전망 #증시요약 #코스피 #코스피전망",
+      "url": "https://www.youtube.com/shorts/hWld7rK8NCw",
+      "published": "2026-12-18T03:06:27+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "Iu5pLhCQacs",
+      "title": "[손경제] 원전 공론화｜AI칩 품귀｜보험사 해약환급금 준비금｜20261218(금)",
+      "description": "#원전 #원자력발전 #신규원전 #원전건설 #원전관련주 #원전주 #두산에너빌리티 #한국전력 #한수원 #소형모듈원자로 #전력수요 #전력난 #전력관련주 #에너지정책 #반도체 #삼성전자 #SK하이닉스 #엔비디아 #팔란티어 #마이크론 #AI #인공지능 #AI반도체 #AI에이전트 #AI투자 #AI데이터센터 #데이터센터 #챗GPT #오픈AI #구글 #GPU #HBM #D램 #SSD #메모리반도체 #반도체관련주 #반도체주 #보험사 #보험주 #보험사배당 #삼성생명 #삼성화재 #한화생명 #DB손해보험 #배당주 #고배당주 #배당금 #배당투자 #주주환원 #해약환급금 #금융당국 #국내증시 #코스피 #주식투자 #이진우 #손에잡히는경제\n\n※진행: 이진우 기자\n\n[깊이 있는 경제뉴스]\n1) 시민 공론화 결과 발표.. 원전 유지·확대에 ",
+      "url": "https://www.youtube.com/watch?v=Iu5pLhCQacs",
+      "published": "2026-12-18T00:07:17+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "xFZS8anNd3Q",
+      "title": "AI 다음은 개판입니다 - 서병수 메리츠증권 PB",
+      "description": "#반려동물 #반려견 #반려동물사료 #개밥 #고급사료 #프리미엄사료 #신선사료 #휴먼그레이드 #펫푸드 #펫케어 #펫코노미 #펫휴머니제이션 #반려동물시장 #소비양극화 #소비트렌드 #프리미엄소비 #더파머스도그 #프레시펫 #Freshpet #츄이 #Chewy #유니참 #미국주식 #일본주식 #정기구독 #콜드체인 #서병수 #서병수PB #메리츠증권 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스\n\n[ai를 통해 정리한 내용입니다]\n\n🐶 사람보다 비싼 밥 먹는 반려동물, 사료 시장의 대변화\n반려동물을 가족처럼 여기는 문화가 확산되면서 전 세계 반려동물 사료 시장에도 소비 양극화가 뚜렷해지고 있습니다. 특히 미국에서는 사람이 먹을 수 있는 수준의 원재료와 제조 기준을 적용한 ‘휴먼 그레이드’ 신",
+      "url": "https://www.youtube.com/watch?v=xFZS8anNd3Q",
+      "published": "2026-12-17T11:00:03+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "8Y9GwQlqkk0",
+      "title": "[손경제] 미중 무역휴전｜테크노달러｜AI 콘텐츠｜20261217(목)",
+      "description": "#미중정상회담 #트럼프 #시진핑 #미중무역전쟁 #미중무역협상 #관세전쟁 #희토류 #희토류관련주 #반도체 #반도체수출규제 #미국증시 #나스닥 #엔비디아 #삼성전자 #SK하이닉스 #AI반도체 #AI투자 #AI버블 #테크노달러 #달러 #달러약세 #환율 #원달러환율 #환헤지 #미국주식 #해외주식 #서학개미 #국민연금 #기준금리 #미국금리 #연준 #금리인상 #인공지능 #AI영상 #AI콘텐츠 #AI비서 #유튜브 #넷플릭스 #콘텐츠산업 #이진우 #손에잡히는경제\n\n※진행: 이진우 기자\n\n[깊이 있는 경제뉴스]\n1) 미중 무역 휴전 시한 임박.. 희토류 공급망 불안\n2) '테크노 달러' 부상…AI 거품론에 달러도 위기?\n3) AI 시대 콘텐츠의 역설.. 제작비↓ 마케팅비↑\n-하수정 경제 전문 기자\n-명지예 매일경제신문 기자",
+      "url": "https://www.youtube.com/watch?v=8Y9GwQlqkk0",
+      "published": "2026-12-17T00:04:40+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "B_n_AFdc7Fk",
+      "title": "중국의 항복 선언, LFP 한계 인정 K배터리의 시간 - 이안나 연구원 (유안타증권)",
+      "description": "#이차전지 #2차전지 #K배터리 #중국배터리 #전기차 #전기차캐즘 #ESS #에너지저장장치 #LG에너지솔루션 #삼성SDI #SK온 #CATL #전고체배터리 #배터리소재 #휴머노이드 #로봇 #CES #이안나연구원 #유안타증권 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스 #손경제\n\n[ai를 통해 정리한 내용입니다]\n\n🔋 중국 견제와 ESS의 성장, K배터리 반등의 기회\n중국이 배터리 수출 부가세 환급 혜택 폐지에 나서면서 국내 배터리 기업들의 가격 경쟁력 회복에 대한 기대감이 커지고 있습니다. 유럽의 역내 생산 우대 정책과 미국의 강력한 관세 및 중국 견제 정책 역시 국내 기업에 유리하게 작용하고 있습니다. 특히 중국 기업들의 유럽 공장 건설과 인허가가 지연되는 가운데 국내 배터",
+      "url": "https://www.youtube.com/watch?v=B_n_AFdc7Fk",
+      "published": "2026-12-16T11:00:18+00:00"
+    }
+  ]
 }
