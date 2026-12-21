@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "initialized": false,
-  "updatedAtKST": "2026-12-21 18:04:57 KST",
+  "updatedAtKST": "2026-12-21 18:05:52 KST",
   "tradeDate": "20261221",
   "marketSession": "장마감",
   "supplyStatus": "대기",
@@ -20,7 +20,7 @@
     },
     "news": {
       "ok": true,
-      "message": "성공 (11/12종목, 후보 15건)"
+      "message": "성공 (12/12종목, 후보 17건)"
     },
     "youtube": {
       "ok": true,
@@ -43,7 +43,7 @@
   "stocks": [],
   "events": [
     {
-      "id": "news-322000-984823930",
+      "id": "news-322000-133639709",
       "date": "2026-12-21",
       "code": "322000",
       "name": "HD현대에너지솔루션",
@@ -61,7 +61,7 @@
       "status": "후보"
     },
     {
-      "id": "news-373220-720901353",
+      "id": "news-373220-927188244",
       "date": "2026-12-21",
       "code": "373220",
       "name": "LG에너지솔루션",
@@ -79,7 +79,7 @@
       "status": "후보"
     },
     {
-      "id": "news-373220-916813517",
+      "id": "news-373220-240058014",
       "date": "2026-12-21",
       "code": "373220",
       "name": "LG에너지솔루션",
@@ -97,7 +97,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-822167898",
+      "id": "news-066570-749296681",
       "date": "2026-12-21",
       "code": "066570",
       "name": "LG전자",
@@ -115,7 +115,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-162799894",
+      "id": "news-121600-998838783",
       "date": "2026-12-21",
       "code": "121600",
       "name": "나노신소재",
@@ -133,7 +133,25 @@
       "status": "후보"
     },
     {
-      "id": "news-290550-115925299",
+      "id": "news-121600-998838783",
+      "date": "2026-12-21",
+      "code": "121600",
+      "name": "나노신소재",
+      "title": "[종목상담 주식민원처리반] CNT 도전재 사업 신규 수주 확대 '나노신소재'",
+      "source": "MTN 머니투데이방송",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE00STRCb01Gc3dlbmZGTjZMYUMwZ09sUS02WTc0eUlJSEk2cEh2YWdYUmVSQ2lQY1U3YmdoZzJFcUdnQlVmaGV2YlNPVUZFQnlXN29ZVndHLWVKS1N2TVB3?oc=5",
+      "pubDate": "Mon, 02 Nov 2026 08:00:00 GMT",
+      "keywords": [
+        "수주"
+      ],
+      "impact": "호재",
+      "direction": "상방 우호",
+      "impactBasis": "긍정 키워드(수주, 확대) 포함 — 수급·거래량 동반 시 우호적 반응 가능",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-290550-535142201",
       "date": "2026-12-21",
       "code": "290550",
       "name": "디케이티",
@@ -151,7 +169,7 @@
       "status": "후보"
     },
     {
-      "id": "news-328130-406699740",
+      "id": "news-328130-709113538",
       "date": "2026-12-21",
       "code": "328130",
       "name": "루닛",
@@ -169,7 +187,7 @@
       "status": "후보"
     },
     {
-      "id": "news-328130-994468415",
+      "id": "news-328130-81346154",
       "date": "2026-12-21",
       "code": "328130",
       "name": "루닛",
@@ -187,7 +205,7 @@
       "status": "후보"
     },
     {
-      "id": "news-328130-721666677",
+      "id": "news-328130-272093132",
       "date": "2026-12-21",
       "code": "328130",
       "name": "루닛",
@@ -205,7 +223,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-254210046",
+      "id": "news-068270-688144639",
       "date": "2026-12-21",
       "code": "068270",
       "name": "셀트리온",
@@ -223,7 +241,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-799874504",
+      "id": "news-068270-973734274",
       "date": "2026-12-21",
       "code": "068270",
       "name": "셀트리온",
@@ -241,7 +259,7 @@
       "status": "후보"
     },
     {
-      "id": "news-096530-680612826",
+      "id": "news-096530-91497783",
       "date": "2026-12-21",
       "code": "096530",
       "name": "씨젠",
@@ -259,7 +277,7 @@
       "status": "후보"
     },
     {
-      "id": "news-247540-397883791",
+      "id": "news-247540-353403729",
       "date": "2026-12-21",
       "code": "247540",
       "name": "에코프로비엠",
@@ -277,7 +295,7 @@
       "status": "후보"
     },
     {
-      "id": "news-247540-404544682",
+      "id": "news-247540-447910613",
       "date": "2026-12-21",
       "code": "247540",
       "name": "에코프로비엠",
@@ -295,7 +313,25 @@
       "status": "후보"
     },
     {
-      "id": "news-352820-432179067",
+      "id": "news-003670-560432307",
+      "date": "2026-12-21",
+      "code": "003670",
+      "name": "포스코퓨처엠",
+      "title": "포스코퓨처엠, 4200억원 규모 음극재 수주…글로벌 고객사 확대",
+      "source": "서울경제TV",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE95TnVhaWt2VDZzaUVkZDN2N1JWRkJpMkp0TzhHQU52WHlOdHVkTWJPeXJvQnhzWE1HT1BCMVBxY2FVVU1JZ1ppZF9JaFptaGF6TWNMNmhMZGNzV1l1N3NwNWdQU1c?oc=5",
+      "pubDate": "Fri, 18 Dec 2026 08:40:51 GMT",
+      "keywords": [
+        "수주"
+      ],
+      "impact": "호재",
+      "direction": "상방 우호",
+      "impactBasis": "긍정 키워드(수주, 확대) 포함 — 수급·거래량 동반 시 우호적 반응 가능",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-352820-675011658",
       "date": "2026-12-21",
       "code": "352820",
       "name": "하이브",
@@ -463,16 +499,6 @@
       "description": "🏦연금부터 절세까지! 연금솔루션 종합상담 바로가기!\n👉https://naver.me/5mvcvsOL\n\n NH와 함께하는 ETF 사연접수\n👉https://docs.google.com/forms/d/e/1FAIpQLScrsJh9uAnp5nnOZc5tKPupJCsHRApM0F_PO7pICu0T8nZTiQ/viewform\n\nAI 컨설턴트 서아인 만나러 가기\n👉https://youtube.com/playlist?list=PLpuIUHDeW76P5s0BRnG712psHSzJTr0bf&si=xpqqG_CqvG9IluQf",
       "url": "https://www.youtube.com/watch?v=rf83_DBlGcQ",
       "published": "2026-12-21T02:38:19+00:00"
-    },
-    {
-      "channel": "이진우의 손에 잡히는 경제",
-      "channelShort": "손경제",
-      "channelId": "UCiYbaVEODktcsh09454Grow",
-      "videoId": "X55ZDEkLPgM",
-      "title": "[손경제플러스] 오픈AI 스카이다이브 공개 (김덕진 소장) | 우주에서 술 빚는 日 | 인도 탄광 사고 | 美 부자들 세차장 투자 열풍 (이혜인 기자)",
-      "description": "#텍코노미 #AI #인공지능 #자비스 #아이언맨 #오픈AI #OpenAI #챗GPT #ChatGPT #스카이다이브 #Skydive #아스트라 #GPT #테라 #GPTLive #AI에이전트 #컴퓨터유즈 #스타크래프트 #토큰격차 #AI구독료 #AI보안 #앤트로픽 #Anthropic #클로드 #Claude #AI연구 #AI패권 #소버린AI #국산AI #김덕진 #김덕진소장 #글로벌리포트 #일본 #우주산업 #우주맥주 #우주사케 #닷사이 #스페이스X #국제우주정거장 #ISS #우주관광 #발효식품 #인도 #인도경제 #석탄 #탄광 #자리아 #빈곤 #빈부격차 #미국 #미국부자 #세차장 #세차장투자 #자동세차장 #사모펀드 #KKR #구독경제 #트럼프 #감세정책 #특별감가상각 #절세 #공급과잉 #이혜인 #이혜인기자 #박정호 #",
-      "url": "https://www.youtube.com/watch?v=X55ZDEkLPgM",
-      "published": "2026-12-21T02:33:57+00:00"
     },
     {
       "channel": "삼프로TV",
@@ -673,6 +699,16 @@
       "description": "#이차전지 #2차전지 #K배터리 #중국배터리 #전기차 #전기차캐즘 #ESS #에너지저장장치 #LG에너지솔루션 #삼성SDI #SK온 #CATL #전고체배터리 #배터리소재 #휴머노이드 #로봇 #CES #이안나연구원 #유안타증권 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스 #손경제\n\n[ai를 통해 정리한 내용입니다]\n\n🔋 중국 견제와 ESS의 성장, K배터리 반등의 기회\n중국이 배터리 수출 부가세 환급 혜택 폐지에 나서면서 국내 배터리 기업들의 가격 경쟁력 회복에 대한 기대감이 커지고 있습니다. 유럽의 역내 생산 우대 정책과 미국의 강력한 관세 및 중국 견제 정책 역시 국내 기업에 유리하게 작용하고 있습니다. 특히 중국 기업들의 유럽 공장 건설과 인허가가 지연되는 가운데 국내 배터",
       "url": "https://www.youtube.com/watch?v=B_n_AFdc7Fk",
       "published": "2026-12-16T11:00:18+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "ubwEBSlnJkw",
+      "title": "[업되는기업] 너무 비싼 반도체, 결국 독이 됐다 - 하수정 경제 전문 기자",
+      "description": "#업되는기업 #하수정 #칩플레이션 #반도체 #메모리반도체 #삼성전자 #SK하이닉스 #D램 #낸드플래시 #HBM #반도체슈퍼사이클 #반도체정점론 #아이폰 #갤럭시 #스마트폰 #노트북 #맥북 #전자제품 #물가상승 #수요파괴 #AI데이터센터 #AI  #한국은행 #연준 #하수정기자 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스 #손경제\n\n[ai를 통해 정리한 내용입니다]\n\n💻 반도체가 불러온 칩플레이션, 스마트폰·노트북 가격 언제 내려갈까?\nAI 데이터센터의 메모리 반도체 수요가 급증하면서 스마트폰과 노트북 가격까지 치솟는 ‘칩플레이션’ 현상이 심화되고 있습니다. 국내 컴퓨터 물가는 전년 대비 25%, 휴대전화 물가는 18% 상승했으며, 삼성과 애플은 신제품뿐만 아니라 기존에 판매하던",
+      "url": "https://www.youtube.com/watch?v=ubwEBSlnJkw",
+      "published": "2026-12-16T09:00:29+00:00"
     }
   ]
 }
