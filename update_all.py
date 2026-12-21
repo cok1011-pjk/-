@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import hashlib
+import html as html_lib
 import json
 import os
 import re
@@ -1711,20 +1712,113 @@ SECTOR_BY_CODE = {
 }
 
 
+def parse_naver_research_html(html_text: str, code: str) -> List[Dict[str, Any]]:
+    """네이버 금융 리서치 종목분석 테이블 HTML에서 실제 리포트(제목/증권사/작성일/링크) 추출."""
+    results: List[Dict[str, Any]] = []
+    # <table class="type_1"> 내 각 <tr> 파싱
+    rows = re.findall(r"<tr[^>]*>(.*?)</tr>", html_text, flags=re.DOTALL | re.IGNORECASE)
+    for row_html in rows:
+        if "company_read.naver" not in row_html:
+            continue
+        link_m = re.search(
+            r'href=["\'](company_read\.naver\?[^"\']+)["\'][^>]*>(.*?)</a>',
+            row_html,
+            flags=re.DOTALL | re.IGNORECASE,
+        )
+        if not link_m:
+            continue
+        rel_url = html_lib.unescape(link_m.group(1)).strip()
+        raw_title = re.sub(r"<[^>]+>", "", link_m.group(2))
+        title = html_lib.unescape(re.sub(r"\s+", " ", raw_title)).strip()
+        if not title:
+            continue
+
+        # <td> 텍스트 추출 (일반 컬럼: 종목명 | 제목 | 증권사 | 첨부PDF | 작성일 | 조회수)
+        tds = re.findall(r"<td[^>]*>(.*?)</td>", row_html, flags=re.DOTALL | re.IGNORECASE)
+        td_texts = [
+            html_lib.unescape(re.sub(r"<[^>]+>", "", t)).strip()
+            for t in tds
+        ]
+        broker = ""
+        pub_date = ""
+        for txt in td_texts:
+            if not pub_date and re.match(r"^\d{2}\.\d{2}\.\d{2}$", txt):
+                yy, mm, dd = txt.split(".")
+                pub_date = f"20{yy}-{mm}-{dd}"
+            elif not broker and ("증권" in txt or "투자" in txt or "리서치" in txt) and len(txt) <= 20:
+                broker = txt
+
+        up_hits = sum(1 for k in ANALYST_UP_KW if k in title)
+        dn_hits = sum(1 for k in ANALYST_DOWN_KW if k in title)
+        direction = "상향/긍정" if up_hits > dn_hits else ("하향/주의" if dn_hits > up_hits else "중립/확인")
+
+        # PDF 링크가 있으면 우선 제공, 없으면 리포트 본문 링크 제공
+        pdf_m = re.search(r'href=["\'](https://stock\.pstatic\.net/stock-research/company/[^"\']+\.pdf)["\']', row_html, flags=re.IGNORECASE)
+        full_url = pdf_m.group(1) if pdf_m else f"https://finance.naver.com/research/{rel_url}"
+
+        results.append({
+            "title": title,
+            "source": broker or "네이버리서치",
+            "url": full_url,
+            "pubDate": pub_date,
+            "direction": direction,
+            "origin": "naver_research",
+        })
+        if len(results) >= 4:
+            break
+    return results
+
+
+def fetch_naver_research_notes(code: str) -> List[Dict[str, Any]]:
+    url = f"https://finance.naver.com/research/company_list.naver?searchType=itemCode&itemCode={code}"
+    headers = {"User-Agent": USER_AGENT, "Referer": "https://finance.naver.com/"}
+    resp = requests.get(url, headers=headers, timeout=10)
+    resp.raise_for_status()
+    raw = resp.content
+    text = None
+    for enc in ("cp949", "euc-kr", "utf-8"):
+        try:
+            text = raw.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+    if text is None:
+        text = raw.decode("cp949", errors="ignore")
+    return parse_naver_research_html(text, code)
+
+
 def fetch_analyst_notes(watchlist: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
-    """공개 Google News RSS에서 실제 증권사 리포트/목표가/투자의견 기사만 추출 (가짜 목표가 금지)."""
+    """
+    증권사 애널리스트 리포트 2중 실제 수집 (가짜 목표가·가짜 리포트 생성 절대 금지):
+    1) 네이버 금융 리서치 종목분석 공개 페이지 (EUC-KR/CP949)
+    2) Google News RSS 리포트 전용 쿼리 (when:30d)
+    """
     by_code: Dict[str, List[Dict[str, Any]]] = {w["code"]: [] for w in watchlist}
     headers = {"User-Agent": USER_AGENT}
     for item in watchlist:
         code = item["code"]
         name = item["name"]
-        query = f'"{name}" (목표가 OR 투자의견 OR 리포트 OR 컨센서스 OR 증권사)'
+        collected: List[Dict[str, Any]] = []
+        seen_titles = set()
+
+        # 1) 네이버 금융 리서치 우선 수집
+        try:
+            nr = fetch_naver_research_notes(code)
+            for r in nr:
+                key = r["title"].strip()
+                if key and key not in seen_titles:
+                    seen_titles.add(key)
+                    collected.append(r)
+        except Exception:
+            pass
+
+        # 2) Google News RSS 리포트 전용 쿼리 (when:30d)
+        query = f'"{name}" (목표주가 OR 투자의견 OR 리포트 OR 컨센서스 OR 증권사) when:30d'
         url = (
             "https://news.google.com/rss/search?q="
             + urllib.parse.quote(query)
             + "&hl=ko&gl=KR&ceid=KR:ko"
         )
-        seen = set()
         try:
             resp = requests.get(url, headers=headers, timeout=10)
             resp.raise_for_status()
@@ -1737,26 +1831,27 @@ def fetch_analyst_notes(watchlist: List[Dict[str, Any]]) -> Dict[str, List[Dict[
                 source_name = (source_el.text or "").strip() if source_el is not None else ""
                 if not any(kw in title for kw in ANALYST_KEYWORDS):
                     continue
-                if not any(w in source_name or w in title for w in PRESS_WHITELIST + ["증권", "리서치", "투자"]):
-                    continue
                 clean_title = re.sub(r"\s*-\s*[^-]+$", "", title).strip()
-                if clean_title in seen:
+                if not clean_title or clean_title in seen_titles:
                     continue
-                seen.add(clean_title)
+                seen_titles.add(clean_title)
                 up_hits = sum(1 for k in ANALYST_UP_KW if k in clean_title)
                 dn_hits = sum(1 for k in ANALYST_DOWN_KW if k in clean_title)
                 direction = "상향/긍정" if up_hits > dn_hits else ("하향/주의" if dn_hits > up_hits else "중립/확인")
-                by_code[code].append({
+                collected.append({
                     "title": clean_title,
                     "source": source_name or "언론/리서치",
                     "url": link,
                     "pubDate": pub_date,
                     "direction": direction,
+                    "origin": "google_news_rss",
                 })
-                if len(by_code[code]) >= 3:
+                if len(collected) >= 5:
                     break
         except Exception:
             pass
+
+        by_code[code] = collected[:5]
         time.sleep(0.10)
     return by_code
 
@@ -1934,6 +2029,102 @@ def build_watch_and_resistance_analysis(
     }
 
 
+
+def build_mid_long_term_pick(
+    price: int,
+    supply: Dict[str, Any],
+    tech: Dict[str, Any],
+) -> Dict[str, Any]:
+    """
+    세력 관점 중장기 타점 (EMA112/224/448 + 300%↑ 매집봉 + 밥그릇 2·3번 바닥/돌파 + 20일 외+기 수급).
+    상태: '중장기 타점 추천' | '바닥 매집 관찰' | '고점·설거지 경고' | '관망'
+    """
+    ema112 = safe_float(tech.get("ema112"), 0.0)
+    ema224 = safe_float(tech.get("ema224"), 0.0)
+    ema448 = safe_float(tech.get("ema448"), 0.0)
+    accum_cnt = safe_int(tech.get("accumCount"), 0)
+    gongguri = bool(tech.get("gongguri", False))
+    seolgeoji = bool(tech.get("seolgeojiWarning", False))
+    above112 = bool(tech.get("above112", False))
+    above224 = bool(tech.get("above224", False))
+    above448 = bool(tech.get("above448", False))
+    box_low = safe_int(tech.get("boxLow"), 0)
+    box_high = safe_int(tech.get("boxHigh"), 0)
+    fi20 = safe_int(supply.get("fi20d"), 0)
+    fi_pos_days = safe_int(supply.get("fiPosDays"), 0)
+    sup_days = max(1, safe_int(supply.get("daysCount"), 0))
+    ref_bar = tech.get("referenceBar")
+
+    sup_strong = fi20 > 0 and fi_pos_days >= min(11, max(1, int(sup_days * 0.55)))
+
+    # 밥그릇 2·3번 자리 판정
+    if seolgeoji or (tech.get("heavyBearBar") and not gongguri):
+        status = "고점·설거지 경고"
+        bowl_stage = "고점/이탈 주의"
+        rationale = "고점권 대량거래 음봉·윗꼬리 또는 수급 이탈 신호로 세력 물량 소화(설거지) 가능성이 있어 중장기 진입을 보류합니다."
+    elif (above112 and above224) and (accum_cnt >= 1 or gongguri) and sup_strong and not tech.get("excluded"):
+        status = "중장기 타점 추천"
+        bowl_stage = "밥그릇 3번(돌파·안착 초기)"
+        rationale = (
+            f"장기이평(EMA112·224) 위 안착과 20일 외+기 누적 순매수({fi20:+,}주, {fi_pos_days}/{sup_days}일 양수)"
+            + (f", 300%↑ 매집봉 {accum_cnt}회" if accum_cnt else "")
+            + "가 동반된 세력 중장기 전환 구간입니다."
+        )
+    elif (gongguri or accum_cnt >= 1) and (not above448 or not above224):
+        status = "바닥 매집 관찰"
+        bowl_stage = "밥그릇 2번(바닥 매집·공구리)"
+        rationale = (
+            f"바닥권에서 매집봉({accum_cnt}회)·공구리 흔적이 확인됩니다. "
+            "아직 장기이평(224·448일선) 완전 돌파 전이므로 분할 관찰하며 거래량 동반 돌파 시 중장기 비중 확대를 검토하세요."
+        )
+    else:
+        status = "관망"
+        bowl_stage = "1번 하락/초기 횡보"
+        rationale = "세력 매집봉과 장기 수급 연속성이 아직 뚜렷하지 않아 추세 전환 신호 확인 후 접근하는 것이 안전합니다."
+
+    # 진입 구간 / 장기 손절가 / 중장기 목표가
+    base_p = float(price if price > 0 else 0)
+    if base_p > 0:
+        entry_lo = round_tick_krx(min(base_p * 0.96, ema112 if (ema112 > base_p * 0.85) else base_p * 0.96))
+        entry_hi = round_tick_krx(max(entry_lo, base_p * 1.01))
+        entry_range = f"{entry_lo:,}원 ~ {entry_hi:,}원"
+
+        if ref_bar and ref_bar.get("open", 0) > 0:
+            mlt_stop = int(ref_bar["open"])
+            mlt_stop_basis = f"기준봉({ref_bar['mmdd']}) 시가 이탈"
+        elif box_low > 0:
+            mlt_stop = round_tick_krx(box_low)
+            mlt_stop_basis = "바닥 박스 하단 이탈"
+        else:
+            mlt_stop = 0
+            mlt_stop_basis = "기준봉 확인필요"
+
+        t1_raw = max(base_p * 1.18, ema224 * 1.08 if ema224 > base_p else base_p * 1.18, box_high if box_high > base_p * 1.08 else 0)
+        t2_raw = max(t1_raw * 1.22, ema448 * 1.25 if ema448 > t1_raw else t1_raw * 1.22)
+        t1 = round_tick_krx(t1_raw)
+        t2 = round_tick_krx(t2_raw)
+    else:
+        entry_range = "-"
+        mlt_stop = 0
+        mlt_stop_basis = "확인필요"
+        t1 = 0
+        t2 = 0
+
+    return {
+        "status": status,
+        "bowlStage": bowl_stage,
+        "entryRange": entry_range,
+        "stopPrice": mlt_stop,
+        "stopBasis": mlt_stop_basis,
+        "target1": t1,
+        "target2": t2,
+        "rationale": rationale,
+        "accumCount": accum_cnt,
+        "gongguri": gongguri,
+        "supplyStrong": sup_strong,
+    }
+
+
 # ---------------------------------------------------------------------------
 # 메인 실행
 # ---------------------------------------------------------------------------
@@ -1944,7 +2135,7 @@ def main() -> int:
     today_ymd = dt.strftime("%Y%m%d")
     market_session = detect_market_session(dt)
 
-    print(f"=== v4 업데이트 시작: {now_str} | 세션: {market_session} ===")
+    print(f"=== v5 업데이트 시작: {now_str} | 세션: {market_session} ===")
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     prev_latest: Dict[str, Any] = read_json(LATEST_DATA_PATH, {})
@@ -2073,6 +2264,10 @@ def main() -> int:
                         "score": score,
                         "matchedVideos": matched_videos,
                         "analystNotes": analyst_notes_by_code.get(code, []),
+                        "midLongTerm": build_mid_long_term_pick(
+                            safe_int(price_info.get("stck_prpr"), prev_s.get("price", 0)),
+                            supply_summary, tech
+                        ),
                         "analysis": build_watch_and_resistance_analysis(
                             safe_int(price_info.get("stck_prpr"), prev_s.get("price", 0)),
                             supply_summary, tech, score
@@ -2150,7 +2345,7 @@ def main() -> int:
     )
 
     latest_payload = {
-        "schemaVersion": "4.0",
+        "schemaVersion": "5.0",
         "youtubeBriefing": youtube_briefing,
         "sectorBriefing": sector_briefing,
         "macro": macro_data,
@@ -2180,7 +2375,7 @@ def main() -> int:
     write_json_atomic(SCORE_HISTORY_PATH, score_history)
     write_json_atomic(LATEST_DATA_PATH, latest_payload)
     print(
-        f"=== v4 완료: 종목 {summary['total']}개 (진입가능 {summary['buyable']} / 관망 {summary['watch']}) | "
+        f"=== v5 완료: 종목 {summary['total']}개 (진입가능 {summary['buyable']} / 관망 {summary['watch']}) | "
         f"일정 {len(all_events)}건 | 영상 {len(videos)}건 | 수급 {overall_supply_status} ==="
     )
     return 0
