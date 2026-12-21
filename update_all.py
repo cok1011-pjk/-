@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -36,6 +37,8 @@ DATA_DIR = ROOT_DIR / "data"
 TOKEN_CACHE_PATH = DATA_DIR / ".kis_token.json"
 SUPPLY_HISTORY_PATH = DATA_DIR / "supply_history.json"
 LATEST_DATA_PATH = DATA_DIR / "latest_data.json"
+AI_CACHE_PATH = DATA_DIR / "ai_cache.json"
+SCORE_HISTORY_PATH = DATA_DIR / "score_history.json"
 
 KST = timezone(timedelta(hours=9))
 KIS_BASE_URL = "https://openapi.koreainvestment.com:9443"
@@ -1008,9 +1011,20 @@ def compute_composite_score(
         pos_cnt = sum(1 for e in stock_events if e.get("impact") == "호재")
         neg_cnt = sum(1 for e in stock_events if e.get("impact") == "악재")
         dart_cnt = sum(1 for e in stock_events if e.get("type") == "dart")
-        base_n = 8.0 + min(8.0, pos_cnt * 3.0) + min(4.0, dart_cnt * 2.0) - min(12.0, neg_cnt * 4.0)
+        ai_cnt = sum(1 for e in stock_events if e.get("aiEvaluated"))
+        ai_bonus = 0.0
+        if ai_cnt > 0:
+            for e in stock_events:
+                if e.get("aiEvaluated"):
+                    st_val = safe_float(e.get("aiStrength"), 3.0)
+                    if e.get("impact") == "호재":
+                        ai_bonus += (st_val - 2.0) * 0.9
+                    elif e.get("impact") == "악재":
+                        ai_bonus -= (st_val - 1.5) * 1.1
+            ai_bonus = max(-6.0, min(6.0, ai_bonus))
+        base_n = 8.0 + min(8.0, pos_cnt * 3.0) + min(4.0, dart_cnt * 2.0) - min(12.0, neg_cnt * 4.0) + ai_bonus
         news_score = round(max(0.0, min(WEIGHT_NEWS, base_n)), 1)
-        news_note = f"관련 {len(stock_events)}건 (호재 {pos_cnt} / 악재 {neg_cnt} / 공시 {dart_cnt})"
+        news_note = f"관련 {len(stock_events)}건 (호재 {pos_cnt} / 악재 {neg_cnt} / 공시 {dart_cnt}" + (f" · AI {ai_cnt}건)" if ai_cnt else ")")
     elif news_ok:
         news_avail = True
         news_score = 6.0
@@ -1327,6 +1341,599 @@ def fetch_dart_disclosures(dart_key: str, ref_dt: datetime) -> Tuple[List[Dict[s
         return [], False, f"DART 오류: {exc}"
 
 
+
+# ---------------------------------------------------------------------------
+# v3 기능 1: 공시·뉴스 Gemini AI 재료 정밀 채점 (data/ai_cache.json 중복 방지)
+# ---------------------------------------------------------------------------
+GEMINI_MODEL = "gemini-2.5-flash"
+MAX_AI_CALLS_PER_RUN = 12
+
+
+def event_cache_key(ev: Dict[str, Any]) -> str:
+    raw = f"{ev.get('url', '')}|{ev.get('title', '')}".encode("utf-8", errors="ignore")
+    return hashlib.sha256(raw).hexdigest()[:24]
+
+
+def apply_ai_to_event(ev: Dict[str, Any], ai_res: Dict[str, Any]) -> None:
+    sentiment = str(ai_res.get("sentiment", ev.get("impact", "중립"))).strip()
+    if sentiment not in ("호재", "악재", "중립"):
+        sentiment = "중립"
+    strength = max(1, min(5, safe_int(ai_res.get("strength"), 3)))
+    horizon = str(ai_res.get("horizon", "단기")).strip()
+    if horizon not in ("단기", "중장기"):
+        horizon = "단기"
+    theme = str(ai_res.get("theme", "")).strip()
+    summary = str(ai_res.get("summary", "")).strip()
+
+    ev["impact"] = sentiment
+    ev["direction"] = "상방 우호" if sentiment == "호재" else ("하방 경계" if sentiment == "악재" else "관망/확인")
+    ev["aiEvaluated"] = True
+    ev["aiStrength"] = strength
+    ev["aiHorizon"] = horizon
+    ev["aiTheme"] = theme
+    ev["aiSummary"] = summary
+    if summary:
+        ev["impactBasis"] = f"[AI {strength}/5·{horizon}] {summary}"
+
+
+def call_gemini_for_event(ev: Dict[str, Any], api_key: str) -> Optional[Dict[str, Any]]:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+    prompt = (
+        "다음 한국 주식 뉴스/공시 제목을 분석해 JSON 객체 하나만 반환하세요.\n"
+        "필수 키: code, sentiment('호재'|'악재'|'중립'), strength(1~5 정수), "
+        "horizon('단기'|'중장기'), theme(짧은 테마명), summary(한국어 1문장 근거).\n"
+        f"종목코드: {ev.get('code', '')}\n"
+        f"종목명: {ev.get('name', '')}\n"
+        f"언론사/출처: {ev.get('source', '')}\n"
+        f"제목: {ev.get('title', '')}"
+    )
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": 0.1,
+            "responseMimeType": "application/json",
+        },
+    }
+    resp = requests.post(url, params={"key": api_key}, json=payload, timeout=18)
+    if resp.status_code != 200:
+        raise RuntimeError(f"Gemini HTTP {resp.status_code}: {resp.text[:160]}")
+    data = resp.json()
+    text = (
+        data.get("candidates", [{}])[0]
+        .get("content", {})
+        .get("parts", [{}])[0]
+        .get("text", "")
+        .strip()
+    )
+    if not text:
+        return None
+    # 방어적 코드블록 제거
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text).strip()
+    parsed = json.loads(text)
+    if not isinstance(parsed, dict):
+        return None
+    parsed["code"] = ev.get("code", "")
+    return parsed
+
+
+def enrich_events_with_gemini(
+    events: List[Dict[str, Any]],
+    gemini_key: str,
+    ai_cache: Dict[str, Any],
+    now_str: str,
+) -> Dict[str, Any]:
+    cache_hits = 0
+    for ev in events:
+        ck = event_cache_key(ev)
+        cached = ai_cache.get(ck)
+        if isinstance(cached, dict) and cached.get("sentiment"):
+            apply_ai_to_event(ev, cached)
+            cache_hits += 1
+
+    if not gemini_key:
+        return {
+            "ok": False,
+            "mode": "keyword_fallback",
+            "message": "AI 채점: 미설정(키워드 기본)" + (f" · 캐시 {cache_hits}건 적용" if cache_hits else ""),
+            "newAnalyzed": 0,
+            "cacheHits": cache_hits,
+        }
+
+    new_cnt = 0
+    err_cnt = 0
+    last_err = ""
+    for ev in events:
+        if ev.get("aiEvaluated"):
+            continue
+        if new_cnt >= MAX_AI_CALLS_PER_RUN:
+            break
+        ck = event_cache_key(ev)
+        try:
+            ai_res = call_gemini_for_event(ev, gemini_key)
+            if ai_res:
+                ai_res["analyzedAt"] = now_str
+                ai_cache[ck] = ai_res
+                apply_ai_to_event(ev, ai_res)
+                new_cnt += 1
+        except Exception as exc:
+            err_cnt += 1
+            last_err = str(exc)[:120]
+        time.sleep(0.25)
+
+    if new_cnt == 0 and cache_hits == 0 and err_cnt > 0:
+        return {
+            "ok": False,
+            "mode": "keyword_fallback",
+            "message": f"AI 채점 오류(키워드 폴백): {last_err}",
+            "newAnalyzed": 0,
+            "cacheHits": 0,
+        }
+    return {
+        "ok": True,
+        "mode": "gemini",
+        "message": f"AI 채점 활성 ({GEMINI_MODEL} · 신규 {new_cnt}건 / 캐시 {cache_hits}건)",
+        "newAnalyzed": new_cnt,
+        "cacheHits": cache_hits,
+    }
+
+
+# ---------------------------------------------------------------------------
+# v3 기능 2: 아침 브리핑 거시지표 카드 (yfinance 무료 공개 소스)
+# ---------------------------------------------------------------------------
+MACRO_SYMBOLS = [
+    {"symbol": "^GSPC", "name": "S&P 500", "unit": ""},
+    {"symbol": "^IXIC", "name": "나스닥", "unit": ""},
+    {"symbol": "^SOX", "name": "SOX 반도체", "unit": ""},
+    {"symbol": "^VIX", "name": "VIX", "unit": ""},
+    {"symbol": "KRW=X", "name": "원·달러", "unit": "원"},
+    {"symbol": "CL=F", "name": "WTI 유가", "unit": "$"},
+    {"symbol": "^KS11", "name": "코스피", "unit": ""},
+]
+
+
+def fetch_macro_indicators(now_str: str) -> Tuple[Dict[str, Any], Optional[float], Dict[str, Any]]:
+    items: List[Dict[str, Any]] = []
+    kospi_close: Optional[float] = None
+    try:
+        import yfinance as yf
+    except Exception as exc:
+        for m in MACRO_SYMBOLS:
+            items.append({
+                "symbol": m["symbol"], "name": m["name"], "unit": m["unit"],
+                "price": None, "changePct": None, "date": "", "ok": False,
+            })
+        return (
+            {"updatedAtKST": now_str, "items": items},
+            None,
+            {"ok": False, "message": f"yfinance 미설치/로드 실패: {exc}"},
+        )
+
+    ok_cnt = 0
+    for m in MACRO_SYMBOLS:
+        sym = m["symbol"]
+        try:
+            hist = yf.Ticker(sym).history(period="7d", auto_adjust=False)
+            if hist is None or hist.empty or "Close" not in hist.columns:
+                raise ValueError("데이터 없음")
+            closes = hist["Close"].dropna()
+            if len(closes) == 0:
+                raise ValueError("종가 비어있음")
+            last_close = float(closes.iloc[-1])
+            prev_close = float(closes.iloc[-2]) if len(closes) >= 2 else None
+            chg_pct = ((last_close - prev_close) / prev_close * 100.0) if (prev_close and prev_close > 0) else None
+            dt_str = str(closes.index[-1])[:10]
+            if sym == "^KS11":
+                kospi_close = round(last_close, 2)
+            items.append({
+                "symbol": sym,
+                "name": m["name"],
+                "unit": m["unit"],
+                "price": round(last_close, 2),
+                "changePct": round(chg_pct, 2) if chg_pct is not None else None,
+                "date": dt_str,
+                "ok": True,
+            })
+            ok_cnt += 1
+        except Exception:
+            items.append({
+                "symbol": sym,
+                "name": m["name"],
+                "unit": m["unit"],
+                "price": None,
+                "changePct": None,
+                "date": "",
+                "ok": False,
+            })
+
+    status = {
+        "ok": ok_cnt > 0,
+        "message": f"거시지표 {ok_cnt}/{len(MACRO_SYMBOLS)}건 수집" if ok_cnt > 0 else "거시지표 수집 실패(확인필요)",
+    }
+    return {"updatedAtKST": now_str, "items": items}, kospi_close, status
+
+
+# ---------------------------------------------------------------------------
+# v3 기능 3: 코스피 대비 초과수익 & 점수 구간별 적중률 사후 채점
+# ---------------------------------------------------------------------------
+def score_bucket(total_score: float) -> str:
+    if total_score >= 70.0:
+        return "70+"
+    if total_score >= 50.0:
+        return "50-69"
+    return "<50"
+
+
+def update_score_history_and_evaluate(
+    score_history: List[Dict[str, Any]],
+    stocks: List[Dict[str, Any]],
+    kospi_close: Optional[float],
+    today_ymd: str,
+) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    date_fmt = f"{today_ymd[:4]}-{today_ymd[4:6]}-{today_ymd[6:8]}"
+    by_key: Dict[str, Dict[str, Any]] = {}
+    for row in score_history:
+        if isinstance(row, dict) and row.get("date") and row.get("code"):
+            by_key[f"{row['date']}|{row['code']}"] = row
+
+    # 종목별 1일 1건 중복 방지 저장/갱신
+    for s in stocks:
+        close_p = safe_int(s.get("price"), 0)
+        if close_p <= 0:
+            continue
+        code = s.get("code", "")
+        tot = safe_float(s.get("score", {}).get("total"), 0.0)
+        key = f"{date_fmt}|{code}"
+        existing = by_key.get(key)
+        by_key[key] = {
+            "date": date_fmt,
+            "code": code,
+            "name": s.get("name", code),
+            "close": close_p,
+            "kospiClose": kospi_close if kospi_close is not None else (existing.get("kospiClose") if existing else None),
+            "totalScore": round(tot, 1),
+            "bucket": score_bucket(tot),
+        }
+
+    all_rows = sorted(by_key.values(), key=lambda r: (r["date"], r["code"]))
+    all_dates = sorted({r["date"] for r in all_rows})
+    # 최대 최근 260거래일 유지
+    if len(all_dates) > 260:
+        keep_dates = set(all_dates[-260:])
+        all_rows = [r for r in all_rows if r["date"] in keep_dates]
+        all_dates = sorted(keep_dates)
+
+    # 날짜+종목별 조회 테이블
+    lookup: Dict[Tuple[str, str], Dict[str, Any]] = {(r["date"], r["code"]): r for r in all_rows}
+
+    def eval_horizon(n_days: int) -> Dict[str, Any]:
+        buckets_raw: Dict[str, List[Dict[str, Any]]] = {"70+": [], "50-69": [], "<50": []}
+        samples: List[Dict[str, Any]] = []
+        if len(all_dates) > n_days:
+            for idx in range(len(all_dates) - n_days):
+                d_start = all_dates[idx]
+                d_end = all_dates[idx + n_days]
+                for r in all_rows:
+                    if r["date"] != d_start:
+                        continue
+                    fut = lookup.get((d_end, r["code"]))
+                    if not fut:
+                        continue
+                    c0 = safe_float(r.get("close"), 0.0)
+                    c1 = safe_float(fut.get("close"), 0.0)
+                    if c0 <= 0 or c1 <= 0:
+                        continue
+                    stock_ret = (c1 - c0) / c0 * 100.0
+                    k0 = r.get("kospiClose")
+                    k1 = fut.get("kospiClose")
+                    if k0 and k1 and float(k0) > 0:
+                        kospi_ret = (float(k1) - float(k0)) / float(k0) * 100.0
+                        excess = stock_ret - kospi_ret
+                    else:
+                        kospi_ret = None
+                        excess = None
+                    rec = {
+                        "startDate": d_start,
+                        "endDate": d_end,
+                        "code": r["code"],
+                        "name": r["name"],
+                        "score": r["totalScore"],
+                        "bucket": r["bucket"],
+                        "stockReturnPct": round(stock_ret, 2),
+                        "kospiReturnPct": round(kospi_ret, 2) if kospi_ret is not None else None,
+                        "excessReturnPct": round(excess, 2) if excess is not None else None,
+                    }
+                    b = r["bucket"] if r["bucket"] in buckets_raw else "<50"
+                    buckets_raw[b].append(rec)
+                    samples.append(rec)
+
+        buckets_out: Dict[str, Dict[str, Any]] = {}
+        for b in ("70+", "50-69", "<50"):
+            recs = buckets_raw[b]
+            if not recs:
+                buckets_out[b] = {
+                    "count": 0, "hitCount": 0, "hitRatePct": None,
+                    "avgReturnPct": None, "avgExcessPct": None,
+                }
+            else:
+                hits = sum(1 for x in recs if x["stockReturnPct"] > 0)
+                avg_ret = sum(x["stockReturnPct"] for x in recs) / len(recs)
+                ex_vals = [x["excessReturnPct"] for x in recs if x["excessReturnPct"] is not None]
+                avg_ex = (sum(ex_vals) / len(ex_vals)) if ex_vals else None
+                buckets_out[b] = {
+                    "count": len(recs),
+                    "hitCount": hits,
+                    "hitRatePct": round(hits / len(recs) * 100.0, 1),
+                    "avgReturnPct": round(avg_ret, 2),
+                    "avgExcessPct": round(avg_ex, 2) if avg_ex is not None else None,
+                }
+        samples.sort(key=lambda x: (x["endDate"], x["score"]), reverse=True)
+        return {"buckets": buckets_out, "samples": samples[:30]}
+
+    evaluation = {
+        "totalRecords": len(all_rows),
+        "tradingDaysRecorded": len(all_dates),
+        "horizons": {
+            "5d": eval_horizon(5),
+            "20d": eval_horizon(20),
+        },
+    }
+    return all_rows, evaluation
+
+
+
+# ---------------------------------------------------------------------------
+# v4 기능: 증권사 리포트 추출 · 3채널 브리핑 요약 · 섹터 영향 · 관망/재진입 조건
+# ---------------------------------------------------------------------------
+ANALYST_KEYWORDS = ["리포트", "목표가", "투자의견", "컨센서스", "증권사", "애널리스트", "목표주가"]
+ANALYST_UP_KW = ["상향", "매수", "유지", "수혜", "강세", "기대", "성장", "호실적", "저평가"]
+ANALYST_DOWN_KW = ["하향", "매도", "중립", "부진", "우려", "둔화", "적자", "축소", "조정"]
+
+THEME_KEYWORDS = [
+    "반도체", "2차전지", "배터리", "양극재", "음극재", "바이오", "임상", "FDA",
+    "AI", "인공지능", "태양광", "신재생", "엔터", "BTS", "가전", "전장", "로봇",
+    "금리", "환율", "유가", "관세", "트럼프", "연준", "FOMC", "실적", "수주",
+    "코스피", "코스닥", "미국증시", "나스닥", "수급", "외국인", "기관", "매집", "눌림", "돌파",
+]
+
+SECTOR_BY_CODE = {
+    "290550": "IT부품/로봇",
+    "121600": "2차전지/소재",
+    "322000": "신재생/태양광",
+    "096530": "바이오/진단",
+    "328130": "의료AI/바이오",
+    "352820": "엔터/콘텐츠",
+    "373220": "2차전지/배터리",
+    "003670": "2차전지/소재",
+    "068270": "바이오/제약",
+    "066570": "가전/전장",
+    "036810": "반도체/장비",
+    "247540": "2차전지/소재",
+}
+
+
+def fetch_analyst_notes(watchlist: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
+    """공개 Google News RSS에서 실제 증권사 리포트/목표가/투자의견 기사만 추출 (가짜 목표가 금지)."""
+    by_code: Dict[str, List[Dict[str, Any]]] = {w["code"]: [] for w in watchlist}
+    headers = {"User-Agent": USER_AGENT}
+    for item in watchlist:
+        code = item["code"]
+        name = item["name"]
+        query = f'"{name}" (목표가 OR 투자의견 OR 리포트 OR 컨센서스 OR 증권사)'
+        url = (
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote(query)
+            + "&hl=ko&gl=KR&ceid=KR:ko"
+        )
+        seen = set()
+        try:
+            resp = requests.get(url, headers=headers, timeout=10)
+            resp.raise_for_status()
+            root = ET.fromstring(resp.content)
+            for node in root.findall("./channel/item")[:8]:
+                title = (node.findtext("title") or "").strip()
+                link = (node.findtext("link") or "").strip()
+                pub_date = (node.findtext("pubDate") or "").strip()
+                source_el = node.find("source")
+                source_name = (source_el.text or "").strip() if source_el is not None else ""
+                if not any(kw in title for kw in ANALYST_KEYWORDS):
+                    continue
+                if not any(w in source_name or w in title for w in PRESS_WHITELIST + ["증권", "리서치", "투자"]):
+                    continue
+                clean_title = re.sub(r"\s*-\s*[^-]+$", "", title).strip()
+                if clean_title in seen:
+                    continue
+                seen.add(clean_title)
+                up_hits = sum(1 for k in ANALYST_UP_KW if k in clean_title)
+                dn_hits = sum(1 for k in ANALYST_DOWN_KW if k in clean_title)
+                direction = "상향/긍정" if up_hits > dn_hits else ("하향/주의" if dn_hits > up_hits else "중립/확인")
+                by_code[code].append({
+                    "title": clean_title,
+                    "source": source_name or "언론/리서치",
+                    "url": link,
+                    "pubDate": pub_date,
+                    "direction": direction,
+                })
+                if len(by_code[code]) >= 3:
+                    break
+        except Exception:
+            pass
+        time.sleep(0.10)
+    return by_code
+
+
+def build_youtube_briefing(
+    videos: List[Dict[str, Any]],
+    watchlist: List[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    """3개 채널별 최근 영상 요약 + 테마 태그 + 매칭된 추적 종목 목록 구조화 (RSS 제목·설명 기준)."""
+    briefing: List[Dict[str, Any]] = []
+    for ch in YOUTUBE_CHANNELS:
+        ch_videos = [v for v in videos if v.get("channelId") == ch["channelId"]][:5]
+        combined_text = " ".join(
+            f"{v.get('title', '')} {v.get('description', '')}" for v in ch_videos
+        )
+        themes = [kw for kw in THEME_KEYWORDS if kw.lower() in combined_text.lower()][:6]
+
+        matched_stocks: List[Dict[str, str]] = []
+        seen_codes = set()
+        for item in watchlist:
+            kws = [item["name"], item["code"]] + list(item.get("keywords", []))
+            if any(k and k.lower() in combined_text.lower() for k in kws):
+                if item["code"] not in seen_codes:
+                    seen_codes.add(item["code"])
+                    matched_stocks.append({"code": item["code"], "name": item["name"]})
+
+        if ch_videos:
+            top_titles = " · ".join(v.get("title", "")[:34] for v in ch_videos[:2])
+            summary = f"최근 {len(ch_videos)}편 수집 (RSS 제목·설명 기준): {top_titles}"
+        else:
+            summary = "최근 영상 RSS 미수신 (확인필요)"
+
+        briefing.append({
+            "channel": ch["name"],
+            "shortName": ch["shortName"],
+            "channelId": ch["channelId"],
+            "videoCount": len(ch_videos),
+            "sourceNote": "RSS 제목·설명 기준 (자막 미제공)",
+            "themes": themes,
+            "matchedStocks": matched_stocks,
+            "summary": summary,
+            "recentVideos": [
+                {
+                    "title": v.get("title", ""),
+                    "url": v.get("url", ""),
+                    "published": (v.get("published", "") or "")[:10],
+                }
+                for v in ch_videos[:3]
+            ],
+        })
+    return briefing
+
+
+def build_sector_briefing(events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """이슈/뉴스/공시를 섹터별로 묶어 호재·악재·중립 영향 요약."""
+    grouped: Dict[str, Dict[str, Any]] = {}
+    for ev in events:
+        code = ev.get("code", "")
+        sec = SECTOR_BY_CODE.get(code, "기타")
+        if sec not in grouped:
+            grouped[sec] = {
+                "sector": sec,
+                "total": 0,
+                "pos": 0,
+                "neg": 0,
+                "neutral": 0,
+                "stocks": set(),
+                "titles": [],
+            }
+        g = grouped[sec]
+        g["total"] += 1
+        imp = ev.get("impact", "중립")
+        if imp == "호재":
+            g["pos"] += 1
+        elif imp == "악재":
+            g["neg"] += 1
+        else:
+            g["neutral"] += 1
+        if ev.get("name"):
+            g["stocks"].add(ev["name"])
+        if len(g["titles"]) < 2:
+            g["titles"].append(ev.get("title", ""))
+
+    out: List[Dict[str, Any]] = []
+    for g in sorted(grouped.values(), key=lambda x: x["total"], reverse=True):
+        if g["pos"] > g["neg"]:
+            bias = "호재 우세"
+            note = f"긍정 재료({g['pos']}건)가 부정({g['neg']}건)보다 많아 수급 유입 시 우호적 흐름 가능"
+        elif g["neg"] > g["pos"]:
+            bias = "악재 경계"
+            note = f"부정/주의 재료({g['neg']}건)가 우세해 추격 매수보다 하단 지지 확인 권장"
+        else:
+            bias = "중립/혼조"
+            note = "재료 방향성이 엇갈리거나 중립적이어서 실제 공시·수급 확인 필요"
+        out.append({
+            "sector": g["sector"],
+            "total": g["total"],
+            "pos": g["pos"],
+            "neg": g["neg"],
+            "neutral": g["neutral"],
+            "bias": bias,
+            "note": note,
+            "stocks": sorted(g["stocks"]),
+            "sampleTitles": g["titles"],
+        })
+    return out
+
+
+def build_watch_and_resistance_analysis(
+    price: int,
+    supply: Dict[str, Any],
+    tech: Dict[str, Any],
+    score: Dict[str, Any],
+) -> Dict[str, Any]:
+    """관망 사유(왜 관망인지), 추후 타점 조건(어떤 자리가 타점인지), 저항/매물대 근거 생성."""
+    bd = score.get("breakdown", {})
+    watch_reasons: List[str] = []
+    future_conditions: List[str] = []
+
+    if tech.get("excluded"):
+        watch_reasons.append(f"제외 경고 발생: {', '.join(tech.get('excludeReasons', []))}")
+        future_conditions.append("경고 사유 해소(거래량 감소·바닥 재다지기·악재 소화) 확인 전까지 관망")
+
+    sup_sc = safe_float(bd.get("supply", {}).get("score"), 0.0)
+    if sup_sc < 18.0:
+        watch_reasons.append(f"수급 점수 부족({sup_sc:.1f}/30점): 최근 20일 외+기 누적/연속성 약함")
+        future_conditions.append("20일 외+기 수급 양전환 및 양수일 10/20일 이상 회복 시 재검토")
+
+    news_sc = safe_float(bd.get("news", {}).get("score"), 0.0)
+    if news_sc < 12.0:
+        watch_reasons.append(f"뉴스·일정 재료 부족({news_sc:.1f}/20점)")
+        future_conditions.append("신규 수주·실적·공시 등 확인 가능한 호재 재료 동반 시")
+
+    yt_sc = safe_float(bd.get("youtube", {}).get("score"), 0.0)
+    if yt_sc < 6.0:
+        watch_reasons.append(f"영상 모멘텀 약함({yt_sc:.1f}/15점): 최근 3채널 직접 언급 미확인")
+
+    ema112 = int(round(safe_float(tech.get("ema112"), 0.0)))
+    ema224 = int(round(safe_float(tech.get("ema224"), 0.0)))
+    ema448 = int(round(safe_float(tech.get("ema448"), 0.0)))
+    box_high = int(round(safe_float(tech.get("boxHigh"), 0.0)))
+    box_low = int(round(safe_float(tech.get("boxLow"), 0.0)))
+
+    if ema112 > 0 and not tech.get("above112"):
+        watch_reasons.append(f"EMA112({ema112:,}원) 하회 구간")
+        future_conditions.append(f"EMA112({ema112:,}원) 돌파 후 눌림 지지 확인 시 타점 전환")
+    if ema224 > 0 and not tech.get("above224"):
+        watch_reasons.append(f"EMA224({ema224:,}원) 하회 구간")
+        future_conditions.append(f"EMA224({ema224:,}원) 안착 및 거래량 동반 양봉 출현 시")
+
+    if not tech.get("referenceBar"):
+        watch_reasons.append("최근 90거래일 내 뚜렷한 기준봉(거래량 200%↑·양봉 3%↑) 미확인")
+        future_conditions.append("거래량 200~300%↑ 기준봉 출현 후 시가 지지 구간에서 분할 접근")
+
+    if not watch_reasons:
+        watch_reasons.append(f"종합 점수 {score.get('total', 0):.1f}점으로 추천 기준(70점) 근접/미달")
+    if not future_conditions:
+        future_conditions.append("70점 이상 진입 및 1·2차 매물대 돌파 전 눌림 지지 확인 시")
+
+    resistance_notes: List[str] = []
+    vp = tech.get("strategy", {}).get("volumeProfileLevels") or []
+    if vp:
+        resistance_notes.append("매물대 저항: " + " / ".join(f"{int(v):,}원" for v in vp))
+    if box_high > 0:
+        resistance_notes.append(f"최근 60일 박스 상단(전고점 저항): {box_high:,}원 (하단 지지 {box_low:,}원)")
+    if ema112 > 0:
+        resistance_notes.append(
+            f"장기이평 저항/지지: EMA112 {ema112:,}원 · EMA224 {ema224:,}원 · EMA448 {ema448:,}원"
+        )
+
+    return {
+        "watchReasons": watch_reasons,
+        "futureTriggerConditions": future_conditions,
+        "resistanceSummary": resistance_notes,
+    }
+
+
 # ---------------------------------------------------------------------------
 # 메인 실행
 # ---------------------------------------------------------------------------
@@ -1337,7 +1944,7 @@ def main() -> int:
     today_ymd = dt.strftime("%Y%m%d")
     market_session = detect_market_session(dt)
 
-    print(f"=== v2 업데이트 시작: {now_str} | 세션: {market_session} ===")
+    print(f"=== v4 업데이트 시작: {now_str} | 세션: {market_session} ===")
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     prev_latest: Dict[str, Any] = read_json(LATEST_DATA_PATH, {})
@@ -1351,6 +1958,13 @@ def main() -> int:
     kis_key = os.environ.get("KIS_APP_KEY", "").strip()
     kis_secret = os.environ.get("KIS_APP_SECRET", "").strip()
     dart_key = os.environ.get("DART_API_KEY", "").strip()
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    ai_cache = read_json(AI_CACHE_PATH, {})
+    if not isinstance(ai_cache, dict):
+        ai_cache = {}
+    score_history = read_json(SCORE_HISTORY_PATH, [])
+    if not isinstance(score_history, list):
+        score_history = []
 
     source_status: Dict[str, Dict[str, Any]] = {
         "kis": {"ok": False, "message": ""},
@@ -1369,12 +1983,26 @@ def main() -> int:
     source_status["youtube"] = {"ok": yt_ok, "message": yt_msg}
     if not yt_ok and prev_latest.get("videos"):
         videos = prev_latest.get("videos", [])
+    youtube_briefing = build_youtube_briefing(videos, WATCHLIST)
+    analyst_notes_by_code = fetch_analyst_notes(WATCHLIST)
 
     dart_events, dart_ok, dart_msg = fetch_dart_disclosures(dart_key, dt)
     source_status["dart"] = {"ok": dart_ok, "message": dart_msg}
 
     all_events = dart_events + news_events
     all_events.sort(key=lambda x: (x.get("date", ""), x.get("name", "")))
+
+    # v3: Gemini AI 재료 정밀 채점 (미설정 시 키워드 기본 폴백)
+    ai_status = enrich_events_with_gemini(all_events, gemini_key, ai_cache, now_str)
+    source_status["ai"] = ai_status
+    print(f"[AI] {ai_status['message']}")
+
+    # v3: 거시지표 카드 (yfinance)
+    macro_data, kospi_close, macro_status = fetch_macro_indicators(now_str)
+    source_status["macro"] = macro_status
+    print(f"[MACRO] {macro_status['message']}")
+
+    sector_briefing = build_sector_briefing(all_events)
     events_by_code: Dict[str, List[Dict[str, Any]]] = {}
     for ev in all_events:
         events_by_code.setdefault(ev["code"], []).append(ev)
@@ -1444,6 +2072,11 @@ def main() -> int:
                         "tech": tech,
                         "score": score,
                         "matchedVideos": matched_videos,
+                        "analystNotes": analyst_notes_by_code.get(code, []),
+                        "analysis": build_watch_and_resistance_analysis(
+                            safe_int(price_info.get("stck_prpr"), prev_s.get("price", 0)),
+                            supply_summary, tech, score
+                        ),
                         "naverChartDay": f"https://ssl.pstatic.net/imgfinance/chart/item/candle/day/{code}.png",
                         "naverChartWeek": f"https://ssl.pstatic.net/imgfinance/chart/item/candle/week/{code}.png",
                         "naverChartMonth": f"https://ssl.pstatic.net/imgfinance/chart/item/candle/month/{code}.png",
@@ -1511,8 +2144,17 @@ def main() -> int:
         "stage1": sum(1 for s in updated_stocks if not s.get("tech", {}).get("excluded") and s.get("tech", {}).get("stage") == "관찰"),
     }
 
+    # v3: 코스피 대비 초과수익 & 점수 구간별 적중률 사후 채점 누적
+    score_history, score_evaluation = update_score_history_and_evaluate(
+        score_history, updated_stocks, kospi_close, today_ymd
+    )
+
     latest_payload = {
-        "schemaVersion": "2.1",
+        "schemaVersion": "4.0",
+        "youtubeBriefing": youtube_briefing,
+        "sectorBriefing": sector_briefing,
+        "macro": macro_data,
+        "scoreEvaluation": score_evaluation,
         "initialized": len(updated_stocks) > 0,
         "updatedAtKST": now_str,
         "tradeDate": today_ymd,
@@ -1534,9 +2176,11 @@ def main() -> int:
     }
 
     write_json_atomic(SUPPLY_HISTORY_PATH, supply_history)
+    write_json_atomic(AI_CACHE_PATH, ai_cache)
+    write_json_atomic(SCORE_HISTORY_PATH, score_history)
     write_json_atomic(LATEST_DATA_PATH, latest_payload)
     print(
-        f"=== v2 완료: 종목 {summary['total']}개 (진입가능 {summary['buyable']} / 관망 {summary['watch']}) | "
+        f"=== v4 완료: 종목 {summary['total']}개 (진입가능 {summary['buyable']} / 관망 {summary['watch']}) | "
         f"일정 {len(all_events)}건 | 영상 {len(videos)}건 | 수급 {overall_supply_status} ==="
     )
     return 0
