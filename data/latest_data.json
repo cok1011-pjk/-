@@ -9,25 +9,26 @@
       "sourceNote": "RSS 제목·설명 기준 (자막 미제공)",
       "themes": [
         "AI",
-        "코스피",
-        "기관"
+        "유가",
+        "트럼프",
+        "수급"
       ],
       "matchedStocks": [],
-      "summary": "최근 5편 수집 (RSS 제목·설명 기준): '연말 까지 횡보' 순환매 눈치 게임 이기는 법은? | 이주연 · 올해 증시가 알려준 투자 교훈...2027년 ETF 6:4 포",
+      "summary": "최근 5편 수집 (RSS 제목·설명 기준): 🎄대외 불확실성은 완화됐지만 여전한 수급 불균형…크리스마스 이 · 코인 자체보다 산업 확장 주목…토큰화·스테이블코인 시대의 투자",
       "recentVideos": [
         {
-          "title": "'연말 까지 횡보' 순환매 눈치 게임 이기는 법은? | 이주연 M인베스트먼트 대표 [더블 체크]",
-          "url": "https://www.youtube.com/watch?v=VrrgiMvwJlk",
+          "title": "🎄대외 불확실성은 완화됐지만 여전한 수급 불균형…크리스마스 이후 국내 증시에서 확인할 변수ㅣ권다영, 민재기, 김태성 [2시 마켓워치]",
+          "url": "https://www.youtube.com/watch?v=AnGCD34-6ik",
           "published": "2026-12-24"
         },
         {
-          "title": "올해 증시가 알려준 투자 교훈...2027년 ETF 6:4 포트폴리오, 그 전략은? | 박현지 NH투자증권 과장 [아침N투자]",
-          "url": "https://www.youtube.com/watch?v=9tMAgaP7pF0",
+          "title": "코인 자체보다 산업 확장 주목…토큰화·스테이블코인 시대의 투자 기준은? | 서동주, 김동환, 정준영 벤처캐피탈리스트 팀장 [크립토 PLUS]",
+          "url": "https://www.youtube.com/watch?v=yj-DlAxOuvI",
           "published": "2026-12-24"
         },
         {
-          "title": "오르면 또 떨어지는 코스피, 그럼에도 상승을 전망하는 이유는? | 박병창 MP파트너스 대표 [마켓 인사이드]",
-          "url": "https://www.youtube.com/watch?v=llc4ZcRzOrA",
+          "title": "[26.12.24 오전 방송 전체보기] PCE 예상 상회·유가 하락 속 뉴욕증시 3대지수 반등...트럼프, 칩법 거부권 시사",
+          "url": "https://www.youtube.com/watch?v=Xg3Gzysp6ZU",
           "published": "2026-12-24"
         }
       ]
@@ -182,7 +183,7 @@
     }
   ],
   "macro": {
-    "updatedAtKST": "2026-12-24 13:39:46 KST",
+    "updatedAtKST": "2026-12-24 14:28:27 KST",
     "items": [
       {
         "symbol": "^GSPC",
@@ -206,7 +207,7 @@
         "symbol": "^SOX",
         "name": "SOX 반도체",
         "unit": "",
-        "price": 9831.26,
+        "price": 9831.27,
         "changePct": 1.75,
         "date": "2026-12-23",
         "ok": true
@@ -224,8 +225,8 @@
         "symbol": "KRW=X",
         "name": "원·달러",
         "unit": "원",
-        "price": 1335.58,
-        "changePct": -0.06,
+        "price": 1335.22,
+        "changePct": -0.08,
         "date": "2026-12-24",
         "ok": true
       },
@@ -233,17 +234,17 @@
         "symbol": "CL=F",
         "name": "WTI 유가",
         "unit": "$",
-        "price": 80.76,
-        "changePct": -4.24,
-        "date": "2026-12-23",
+        "price": 80.81,
+        "changePct": -0.59,
+        "date": "2026-12-24",
         "ok": true
       },
       {
         "symbol": "^KS11",
         "name": "코스피",
         "unit": "",
-        "price": 5257.78,
-        "changePct": 0.66,
+        "price": 5230.89,
+        "changePct": 0.14,
         "date": "2026-12-24",
         "ok": true
       }
@@ -308,7 +309,7 @@
     }
   },
   "initialized": true,
-  "updatedAtKST": "2026-12-24 13:39:46 KST",
+  "updatedAtKST": "2026-12-24 14:28:27 KST",
   "tradeDate": "20261224",
   "marketSession": "장중",
   "supplyStatus": "잠정",
@@ -330,8 +331,8 @@
       "message": "성공 (12/12종목, 후보 12건)"
     },
     "youtube": {
-      "ok": false,
-      "message": "YouTube RSS 3채널 조회 실패"
+      "ok": true,
+      "message": "성공 (1/3채널: 삼프로, 12건)"
     },
     "dart": {
       "ok": false,
@@ -363,41 +364,41 @@
       "code": "121600",
       "name": "나노신소재",
       "market": "KOSDAQ",
-      "price": 79400,
-      "change": 300,
-      "changePct": 0.38,
+      "price": 79500,
+      "change": 400,
+      "changePct": 0.51,
       "open": 79700,
       "high": 82900,
       "low": 78500,
-      "volume": 56685,
-      "tradingValue": 4552667650,
-      "marketCapEok": 9617,
+      "volume": 68614,
+      "tradingValue": 5498468200,
+      "marketCapEok": 9629,
       "sector": "화학",
       "supply": {
         "status": "잠정",
         "isProvisional": true,
         "latestDate": "20261224",
         "daysCount": 20,
-        "foreign20d": -146617,
-        "inst20d": 693699,
-        "indiv20d": -546002,
-        "fi20d": 547082,
+        "foreign20d": -147617,
+        "inst20d": 692699,
+        "indiv20d": -544002,
+        "fi20d": 545082,
         "foreignPosDays": 8,
         "instPosDays": 13,
         "fiPosDays": 14,
         "consecutiveFiBuyDays": 1,
         "today": {
-          "foreign": 6000,
-          "inst": -2000,
-          "indiv": -4000,
-          "fi": 4000,
+          "foreign": 5000,
+          "inst": -3000,
+          "indiv": -2000,
+          "fi": 2000,
           "status": "잠정",
           "isProvisional": true
         },
         "prevDelta": {
-          "foreign": 24263,
-          "inst": -767,
-          "fi": 23496
+          "foreign": 23263,
+          "inst": -1767,
+          "fi": 21496
         },
         "history20d": [
           {
@@ -573,21 +574,21 @@
           },
           {
             "date": "20261224",
-            "foreign": 6000,
-            "inst": -2000,
-            "indiv": -4000,
-            "fi": 4000,
+            "foreign": 5000,
+            "inst": -3000,
+            "indiv": -2000,
+            "fi": 2000,
             "status": "잠정",
             "isProvisional": true
           }
         ]
       },
       "tech": {
-        "ema20": 76396.5,
-        "ema60": 68597.6,
-        "ema112": 64068.8,
-        "ema224": 61446.4,
-        "ema448": 61452.4,
+        "ema20": 76406.1,
+        "ema60": 68600.9,
+        "ema112": 64070.6,
+        "ema224": 61447.3,
+        "ema448": 61452.8,
         "above112": true,
         "above224": true,
         "above448": true,
@@ -619,7 +620,7 @@
         "boxLow": 53400,
         "boxHigh": 86300,
         "boxSpanPct": 61.6,
-        "chg5d": -3.99,
+        "chg5d": -3.87,
         "stage": "타점",
         "stageLevel": 3,
         "stageReason": "EMA112·224 상단 안착 + 매집/수급 동반 (오돌이 돌파·눌림 구간)",
@@ -629,10 +630,10 @@
         "excludeReasons": [],
         "candlesCount": 508,
         "strategy": {
-          "buyPrice": 77800,
+          "buyPrice": 77900,
           "buyBasis": "현재가 대비 -2% 눌림 분할",
-          "buy1": 77800,
-          "buy2": 73900,
+          "buy1": 77900,
+          "buy2": 74000,
           "stopPrice": 65700,
           "stopBasis": "기준봉(11/04) 시가 이탈 (시가 65,700원 / 저가 62,000원 참고)",
           "stopSource": "reference_bar",
@@ -663,8 +664,8 @@
       "score": {
         "total": 68.6,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 80.7,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 68.6,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 68.6점으로 추천 기준(70점) 미달",
@@ -674,7 +675,7 @@
             "score": 25.6,
             "max": 30,
             "available": true,
-            "note": "20일 외+기 +547,082주 / 양수일 14/20일 / 연속 1일 (잠정)"
+            "note": "20일 외+기 +545,082주 / 양수일 14/20일 / 연속 1일 (잠정)"
           },
           "news": {
             "score": 14.0,
@@ -685,8 +686,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 29.0,
@@ -726,12 +727,12 @@
       "midLongTerm": {
         "status": "중장기 타점 추천",
         "bowlStage": "밥그릇 3번(돌파·안착 초기)",
-        "entryRange": "76,200원 ~ 80,200원",
+        "entryRange": "76,300원 ~ 80,300원",
         "stopPrice": 65700,
         "stopBasis": "기준봉(11/04) 시가 이탈",
-        "target1": 93700,
-        "target2": 114300,
-        "rationale": "장기이평(EMA112·224) 위 안착과 20일 외+기 누적 순매수(+547,082주, 14/20일 양수), 300%↑ 매집봉 1회가 동반된 세력 중장기 전환 구간입니다.",
+        "target1": 93800,
+        "target2": 114400,
+        "rationale": "장기이평(EMA112·224) 위 안착과 20일 외+기 누적 순매수(+545,082주, 14/20일 양수), 300%↑ 매집봉 1회가 동반된 세력 중장기 전환 구간입니다.",
         "accumCount": 1,
         "gongguri": false,
         "supplyStrong": true
@@ -746,13 +747,13 @@
         "resistanceSummary": [
           "매물대 저항: 84,100원",
           "최근 60일 박스 상단(전고점 저항): 86,300원 (하단 지지 53,400원)",
-          "장기이평 저항/지지: EMA112 64,069원 · EMA224 61,446원 · EMA448 61,452원"
+          "장기이평 저항/지지: EMA112 64,071원 · EMA224 61,447원 · EMA448 61,453원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/121600.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/121600.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/121600.png",
-      "updatedAtKST": "2026-12-24 13:39:46 KST"
+      "updatedAtKST": "2026-12-24 14:28:27 KST"
     },
     {
       "code": "068270",
@@ -763,9 +764,9 @@
       "changePct": -1.16,
       "open": 216000,
       "high": 216500,
-      "low": 212000,
-      "volume": 153065,
-      "tradingValue": 32709116250,
+      "low": 211500,
+      "volume": 187170,
+      "tradingValue": 39964537500,
       "marketCapEok": 495596,
       "sector": "제약",
       "supply": {
@@ -773,26 +774,26 @@
         "isProvisional": true,
         "latestDate": "20261224",
         "daysCount": 20,
-        "foreign20d": 1385173,
-        "inst20d": -767808,
-        "indiv20d": -619703,
-        "fi20d": 617365,
+        "foreign20d": 1383173,
+        "inst20d": -776808,
+        "indiv20d": -608703,
+        "fi20d": 606365,
         "foreignPosDays": 18,
         "instPosDays": 6,
         "fiPosDays": 14,
         "consecutiveFiBuyDays": 0,
         "today": {
-          "foreign": 0,
-          "inst": -17000,
-          "indiv": 17000,
-          "fi": -17000,
+          "foreign": -2000,
+          "inst": -26000,
+          "indiv": 28000,
+          "fi": -28000,
           "status": "잠정",
           "isProvisional": true
         },
         "prevDelta": {
-          "foreign": -67585,
-          "inst": -37208,
-          "fi": -104793
+          "foreign": -69585,
+          "inst": -46208,
+          "fi": -115793
         },
         "history20d": [
           {
@@ -968,21 +969,21 @@
           },
           {
             "date": "20261224",
-            "foreign": 0,
-            "inst": -17000,
-            "indiv": 17000,
-            "fi": -17000,
+            "foreign": -2000,
+            "inst": -26000,
+            "indiv": 28000,
+            "fi": -28000,
             "status": "잠정",
             "isProvisional": true
           }
         ]
       },
       "tech": {
-        "ema20": 214560.2,
-        "ema60": 206630.4,
-        "ema112": 199676.0,
-        "ema224": 192305.7,
-        "ema448": 183292.0,
+        "ema20": 214607.9,
+        "ema60": 206646.8,
+        "ema112": 199684.8,
+        "ema224": 192310.2,
+        "ema448": 183294.3,
         "above112": true,
         "above224": true,
         "above448": true,
@@ -1014,7 +1015,7 @@
         "boxLow": 173700,
         "boxHigh": 227500,
         "boxSpanPct": 31.0,
-        "chg5d": -0.23,
+        "chg5d": 0.0,
         "stage": "타점",
         "stageLevel": 3,
         "stageReason": "EMA112·224 상단 안착 + 매집/수급 동반 (오돌이 돌파·눌림 구간)",
@@ -1058,8 +1059,8 @@
       "score": {
         "total": 66.4,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 78.1,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 66.4,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 66.4점으로 추천 기준(70점) 미달",
@@ -1069,7 +1070,7 @@
             "score": 20.4,
             "max": 30,
             "available": true,
-            "note": "20일 외+기 +617,365주 / 양수일 14/20일 / 연속 0일 (잠정)"
+            "note": "20일 외+기 +606,365주 / 양수일 14/20일 / 연속 0일 (잠정)"
           },
           "news": {
             "score": 11.0,
@@ -1080,8 +1081,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 35,
@@ -1134,7 +1135,7 @@
         "stopBasis": "기준봉(11/05) 시가 이탈",
         "target1": 252000,
         "target2": 307500,
-        "rationale": "장기이평(EMA112·224) 위 안착과 20일 외+기 누적 순매수(+617,365주, 14/20일 양수), 300%↑ 매집봉 1회가 동반된 세력 중장기 전환 구간입니다.",
+        "rationale": "장기이평(EMA112·224) 위 안착과 20일 외+기 누적 순매수(+606,365주, 14/20일 양수), 300%↑ 매집봉 1회가 동반된 세력 중장기 전환 구간입니다.",
         "accumCount": 1,
         "gongguri": true,
         "supplyStrong": true
@@ -1150,53 +1151,53 @@
         "resistanceSummary": [
           "매물대 저항: 220,000원",
           "최근 60일 박스 상단(전고점 저항): 227,500원 (하단 지지 173,700원)",
-          "장기이평 저항/지지: EMA112 199,676원 · EMA224 192,306원 · EMA448 183,292원"
+          "장기이평 저항/지지: EMA112 199,685원 · EMA224 192,310원 · EMA448 183,294원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/068270.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/068270.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/068270.png",
-      "updatedAtKST": "2026-12-24 13:39:46 KST"
+      "updatedAtKST": "2026-12-24 14:28:27 KST"
     },
     {
       "code": "290550",
       "name": "디케이티",
       "market": "KOSDAQ",
-      "price": 29400,
-      "change": 2300,
-      "changePct": 8.49,
+      "price": 29950,
+      "change": 2850,
+      "changePct": 10.52,
       "open": 28250,
-      "high": 29650,
+      "high": 30100,
       "low": 26950,
-      "volume": 617429,
-      "tradingValue": 17794585275,
-      "marketCapEok": 5880,
+      "volume": 713378,
+      "tradingValue": 20644857550,
+      "marketCapEok": 5990,
       "sector": "전기·전자",
       "supply": {
         "status": "잠정",
         "isProvisional": true,
         "latestDate": "20261224",
         "daysCount": 20,
-        "foreign20d": 1062600,
-        "inst20d": -914003,
-        "indiv20d": -170906,
-        "fi20d": 148597,
+        "foreign20d": 1056600,
+        "inst20d": -911003,
+        "indiv20d": -167906,
+        "fi20d": 145597,
         "foreignPosDays": 13,
         "instPosDays": 4,
         "fiPosDays": 11,
         "consecutiveFiBuyDays": 0,
         "today": {
-          "foreign": -35000,
-          "inst": 21000,
-          "indiv": 14000,
-          "fi": -14000,
+          "foreign": -41000,
+          "inst": 24000,
+          "indiv": 17000,
+          "fi": -17000,
           "status": "잠정",
           "isProvisional": true
         },
         "prevDelta": {
-          "foreign": -183921,
-          "inst": 162442,
-          "fi": -21479
+          "foreign": -189921,
+          "inst": 165442,
+          "fi": -24479
         },
         "history20d": [
           {
@@ -1372,21 +1373,21 @@
           },
           {
             "date": "20261224",
-            "foreign": -35000,
-            "inst": 21000,
-            "indiv": 14000,
-            "fi": -14000,
+            "foreign": -41000,
+            "inst": 24000,
+            "indiv": 17000,
+            "fi": -17000,
             "status": "잠정",
             "isProvisional": true
           }
         ]
       },
       "tech": {
-        "ema20": 29664.0,
-        "ema60": 27348.4,
-        "ema112": 24861.0,
-        "ema224": 21279.4,
-        "ema448": 17021.9,
+        "ema20": 29716.4,
+        "ema60": 27366.4,
+        "ema112": 24870.8,
+        "ema224": 21284.3,
+        "ema448": 17024.3,
         "above112": true,
         "above224": true,
         "above448": true,
@@ -1418,7 +1419,7 @@
         "boxLow": 17920,
         "boxHigh": 38250,
         "boxSpanPct": 113.4,
-        "chg5d": -0.51,
+        "chg5d": 1.35,
         "stage": "타점",
         "stageLevel": 3,
         "stageReason": "EMA112·224 상단 안착 + 매집/수급 동반 (오돌이 돌파·눌림 구간)",
@@ -1428,10 +1429,10 @@
         "excludeReasons": [],
         "candlesCount": 508,
         "strategy": {
-          "buyPrice": 28800,
+          "buyPrice": 29350,
           "buyBasis": "현재가 대비 -2% 눌림 분할",
-          "buy1": 28800,
-          "buy2": 27350,
+          "buy1": 29350,
+          "buy2": 27900,
           "stopPrice": 28800,
           "stopBasis": "기준봉(11/23) 시가 이탈 (시가 28,800원 / 저가 28,800원 참고)",
           "stopSource": "reference_bar",
@@ -1464,8 +1465,8 @@
       "score": {
         "total": 58.6,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 68.9,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 58.6,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 58.6점으로 추천 기준(70점) 미달",
@@ -1475,7 +1476,7 @@
             "score": 18.6,
             "max": 30,
             "available": true,
-            "note": "20일 외+기 +148,597주 / 양수일 11/20일 / 연속 0일 (잠정)"
+            "note": "20일 외+기 +145,597주 / 양수일 11/20일 / 연속 0일 (잠정)"
           },
           "news": {
             "score": 11.0,
@@ -1486,8 +1487,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 29.0,
@@ -1511,12 +1512,12 @@
       "midLongTerm": {
         "status": "중장기 타점 추천",
         "bowlStage": "밥그릇 3번(돌파·안착 초기)",
-        "entryRange": "28,200원 ~ 29,700원",
+        "entryRange": "28,750원 ~ 30,250원",
         "stopPrice": 28800,
         "stopBasis": "기준봉(11/23) 시가 이탈",
         "target1": 38250,
         "target2": 46650,
-        "rationale": "장기이평(EMA112·224) 위 안착과 20일 외+기 누적 순매수(+148,597주, 11/20일 양수), 300%↑ 매집봉 1회가 동반된 세력 중장기 전환 구간입니다.",
+        "rationale": "장기이평(EMA112·224) 위 안착과 20일 외+기 누적 순매수(+145,597주, 11/20일 양수), 300%↑ 매집봉 1회가 동반된 세력 중장기 전환 구간입니다.",
         "accumCount": 1,
         "gongguri": false,
         "supplyStrong": true
@@ -1532,53 +1533,53 @@
         "resistanceSummary": [
           "매물대 저항: 31,100원 / 33,150원 / 35,200원",
           "최근 60일 박스 상단(전고점 저항): 38,250원 (하단 지지 17,920원)",
-          "장기이평 저항/지지: EMA112 24,861원 · EMA224 21,279원 · EMA448 17,022원"
+          "장기이평 저항/지지: EMA112 24,871원 · EMA224 21,284원 · EMA448 17,024원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/290550.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/290550.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/290550.png",
-      "updatedAtKST": "2026-12-24 13:39:46 KST"
+      "updatedAtKST": "2026-12-24 14:28:27 KST"
     },
     {
       "code": "066570",
       "name": "LG전자",
       "market": "KOSPI",
-      "price": 177700,
-      "change": 9200,
-      "changePct": 5.46,
+      "price": 178800,
+      "change": 10300,
+      "changePct": 6.11,
       "open": 171500,
       "high": 179900,
       "low": 170200,
-      "volume": 802095,
-      "tradingValue": 141964577050,
-      "marketCapEok": 288400,
+      "volume": 873654,
+      "tradingValue": 154720296350,
+      "marketCapEok": 290185,
       "sector": "전기·전자",
       "supply": {
         "status": "잠정",
         "isProvisional": true,
         "latestDate": "20261224",
         "daysCount": 20,
-        "foreign20d": -54653,
-        "inst20d": 906297,
-        "indiv20d": -841586,
-        "fi20d": 851644,
+        "foreign20d": -57653,
+        "inst20d": 942297,
+        "indiv20d": -874586,
+        "fi20d": 884644,
         "foreignPosDays": 6,
         "instPosDays": 15,
         "fiPosDays": 12,
         "consecutiveFiBuyDays": 6,
         "today": {
-          "foreign": 41000,
-          "inst": 138000,
-          "indiv": -179000,
-          "fi": 179000,
+          "foreign": 38000,
+          "inst": 174000,
+          "indiv": -212000,
+          "fi": 212000,
           "status": "잠정",
           "isProvisional": true
         },
         "prevDelta": {
-          "foreign": 78004,
-          "inst": 75746,
-          "fi": 153750
+          "foreign": 75004,
+          "inst": 111746,
+          "fi": 186750
         },
         "history20d": [
           {
@@ -1754,21 +1755,21 @@
           },
           {
             "date": "20261224",
-            "foreign": 41000,
-            "inst": 138000,
-            "indiv": -179000,
-            "fi": 179000,
+            "foreign": 38000,
+            "inst": 174000,
+            "indiv": -212000,
+            "fi": 212000,
             "status": "잠정",
             "isProvisional": true
           }
         ]
       },
       "tech": {
-        "ema20": 157757.0,
-        "ema60": 160492.8,
-        "ema112": 166179.5,
-        "ema224": 159202.9,
-        "ema448": 139270.4,
+        "ema20": 157861.7,
+        "ema60": 160528.9,
+        "ema112": 166198.9,
+        "ema224": 159212.7,
+        "ema448": 139275.3,
         "above112": true,
         "above224": true,
         "above448": true,
@@ -1795,7 +1796,7 @@
         "boxLow": 120800,
         "boxHigh": 238000,
         "boxSpanPct": 97.0,
-        "chg5d": 10.03,
+        "chg5d": 10.71,
         "stage": "타점",
         "stageLevel": 3,
         "stageReason": "EMA112·224 상단 안착 + 매집/수급 동반 (오돌이 돌파·눌림 구간)",
@@ -1841,8 +1842,8 @@
       "score": {
         "total": 58.2,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 68.5,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 58.2,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 58.2점으로 추천 기준(70점) 미달",
@@ -1852,7 +1853,7 @@
             "score": 27.2,
             "max": 30,
             "available": true,
-            "note": "20일 외+기 +851,644주 / 양수일 12/20일 / 연속 6일 (잠정)"
+            "note": "20일 외+기 +884,644주 / 양수일 12/20일 / 연속 6일 (잠정)"
           },
           "news": {
             "score": 11.0,
@@ -1863,8 +1864,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 20.0,
@@ -1875,11 +1876,52 @@
         }
       },
       "matchedVideos": [],
-      "analystNotes": [],
+      "analystNotes": [
+        {
+          "title": "[리포트 브리핑]LG전자, '연말연초, LG전자의 시간' 목표가 195,000원 - SK증권",
+          "source": "뉴스핌",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5SUGhXZUJaR1F4ajk2QlNnLUJCMVpoN21SY19nLW5SeEdxeGZMNmxnNFFyMXRlak9XVEVmUTdQdVZieW45U0xYUzVWVUZuQ3NzbTZOU0xQaGtNTFpv?oc=5",
+          "pubDate": "Wed, 02 Dec 2026 08:00:00 GMT",
+          "direction": "중립/확인",
+          "origin": "google_news_rss"
+        },
+        {
+          "title": "iM證 \"LG전자, 데이터센터 냉각 가치 부각…목표가 25만원 유지\"",
+          "source": "이투데이",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE81V1JxdTVmNUwzSVgzSWFIVzRhcHpfVXQxeldLRDhPdm90S2dOU25KYXdOYTM3S2ZsTjhKbUlsTDVLalp5ZjJQY2JvQ05hZ3VaZl9qdw?oc=5",
+          "pubDate": "Sun, 13 Dec 2026 23:04:00 GMT",
+          "direction": "상향/긍정",
+          "origin": "google_news_rss"
+        },
+        {
+          "title": "“냉각 솔루션 가치 최대 6조”…LG전자 주가 3% ‘쑥’ [줍줍 리포트]",
+          "source": "서울경제",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1RWHZ0Wmc5b281dFp5d1pCMEJVQjhDeWFXel9rSUVWLXlJNS1NeVVnNENtNlg4STVtYU1kVFFuRFhNWFRLeWpDblplM25JelJrNVHSAVNBVV95cUxPcmNaQk14ZnV2MkpGNEt3RUJkYmREd0xDQm95OUdKTG1nTGtaUm1tU0tVc1pzX3RqclJsdWhQYWY4blB4cmxkVS04RFRzYW1yTHhTMA?oc=5",
+          "pubDate": "Mon, 14 Dec 2026 08:00:00 GMT",
+          "direction": "중립/확인",
+          "origin": "google_news_rss"
+        },
+        {
+          "title": "[리포트 브리핑]LG전자, '경쟁사가 제시한 AI DC 냉각솔루션의 가격표' 목표가 250,000원 - iM증권",
+          "source": "뉴스핌",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBhWFhXUnBoc1FoQ2hWbGRaU2FPVEJVZFNJSmsyWXZoSVRsRXJBLU5ieEx1Y2t4YUN2Wlp5WmxDZVJZbG04WTZVeS1PejN1U2czVE5yUEQ1U0hpQVBI?oc=5",
+          "pubDate": "Mon, 14 Dec 2026 08:00:00 GMT",
+          "direction": "중립/확인",
+          "origin": "google_news_rss"
+        },
+        {
+          "title": "[모닝 리포트] iM證 \"삼성전자 빅딜에 LG전자 냉각사업 재평가…최대 6조원 가치\"",
+          "source": "뉴스핌",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9hSjZYdU1uMmY0MzNGS2lrdXIyandWTXhYSkdiMlNaNmZEWEJ0a1VnOHlxVnM5bEZBX2U1TXdqNXF5c0NVOXRMRDVMZnNIeG5Na1RqSi1oV0lDU0ZP?oc=5",
+          "pubDate": "Sun, 13 Dec 2026 23:32:00 GMT",
+          "direction": "중립/확인",
+          "origin": "google_news_rss"
+        }
+      ],
       "midLongTerm": {
         "status": "관망",
         "bowlStage": "1번 하락/초기 횡보",
-        "entryRange": "166,200원 ~ 179,500원",
+        "entryRange": "166,200원 ~ 180,600원",
         "stopPrice": 149700,
         "stopBasis": "기준봉(11/30) 시가 이탈",
         "target1": 238000,
@@ -1900,53 +1942,53 @@
         "resistanceSummary": [
           "매물대 저항: 184,300원 / 194,000원 / 204,000원",
           "최근 60일 박스 상단(전고점 저항): 238,000원 (하단 지지 120,800원)",
-          "장기이평 저항/지지: EMA112 166,180원 · EMA224 159,203원 · EMA448 139,270원"
+          "장기이평 저항/지지: EMA112 166,199원 · EMA224 159,213원 · EMA448 139,275원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/066570.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/066570.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/066570.png",
-      "updatedAtKST": "2026-12-24 13:39:46 KST"
+      "updatedAtKST": "2026-12-24 14:28:27 KST"
     },
     {
       "code": "036810",
       "name": "에프에스티",
       "market": "KOSDAQ",
-      "price": 28900,
-      "change": -500,
-      "changePct": -1.7,
+      "price": 29550,
+      "change": 150,
+      "changePct": 0.51,
       "open": 29900,
       "high": 30100,
       "low": 28750,
-      "volume": 33890,
-      "tradingValue": 988824875,
-      "marketCapEok": 6257,
+      "volume": 41851,
+      "tradingValue": 1220934700,
+      "marketCapEok": 6398,
       "sector": "전기·전자",
       "supply": {
         "status": "잠정",
         "isProvisional": true,
         "latestDate": "20261224",
         "daysCount": 20,
-        "foreign20d": 34547,
+        "foreign20d": 35547,
         "inst20d": 225383,
-        "indiv20d": -250040,
-        "fi20d": 259930,
+        "indiv20d": -251040,
+        "fi20d": 260930,
         "foreignPosDays": 10,
         "instPosDays": 12,
         "fiPosDays": 15,
         "consecutiveFiBuyDays": 2,
         "today": {
-          "foreign": 1000,
+          "foreign": 2000,
           "inst": 0,
-          "indiv": -1000,
-          "fi": 1000,
+          "indiv": -2000,
+          "fi": 2000,
           "status": "잠정",
           "isProvisional": true
         },
         "prevDelta": {
-          "foreign": -38940,
+          "foreign": -37940,
           "inst": 36974,
-          "fi": -1966
+          "fi": -966
         },
         "history20d": [
           {
@@ -2122,21 +2164,21 @@
           },
           {
             "date": "20261224",
-            "foreign": 1000,
+            "foreign": 2000,
             "inst": 0,
-            "indiv": -1000,
-            "fi": 1000,
+            "indiv": -2000,
+            "fi": 2000,
             "status": "잠정",
             "isProvisional": true
           }
         ]
       },
       "tech": {
-        "ema20": 27165.5,
-        "ema60": 26252.2,
-        "ema112": 26878.7,
-        "ema224": 28009.6,
-        "ema448": 27133.3,
+        "ema20": 27227.4,
+        "ema60": 26273.5,
+        "ema112": 26890.2,
+        "ema224": 28015.4,
+        "ema448": 27136.2,
         "above112": true,
         "above224": true,
         "above448": true,
@@ -2163,7 +2205,7 @@
         "boxLow": 18400,
         "boxHigh": 36650,
         "boxSpanPct": 99.2,
-        "chg5d": 2.12,
+        "chg5d": 4.42,
         "stage": "타점",
         "stageLevel": 3,
         "stageReason": "EMA112·224 상단 안착 + 매집/수급 동반 (오돌이 돌파·눌림 구간)",
@@ -2193,14 +2235,14 @@
             "label": "200%↑ 거래량 급증 기준봉",
             "isStrong300": false
           },
-          "target1": 30350,
+          "target1": 32150,
           "target1Basis": "1차 매물대/박스 상단",
           "target2": 33950,
           "target2Basis": "2차 매물대/장기이평(EMA448)",
           "target3": 35750,
           "target3Basis": "3차 매물대/전고점 돌파",
           "volumeProfileLevels": [
-            30350,
+            32150,
             33950,
             35750
           ]
@@ -2209,8 +2251,8 @@
       "score": {
         "total": 53.4,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 62.8,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 53.4,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 53.4점으로 추천 기준(70점) 미달",
@@ -2220,7 +2262,7 @@
             "score": 27.4,
             "max": 30,
             "available": true,
-            "note": "20일 외+기 +259,930주 / 양수일 15/20일 / 연속 2일 (잠정)"
+            "note": "20일 외+기 +260,930주 / 양수일 15/20일 / 연속 2일 (잠정)"
           },
           "news": {
             "score": 6.0,
@@ -2231,8 +2273,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 20.0,
@@ -2264,7 +2306,7 @@
       "midLongTerm": {
         "status": "관망",
         "bowlStage": "1번 하락/초기 횡보",
-        "entryRange": "26,900원 ~ 29,200원",
+        "entryRange": "26,900원 ~ 29,850원",
         "stopPrice": 31300,
         "stopBasis": "기준봉(10/01) 시가 이탈",
         "target1": 36650,
@@ -2283,55 +2325,55 @@
           "신규 수주·실적·공시 등 확인 가능한 호재 재료 동반 시"
         ],
         "resistanceSummary": [
-          "매물대 저항: 30,350원 / 33,950원 / 35,750원",
+          "매물대 저항: 32,150원 / 33,950원 / 35,750원",
           "최근 60일 박스 상단(전고점 저항): 36,650원 (하단 지지 18,400원)",
-          "장기이평 저항/지지: EMA112 26,879원 · EMA224 28,010원 · EMA448 27,133원"
+          "장기이평 저항/지지: EMA112 26,890원 · EMA224 28,015원 · EMA448 27,136원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/036810.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/036810.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/036810.png",
-      "updatedAtKST": "2026-12-24 13:39:46 KST"
+      "updatedAtKST": "2026-12-24 14:28:27 KST"
     },
     {
       "code": "352820",
       "name": "하이브",
       "market": "KOSPI",
-      "price": 177600,
-      "change": 200,
-      "changePct": 0.11,
+      "price": 177200,
+      "change": -200,
+      "changePct": -0.11,
       "open": 177400,
       "high": 181500,
       "low": 176500,
-      "volume": 68927,
-      "tradingValue": 12342483400,
-      "marketCapEok": 76558,
+      "volume": 75067,
+      "tradingValue": 13429875250,
+      "marketCapEok": 76385,
       "sector": "오락·문화",
       "supply": {
         "status": "잠정",
         "isProvisional": true,
         "latestDate": "20261224",
         "daysCount": 20,
-        "foreign20d": -124614,
-        "inst20d": 181935,
-        "indiv20d": -58007,
-        "fi20d": 57321,
+        "foreign20d": -121614,
+        "inst20d": 180935,
+        "indiv20d": -60007,
+        "fi20d": 59321,
         "foreignPosDays": 8,
         "instPosDays": 11,
         "fiPosDays": 10,
         "consecutiveFiBuyDays": 3,
         "today": {
-          "foreign": 22000,
-          "inst": -2000,
-          "indiv": -20000,
-          "fi": 20000,
+          "foreign": 25000,
+          "inst": -3000,
+          "indiv": -22000,
+          "fi": 22000,
           "status": "잠정",
           "isProvisional": true
         },
         "prevDelta": {
-          "foreign": 18872,
-          "inst": -16984,
-          "fi": 1888
+          "foreign": 21872,
+          "inst": -17984,
+          "fi": 3888
         },
         "history20d": [
           {
@@ -2507,21 +2549,21 @@
           },
           {
             "date": "20261224",
-            "foreign": 22000,
-            "inst": -2000,
-            "indiv": -20000,
-            "fi": 20000,
+            "foreign": 25000,
+            "inst": -3000,
+            "indiv": -22000,
+            "fi": 22000,
             "status": "잠정",
             "isProvisional": true
           }
         ]
       },
       "tech": {
-        "ema20": 176131.5,
-        "ema60": 174163.8,
-        "ema112": 183699.9,
-        "ema224": 209001.2,
-        "ema448": 229285.9,
+        "ema20": 176093.4,
+        "ema60": 174150.7,
+        "ema112": 183692.9,
+        "ema224": 208997.6,
+        "ema448": 229284.1,
         "above112": false,
         "above224": false,
         "above448": false,
@@ -2553,7 +2595,7 @@
         "boxLow": 136500,
         "boxHigh": 196000,
         "boxSpanPct": 43.6,
-        "chg5d": 3.2,
+        "chg5d": 2.96,
         "stage": "대기",
         "stageLevel": 2,
         "stageReason": "매집봉 이후 공구리/장기이평(112·224) 수렴 대기 구간",
@@ -2563,10 +2605,10 @@
         "excludeReasons": [],
         "candlesCount": 508,
         "strategy": {
-          "buyPrice": 174000,
+          "buyPrice": 173700,
           "buyBasis": "현재가 대비 -2% 눌림 분할",
-          "buy1": 174000,
-          "buy2": 165300,
+          "buy1": 173700,
+          "buy2": 165000,
           "stopPrice": 176000,
           "stopBasis": "기준봉(11/19) 시가 이탈 (시가 176,000원 / 저가 165,700원 참고)",
           "stopSource": "reference_bar",
@@ -2599,8 +2641,8 @@
       "score": {
         "total": 51.6,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 60.7,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 51.6,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 51.6점으로 추천 기준(70점) 미달",
@@ -2610,7 +2652,7 @@
             "score": 25.6,
             "max": 30,
             "available": true,
-            "note": "20일 외+기 +57,321주 / 양수일 10/20일 / 연속 3일 (잠정)"
+            "note": "20일 외+기 +59,321주 / 양수일 10/20일 / 연속 3일 (잠정)"
           },
           "news": {
             "score": 11.0,
@@ -2621,8 +2663,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 15.0,
@@ -2634,14 +2676,6 @@
       },
       "matchedVideos": [],
       "analystNotes": [
-        {
-          "title": "[리포트 브리핑]하이브, 'BTS 다음을 기대할 수 있는 2027년' 목표가 270,000원 - 상상인증권",
-          "source": "뉴스핌",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9fZkV0QWRnT2NTLXFMc2YxTURNQ2tVSFliZzBlcWhwVlk3dDNhOF9Ib0VZVDZRdlhnd0c5UWJmQ0c5VjBOTi0xUGUxdmJ6ZG55OGRoRUhnNlB4c1B2?oc=5",
-          "pubDate": "Wed, 02 Dec 2026 08:00:00 GMT",
-          "direction": "상향/긍정",
-          "origin": "google_news_rss"
-        },
         {
           "title": "[리포트 브리핑]하이브, '성장의 반경을 넓히다' 목표가 250,000원 - 삼성증권",
           "source": "뉴스핌",
@@ -2657,12 +2691,20 @@
           "pubDate": "Tue, 01 Dec 2026 08:00:00 GMT",
           "direction": "상향/긍정",
           "origin": "google_news_rss"
+        },
+        {
+          "title": "[리포트 브리핑]하이브, 'BTS 다음을 기대할 수 있는 2027년' 목표가 270,000원 - 상상인증권",
+          "source": "뉴스핌",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9fZkV0QWRnT2NTLXFMc2YxTURNQ2tVSFliZzBlcWhwVlk3dDNhOF9Ib0VZVDZRdlhnd0c5UWJmQ0c5VjBOTi0xUGUxdmJ6ZG55OGRoRUhnNlB4c1B2?oc=5",
+          "pubDate": "Wed, 02 Dec 2026 08:00:00 GMT",
+          "direction": "상향/긍정",
+          "origin": "google_news_rss"
         }
       ],
       "midLongTerm": {
         "status": "바닥 매집 관찰",
         "bowlStage": "밥그릇 2번(바닥 매집·공구리)",
-        "entryRange": "170,500원 ~ 179,400원",
+        "entryRange": "170,100원 ~ 179,000원",
         "stopPrice": 176000,
         "stopBasis": "기준봉(11/19) 시가 이탈",
         "target1": 225500,
@@ -2676,64 +2718,64 @@
         "watchReasons": [
           "뉴스·일정 재료 부족(11.0/20점)",
           "영상 모멘텀 약함(0.0/15점): 최근 3채널 직접 언급 미확인",
-          "EMA112(183,700원) 하회 구간",
-          "EMA224(209,001원) 하회 구간"
+          "EMA112(183,693원) 하회 구간",
+          "EMA224(208,998원) 하회 구간"
         ],
         "futureTriggerConditions": [
           "신규 수주·실적·공시 등 확인 가능한 호재 재료 동반 시",
-          "EMA112(183,700원) 돌파 후 눌림 지지 확인 시 타점 전환",
-          "EMA224(209,001원) 안착 및 거래량 동반 양봉 출현 시"
+          "EMA112(183,693원) 돌파 후 눌림 지지 확인 시 타점 전환",
+          "EMA224(208,998원) 안착 및 거래량 동반 양봉 출현 시"
         ],
         "resistanceSummary": [
           "매물대 저항: 183,700원 / 209,500원 / 226,500원",
           "최근 60일 박스 상단(전고점 저항): 196,000원 (하단 지지 136,500원)",
-          "장기이평 저항/지지: EMA112 183,700원 · EMA224 209,001원 · EMA448 229,286원"
+          "장기이평 저항/지지: EMA112 183,693원 · EMA224 208,998원 · EMA448 229,284원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/352820.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/352820.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/352820.png",
-      "updatedAtKST": "2026-12-24 13:39:46 KST"
+      "updatedAtKST": "2026-12-24 14:28:27 KST"
     },
     {
       "code": "373220",
       "name": "LG에너지솔루션",
       "market": "KOSPI",
-      "price": 339000,
-      "change": -10500,
-      "changePct": -3.0,
+      "price": 339500,
+      "change": -10000,
+      "changePct": -2.86,
       "open": 350500,
       "high": 351500,
-      "low": 339000,
-      "volume": 93730,
-      "tradingValue": 32228263250,
-      "marketCapEok": 793260,
+      "low": 336500,
+      "volume": 127966,
+      "tradingValue": 43811943750,
+      "marketCapEok": 794430,
       "sector": "전기·전자",
       "supply": {
         "status": "잠정",
         "isProvisional": true,
         "latestDate": "20261224",
         "daysCount": 20,
-        "foreign20d": -81736,
-        "inst20d": 407291,
-        "indiv20d": -308132,
-        "fi20d": 325555,
+        "foreign20d": -89736,
+        "inst20d": 416291,
+        "indiv20d": -309132,
+        "fi20d": 326555,
         "foreignPosDays": 9,
-        "instPosDays": 14,
+        "instPosDays": 15,
         "fiPosDays": 15,
         "consecutiveFiBuyDays": 9,
         "today": {
-          "foreign": 17000,
-          "inst": -2000,
-          "indiv": -15000,
-          "fi": 15000,
+          "foreign": 9000,
+          "inst": 7000,
+          "indiv": -16000,
+          "fi": 16000,
           "status": "잠정",
           "isProvisional": true
         },
         "prevDelta": {
-          "foreign": 18365,
-          "inst": -17381,
-          "fi": 984
+          "foreign": 10365,
+          "inst": -8381,
+          "fi": 1984
         },
         "history20d": [
           {
@@ -2909,21 +2951,21 @@
           },
           {
             "date": "20261224",
-            "foreign": 17000,
-            "inst": -2000,
-            "indiv": -15000,
-            "fi": 15000,
+            "foreign": 9000,
+            "inst": 7000,
+            "indiv": -16000,
+            "fi": 16000,
             "status": "잠정",
             "isProvisional": true
           }
         ]
       },
       "tech": {
-        "ema20": 339480.7,
-        "ema60": 343358.6,
-        "ema112": 352957.9,
-        "ema224": 365407.2,
-        "ema448": 375277.3,
+        "ema20": 339528.3,
+        "ema60": 343375.0,
+        "ema112": 352966.7,
+        "ema224": 365411.6,
+        "ema448": 375279.6,
         "above112": false,
         "above224": false,
         "above448": false,
@@ -2955,7 +2997,7 @@
         "boxLow": 286000,
         "boxHigh": 433000,
         "boxSpanPct": 51.4,
-        "chg5d": -5.44,
+        "chg5d": -5.3,
         "stage": "대기",
         "stageLevel": 2,
         "stageReason": "매집봉 이후 공구리/장기이평(112·224) 수렴 대기 구간",
@@ -2965,10 +3007,10 @@
         "excludeReasons": [],
         "candlesCount": 508,
         "strategy": {
-          "buyPrice": 332000,
+          "buyPrice": 332500,
           "buyBasis": "현재가 대비 -2% 눌림 분할",
-          "buy1": 332000,
-          "buy2": 315500,
+          "buy1": 332500,
+          "buy2": 316000,
           "stopPrice": 339000,
           "stopBasis": "기준봉(11/04) 시가 이탈 (시가 339,000원 / 저가 314,500원 참고)",
           "stopSource": "reference_bar",
@@ -3001,8 +3043,8 @@
       "score": {
         "total": 49.0,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 57.6,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 49.0,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 49.0점으로 추천 기준(70점) 미달",
@@ -3012,7 +3054,7 @@
             "score": 29.0,
             "max": 30,
             "available": true,
-            "note": "20일 외+기 +325,555주 / 양수일 15/20일 / 연속 9일 (잠정)"
+            "note": "20일 외+기 +326,555주 / 양수일 15/20일 / 연속 9일 (잠정)"
           },
           "news": {
             "score": 11.0,
@@ -3023,8 +3065,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 9.0,
@@ -3080,7 +3122,7 @@
       "midLongTerm": {
         "status": "바닥 매집 관찰",
         "bowlStage": "밥그릇 2번(바닥 매집·공구리)",
-        "entryRange": "325,500원 ~ 342,500원",
+        "entryRange": "326,000원 ~ 343,000원",
         "stopPrice": 339000,
         "stopBasis": "기준봉(11/04) 시가 이탈",
         "target1": 433000,
@@ -3094,38 +3136,38 @@
         "watchReasons": [
           "뉴스·일정 재료 부족(11.0/20점)",
           "영상 모멘텀 약함(0.0/15점): 최근 3채널 직접 언급 미확인",
-          "EMA112(352,958원) 하회 구간",
-          "EMA224(365,407원) 하회 구간"
+          "EMA112(352,967원) 하회 구간",
+          "EMA224(365,412원) 하회 구간"
         ],
         "futureTriggerConditions": [
           "신규 수주·실적·공시 등 확인 가능한 호재 재료 동반 시",
-          "EMA112(352,958원) 돌파 후 눌림 지지 확인 시 타점 전환",
-          "EMA224(365,407원) 안착 및 거래량 동반 양봉 출현 시"
+          "EMA112(352,967원) 돌파 후 눌림 지지 확인 시 타점 전환",
+          "EMA224(365,412원) 안착 및 거래량 동반 양봉 출현 시"
         ],
         "resistanceSummary": [
           "매물대 저항: 353,500원 / 378,000원 / 402,500원",
           "최근 60일 박스 상단(전고점 저항): 433,000원 (하단 지지 286,000원)",
-          "장기이평 저항/지지: EMA112 352,958원 · EMA224 365,407원 · EMA448 375,277원"
+          "장기이평 저항/지지: EMA112 352,967원 · EMA224 365,412원 · EMA448 375,280원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/373220.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/373220.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/373220.png",
-      "updatedAtKST": "2026-12-24 13:39:46 KST"
+      "updatedAtKST": "2026-12-24 14:28:27 KST"
     },
     {
       "code": "322000",
       "name": "HD현대에너지솔루션",
       "market": "KOSPI",
-      "price": 83100,
-      "change": -900,
-      "changePct": -1.07,
+      "price": 83500,
+      "change": -500,
+      "changePct": -0.6,
       "open": 84500,
       "high": 85500,
       "low": 82600,
-      "volume": 40471,
-      "tradingValue": 3399947350,
-      "marketCapEok": 9307,
+      "volume": 43159,
+      "tradingValue": 3623069050,
+      "marketCapEok": 9352,
       "sector": "전기·전자",
       "supply": {
         "status": "잠정",
@@ -3337,11 +3379,11 @@
         ]
       },
       "tech": {
-        "ema20": 83995.8,
-        "ema60": 93101.4,
-        "ema112": 103987.3,
-        "ema224": 106126.0,
-        "ema448": 90264.5,
+        "ema20": 84033.9,
+        "ema60": 93114.5,
+        "ema112": 103994.4,
+        "ema224": 106129.6,
+        "ema448": 90266.3,
         "above112": false,
         "above224": false,
         "above448": false,
@@ -3373,7 +3415,7 @@
         "boxLow": 65200,
         "boxHigh": 154900,
         "boxSpanPct": 137.6,
-        "chg5d": -3.03,
+        "chg5d": -2.57,
         "stage": "관찰",
         "stageLevel": 1,
         "stageReason": "장기이평 하회 또는 초기 바닥 탐색 구간",
@@ -3383,10 +3425,10 @@
         "excludeReasons": [],
         "candlesCount": 508,
         "strategy": {
-          "buyPrice": 81400,
+          "buyPrice": 81800,
           "buyBasis": "현재가 대비 -2% 눌림 분할",
-          "buy1": 81400,
-          "buy2": 77300,
+          "buy1": 81800,
+          "buy2": 77700,
           "stopPrice": 81300,
           "stopBasis": "기준봉(11/04) 시가 이탈 (시가 81,300원 / 저가 78,600원 참고)",
           "stopSource": "reference_bar",
@@ -3419,8 +3461,8 @@
       "score": {
         "total": 35.6,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 41.9,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 35.6,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 35.6점으로 추천 기준(70점) 미달",
@@ -3441,8 +3483,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 9.0,
@@ -3482,7 +3524,7 @@
       "midLongTerm": {
         "status": "바닥 매집 관찰",
         "bowlStage": "밥그릇 2번(바닥 매집·공구리)",
-        "entryRange": "79,800원 ~ 83,900원",
+        "entryRange": "80,200원 ~ 84,300원",
         "stopPrice": 81300,
         "stopBasis": "기준봉(11/04) 시가 이탈",
         "target1": 154900,
@@ -3496,64 +3538,64 @@
         "watchReasons": [
           "뉴스·일정 재료 부족(8.0/20점)",
           "영상 모멘텀 약함(0.0/15점): 최근 3채널 직접 언급 미확인",
-          "EMA112(103,987원) 하회 구간",
-          "EMA224(106,126원) 하회 구간"
+          "EMA112(103,994원) 하회 구간",
+          "EMA224(106,130원) 하회 구간"
         ],
         "futureTriggerConditions": [
           "신규 수주·실적·공시 등 확인 가능한 호재 재료 동반 시",
-          "EMA112(103,987원) 돌파 후 눌림 지지 확인 시 타점 전환",
-          "EMA224(106,126원) 안착 및 거래량 동반 양봉 출현 시"
+          "EMA112(103,994원) 돌파 후 눌림 지지 확인 시 타점 전환",
+          "EMA224(106,130원) 안착 및 거래량 동반 양봉 출현 시"
         ],
         "resistanceSummary": [
           "매물대 저항: 120,400원 / 132,700원 / 181,800원",
           "최근 60일 박스 상단(전고점 저항): 154,900원 (하단 지지 65,200원)",
-          "장기이평 저항/지지: EMA112 103,987원 · EMA224 106,126원 · EMA448 90,264원"
+          "장기이평 저항/지지: EMA112 103,994원 · EMA224 106,130원 · EMA448 90,266원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/322000.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/322000.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/322000.png",
-      "updatedAtKST": "2026-12-24 13:39:46 KST"
+      "updatedAtKST": "2026-12-24 14:28:27 KST"
     },
     {
       "code": "096530",
       "name": "씨젠",
       "market": "KOSDAQ",
-      "price": 26750,
-      "change": -100,
-      "changePct": -0.37,
+      "price": 26650,
+      "change": -200,
+      "changePct": -0.74,
       "open": 26900,
       "high": 27100,
       "low": 26550,
-      "volume": 91125,
-      "tradingValue": 2436372875,
-      "marketCapEok": 12501,
+      "volume": 102792,
+      "tradingValue": 2747313925,
+      "marketCapEok": 12455,
       "sector": "제약",
       "supply": {
         "status": "잠정",
         "isProvisional": true,
         "latestDate": "20261224",
         "daysCount": 20,
-        "foreign20d": 645065,
+        "foreign20d": 640065,
         "inst20d": 195993,
-        "indiv20d": -849500,
-        "fi20d": 841058,
+        "indiv20d": -844500,
+        "fi20d": 836058,
         "foreignPosDays": 5,
         "instPosDays": 14,
         "fiPosDays": 10,
         "consecutiveFiBuyDays": 0,
         "today": {
-          "foreign": -33000,
+          "foreign": -38000,
           "inst": 3000,
-          "indiv": 30000,
-          "fi": -30000,
+          "indiv": 35000,
+          "fi": -35000,
           "status": "잠정",
           "isProvisional": true
         },
         "prevDelta": {
-          "foreign": -24161,
+          "foreign": -29161,
           "inst": -36626,
-          "fi": -60787
+          "fi": -65787
         },
         "history20d": [
           {
@@ -3729,21 +3771,21 @@
           },
           {
             "date": "20261224",
-            "foreign": -33000,
+            "foreign": -38000,
             "inst": 3000,
-            "indiv": 30000,
-            "fi": -30000,
+            "indiv": 35000,
+            "fi": -35000,
             "status": "잠정",
             "isProvisional": true
           }
         ]
       },
       "tech": {
-        "ema20": 26337.3,
-        "ema60": 28093.4,
-        "ema112": 28837.7,
-        "ema224": 28516.9,
-        "ema448": 27499.1,
+        "ema20": 26327.7,
+        "ema60": 28090.1,
+        "ema112": 28835.9,
+        "ema224": 28516.0,
+        "ema448": 27498.7,
         "above112": false,
         "above224": false,
         "above448": false,
@@ -3775,7 +3817,7 @@
         "boxLow": 23200,
         "boxHigh": 40450,
         "boxSpanPct": 74.4,
-        "chg5d": 4.29,
+        "chg5d": 3.9,
         "stage": "관찰",
         "stageLevel": 1,
         "stageReason": "장기이평 하회 또는 초기 바닥 탐색 구간",
@@ -3785,10 +3827,10 @@
         "excludeReasons": [],
         "candlesCount": 508,
         "strategy": {
-          "buyPrice": 26200,
+          "buyPrice": 26100,
           "buyBasis": "현재가 대비 -2% 눌림 분할",
-          "buy1": 26200,
-          "buy2": 24900,
+          "buy1": 26100,
+          "buy2": 24800,
           "stopPrice": 32300,
           "stopBasis": "기준봉(08/28) 시가 이탈 (시가 32,300원 / 저가 32,050원 참고)",
           "stopSource": "reference_bar",
@@ -3821,8 +3863,8 @@
       "score": {
         "total": 35.0,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 41.2,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 35.0,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 35.0점으로 추천 기준(70점) 미달",
@@ -3832,7 +3874,7 @@
             "score": 18.0,
             "max": 30,
             "available": true,
-            "note": "20일 외+기 +841,058주 / 양수일 10/20일 / 연속 0일 (잠정)"
+            "note": "20일 외+기 +836,058주 / 양수일 10/20일 / 연속 0일 (잠정)"
           },
           "news": {
             "score": 8.0,
@@ -3843,8 +3885,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 9.0,
@@ -3876,7 +3918,7 @@
       "midLongTerm": {
         "status": "바닥 매집 관찰",
         "bowlStage": "밥그릇 2번(바닥 매집·공구리)",
-        "entryRange": "25,700원 ~ 27,000원",
+        "entryRange": "25,600원 ~ 26,900원",
         "stopPrice": 32300,
         "stopBasis": "기준봉(08/28) 시가 이탈",
         "target1": 40450,
@@ -3890,64 +3932,64 @@
         "watchReasons": [
           "뉴스·일정 재료 부족(8.0/20점)",
           "영상 모멘텀 약함(0.0/15점): 최근 3채널 직접 언급 미확인",
-          "EMA112(28,838원) 하회 구간",
-          "EMA224(28,517원) 하회 구간"
+          "EMA112(28,836원) 하회 구간",
+          "EMA224(28,516원) 하회 구간"
         ],
         "futureTriggerConditions": [
           "신규 수주·실적·공시 등 확인 가능한 호재 재료 동반 시",
-          "EMA112(28,838원) 돌파 후 눌림 지지 확인 시 타점 전환",
-          "EMA224(28,517원) 안착 및 거래량 동반 양봉 출현 시"
+          "EMA112(28,836원) 돌파 후 눌림 지지 확인 시 타점 전환",
+          "EMA224(28,516원) 안착 및 거래량 동반 양봉 출현 시"
         ],
         "resistanceSummary": [
           "매물대 저항: 31,100원 / 32,550원 / 34,000원",
           "최근 60일 박스 상단(전고점 저항): 40,450원 (하단 지지 23,200원)",
-          "장기이평 저항/지지: EMA112 28,838원 · EMA224 28,517원 · EMA448 27,499원"
+          "장기이평 저항/지지: EMA112 28,836원 · EMA224 28,516원 · EMA448 27,499원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/096530.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/096530.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/096530.png",
-      "updatedAtKST": "2026-12-24 13:39:46 KST"
+      "updatedAtKST": "2026-12-24 14:28:27 KST"
     },
     {
       "code": "003670",
       "name": "포스코퓨처엠",
       "market": "KOSPI",
-      "price": 169600,
-      "change": -3200,
-      "changePct": -1.85,
+      "price": 169300,
+      "change": -3500,
+      "changePct": -2.03,
       "open": 173900,
       "high": 174300,
-      "low": 169600,
-      "volume": 134853,
-      "tradingValue": 23070697450,
-      "marketCapEok": 150853,
+      "low": 168100,
+      "volume": 173406,
+      "tradingValue": 29579832750,
+      "marketCapEok": 150586,
       "sector": "전기·전자",
       "supply": {
         "status": "잠정",
         "isProvisional": true,
         "latestDate": "20261224",
         "daysCount": 20,
-        "foreign20d": 294492,
-        "inst20d": -273491,
-        "indiv20d": -15489,
-        "fi20d": 21001,
+        "foreign20d": 291492,
+        "inst20d": -284491,
+        "indiv20d": -1489,
+        "fi20d": 7001,
         "foreignPosDays": 14,
         "instPosDays": 8,
         "fiPosDays": 9,
         "consecutiveFiBuyDays": 0,
         "today": {
-          "foreign": -11000,
-          "inst": -27000,
-          "indiv": 38000,
-          "fi": -38000,
+          "foreign": -14000,
+          "inst": -38000,
+          "indiv": 52000,
+          "fi": -52000,
           "status": "잠정",
           "isProvisional": true
         },
         "prevDelta": {
-          "foreign": -48691,
-          "inst": 19313,
-          "fi": -29378
+          "foreign": -51691,
+          "inst": 8313,
+          "fi": -43378
         },
         "history20d": [
           {
@@ -4123,21 +4165,21 @@
           },
           {
             "date": "20261224",
-            "foreign": -11000,
-            "inst": -27000,
-            "indiv": 38000,
-            "fi": -38000,
+            "foreign": -14000,
+            "inst": -38000,
+            "indiv": 52000,
+            "fi": -52000,
             "status": "잠정",
             "isProvisional": true
           }
         ]
       },
       "tech": {
-        "ema20": 177739.4,
-        "ema60": 176014.4,
-        "ema112": 178056.4,
-        "ema224": 181572.7,
-        "ema448": 180080.5,
+        "ema20": 177710.8,
+        "ema60": 176004.6,
+        "ema112": 178051.1,
+        "ema224": 181570.0,
+        "ema448": 180079.2,
         "above112": false,
         "above224": false,
         "above448": false,
@@ -4164,7 +4206,7 @@
         "boxLow": 147800,
         "boxHigh": 206000,
         "boxSpanPct": 39.4,
-        "chg5d": -7.88,
+        "chg5d": -8.04,
         "stage": "관찰",
         "stageLevel": 1,
         "stageReason": "장기이평 하회 또는 초기 바닥 탐색 구간",
@@ -4174,10 +4216,10 @@
         "excludeReasons": [],
         "candlesCount": 508,
         "strategy": {
-          "buyPrice": 166200,
+          "buyPrice": 165900,
           "buyBasis": "현재가 대비 -2% 눌림 분할",
-          "buy1": 166200,
-          "buy2": 157900,
+          "buy1": 165900,
+          "buy2": 157600,
           "stopPrice": 189500,
           "stopBasis": "기준봉(10/06) 시가 이탈 (시가 189,500원 / 저가 188,800원 참고)",
           "stopSource": "reference_bar",
@@ -4210,8 +4252,8 @@
       "score": {
         "total": 28.4,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 33.4,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 28.4,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 28.4점으로 추천 기준(70점) 미달",
@@ -4221,7 +4263,7 @@
             "score": 17.4,
             "max": 30,
             "available": true,
-            "note": "20일 외+기 +21,001주 / 양수일 9/20일 / 연속 0일 (잠정)"
+            "note": "20일 외+기 +7,001주 / 양수일 9/20일 / 연속 0일 (잠정)"
           },
           "news": {
             "score": 11.0,
@@ -4232,8 +4274,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 0.0,
@@ -4273,7 +4315,7 @@
       "midLongTerm": {
         "status": "관망",
         "bowlStage": "1번 하락/초기 횡보",
-        "entryRange": "162,800원 ~ 171,300원",
+        "entryRange": "162,500원 ~ 171,000원",
         "stopPrice": 189500,
         "stopBasis": "기준봉(10/06) 시가 이탈",
         "target1": 206000,
@@ -4288,65 +4330,65 @@
           "수급 점수 부족(17.4/30점): 최근 20일 외+기 누적/연속성 약함",
           "뉴스·일정 재료 부족(11.0/20점)",
           "영상 모멘텀 약함(0.0/15점): 최근 3채널 직접 언급 미확인",
-          "EMA112(178,056원) 하회 구간",
-          "EMA224(181,573원) 하회 구간"
+          "EMA112(178,051원) 하회 구간",
+          "EMA224(181,570원) 하회 구간"
         ],
         "futureTriggerConditions": [
           "20일 외+기 수급 양전환 및 양수일 10/20일 이상 회복 시 재검토",
           "신규 수주·실적·공시 등 확인 가능한 호재 재료 동반 시",
-          "EMA112(178,056원) 돌파 후 눌림 지지 확인 시 타점 전환",
-          "EMA224(181,573원) 안착 및 거래량 동반 양봉 출현 시"
+          "EMA112(178,051원) 돌파 후 눌림 지지 확인 시 타점 전환",
+          "EMA224(181,570원) 안착 및 거래량 동반 양봉 출현 시"
         ],
         "resistanceSummary": [
           "매물대 저항: 179,400원 / 187,000원 / 194,600원",
           "최근 60일 박스 상단(전고점 저항): 206,000원 (하단 지지 147,800원)",
-          "장기이평 저항/지지: EMA112 178,056원 · EMA224 181,573원 · EMA448 180,080원"
+          "장기이평 저항/지지: EMA112 178,051원 · EMA224 181,570원 · EMA448 180,079원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/003670.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/003670.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/003670.png",
-      "updatedAtKST": "2026-12-24 13:39:46 KST"
+      "updatedAtKST": "2026-12-24 14:28:27 KST"
     },
     {
       "code": "328130",
       "name": "루닛",
       "market": "KOSDAQ",
-      "price": 14000,
-      "change": -4210,
-      "changePct": -23.12,
+      "price": 14120,
+      "change": -4090,
+      "changePct": -22.46,
       "open": 15800,
       "high": 15820,
       "low": 13800,
-      "volume": 3916151,
-      "tradingValue": 57403977150,
-      "marketCapEok": 10424,
+      "volume": 4174375,
+      "tradingValue": 61032553445,
+      "marketCapEok": 10513,
       "sector": "IT 서비스",
       "supply": {
         "status": "잠정",
         "isProvisional": true,
         "latestDate": "20261224",
         "daysCount": 20,
-        "foreign20d": 304004,
-        "inst20d": 172699,
-        "indiv20d": -447642,
-        "fi20d": 476703,
+        "foreign20d": 317004,
+        "inst20d": 105699,
+        "indiv20d": -393642,
+        "fi20d": 422703,
         "foreignPosDays": 13,
         "instPosDays": 9,
         "fiPosDays": 11,
         "consecutiveFiBuyDays": 0,
         "today": {
-          "foreign": -735000,
-          "inst": -367000,
-          "indiv": 1102000,
-          "fi": -1102000,
+          "foreign": -722000,
+          "inst": -434000,
+          "indiv": 1156000,
+          "fi": -1156000,
           "status": "잠정",
           "isProvisional": true
         },
         "prevDelta": {
-          "foreign": -855148,
-          "inst": -272732,
-          "fi": -1127880
+          "foreign": -842148,
+          "inst": -339732,
+          "fi": -1181880
         },
         "history20d": [
           {
@@ -4522,21 +4564,21 @@
           },
           {
             "date": "20261224",
-            "foreign": -735000,
-            "inst": -367000,
-            "indiv": 1102000,
-            "fi": -1102000,
+            "foreign": -722000,
+            "inst": -434000,
+            "indiv": 1156000,
+            "fi": -1156000,
             "status": "잠정",
             "isProvisional": true
           }
         ]
       },
       "tech": {
-        "ema20": 17158.5,
-        "ema60": 15337.6,
-        "ema112": 14426.4,
-        "ema224": 15130.2,
-        "ema448": 18114.0,
+        "ema20": 17169.9,
+        "ema60": 15341.6,
+        "ema112": 14428.6,
+        "ema224": 15131.3,
+        "ema448": 18114.5,
         "above112": false,
         "above224": false,
         "above448": false,
@@ -4568,23 +4610,23 @@
         "boxLow": 10150,
         "boxHigh": 20800,
         "boxSpanPct": 104.9,
-        "chg5d": -26.12,
+        "chg5d": -25.49,
         "stage": "관찰",
         "stageLevel": 1,
-        "stageReason": "제외 경고: 당일 급락(-23.1%)",
+        "stageReason": "제외 경고: 당일 급락(-22.5%)",
         "dantePosition": "세력(매집봉 출현)",
         "danteComment": "최근 3회의 300%↑ 매집봉이 포착되었습니다. 매집 이후 가격이 EMA112·224 아래로 무너지지 않고 공구리를 다지는지 확인한 뒤 접근하세요. 손절 기준은 최근 300%↑ 돌파·매집 기준봉인 기준봉(10/26, 거래량 3.7배·몸통 +18.0%)의 시가 12,450원 이탈 여부입니다(저가 12,150원 참고).",
         "excluded": true,
         "excludeReasons": [
-          "당일 급락(-23.1%)",
-          "5일 급락(-26.1%)"
+          "당일 급락(-22.5%)",
+          "5일 급락(-25.5%)"
         ],
         "candlesCount": 508,
         "strategy": {
-          "buyPrice": 13720,
+          "buyPrice": 13840,
           "buyBasis": "현재가 대비 -2% 눌림 분할",
-          "buy1": 13720,
-          "buy2": 13030,
+          "buy1": 13840,
+          "buy2": 13150,
           "stopPrice": 12450,
           "stopBasis": "기준봉(10/26) 시가 이탈 (시가 12,450원 / 저가 12,150원 참고)",
           "stopSource": "reference_bar",
@@ -4617,18 +4659,18 @@
       "score": {
         "total": 33.6,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 39.5,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 33.6,
         "buyable": false,
         "verdict": "관망",
-        "verdictReason": "제외 경고 발생: 당일 급락(-23.1%), 5일 급락(-26.1%)",
+        "verdictReason": "제외 경고 발생: 당일 급락(-22.5%), 5일 급락(-25.5%)",
         "threshold": 70,
         "breakdown": {
           "supply": {
             "score": 18.6,
             "max": 30,
             "available": true,
-            "note": "20일 외+기 +476,703주 / 양수일 11/20일 / 연속 0일 (잠정)"
+            "note": "20일 외+기 +422,703주 / 양수일 11/20일 / 연속 0일 (잠정)"
           },
           "news": {
             "score": 6.0,
@@ -4639,8 +4681,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 9.0,
@@ -4672,7 +4714,7 @@
       "midLongTerm": {
         "status": "바닥 매집 관찰",
         "bowlStage": "밥그릇 2번(바닥 매집·공구리)",
-        "entryRange": "13,440원 ~ 14,140원",
+        "entryRange": "13,560원 ~ 14,260원",
         "stopPrice": 12450,
         "stopBasis": "기준봉(10/26) 시가 이탈",
         "target1": 20800,
@@ -4684,68 +4726,68 @@
       },
       "analysis": {
         "watchReasons": [
-          "제외 경고 발생: 당일 급락(-23.1%), 5일 급락(-26.1%)",
+          "제외 경고 발생: 당일 급락(-22.5%), 5일 급락(-25.5%)",
           "뉴스·일정 재료 부족(6.0/20점)",
           "영상 모멘텀 약함(0.0/15점): 최근 3채널 직접 언급 미확인",
-          "EMA112(14,426원) 하회 구간",
-          "EMA224(15,130원) 하회 구간"
+          "EMA112(14,429원) 하회 구간",
+          "EMA224(15,131원) 하회 구간"
         ],
         "futureTriggerConditions": [
           "경고 사유 해소(거래량 감소·바닥 재다지기·악재 소화) 확인 전까지 관망",
           "신규 수주·실적·공시 등 확인 가능한 호재 재료 동반 시",
-          "EMA112(14,426원) 돌파 후 눌림 지지 확인 시 타점 전환",
-          "EMA224(15,130원) 안착 및 거래량 동반 양봉 출현 시"
+          "EMA112(14,429원) 돌파 후 눌림 지지 확인 시 타점 전환",
+          "EMA224(15,131원) 안착 및 거래량 동반 양봉 출현 시"
         ],
         "resistanceSummary": [
           "매물대 저항: 15,020원 / 16,070원 / 18,170원",
           "최근 60일 박스 상단(전고점 저항): 20,800원 (하단 지지 10,150원)",
-          "장기이평 저항/지지: EMA112 14,426원 · EMA224 15,130원 · EMA448 18,114원"
+          "장기이평 저항/지지: EMA112 14,429원 · EMA224 15,131원 · EMA448 18,114원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/328130.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/328130.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/328130.png",
-      "updatedAtKST": "2026-12-24 13:39:46 KST"
+      "updatedAtKST": "2026-12-24 14:28:27 KST"
     },
     {
       "code": "247540",
       "name": "에코프로비엠",
       "market": "KOSDAQ",
-      "price": 95000,
-      "change": -500,
-      "changePct": -0.52,
+      "price": 94800,
+      "change": -700,
+      "changePct": -0.73,
       "open": 98100,
       "high": 98600,
-      "low": 95000,
-      "volume": 104903,
-      "tradingValue": 10117268850,
-      "marketCapEok": 102345,
+      "low": 94200,
+      "volume": 137410,
+      "tradingValue": 13195653350,
+      "marketCapEok": 102129,
       "sector": "전기·전자",
       "supply": {
         "status": "잠정",
         "isProvisional": true,
         "latestDate": "20261224",
         "daysCount": 20,
-        "foreign20d": 249352,
-        "inst20d": 5698,
-        "indiv20d": -255832,
-        "fi20d": 255050,
+        "foreign20d": 255352,
+        "inst20d": 6698,
+        "indiv20d": -262832,
+        "fi20d": 262050,
         "foreignPosDays": 14,
         "instPosDays": 11,
         "fiPosDays": 10,
         "consecutiveFiBuyDays": 1,
         "today": {
-          "foreign": 22000,
-          "inst": 1000,
-          "indiv": -23000,
-          "fi": 23000,
+          "foreign": 28000,
+          "inst": 2000,
+          "indiv": -30000,
+          "fi": 30000,
           "status": "잠정",
           "isProvisional": true
         },
         "prevDelta": {
-          "foreign": 16615,
-          "inst": 16634,
-          "fi": 33249
+          "foreign": 22615,
+          "inst": 17634,
+          "fi": 40249
         },
         "history20d": [
           {
@@ -4921,21 +4963,21 @@
           },
           {
             "date": "20261224",
-            "foreign": 22000,
-            "inst": 1000,
-            "indiv": -23000,
-            "fi": 23000,
+            "foreign": 28000,
+            "inst": 2000,
+            "indiv": -30000,
+            "fi": 30000,
             "status": "잠정",
             "isProvisional": true
           }
         ]
       },
       "tech": {
-        "ema20": 95094.2,
-        "ema60": 97740.9,
-        "ema112": 108282.4,
-        "ema224": 123948.2,
-        "ema448": 132384.3,
+        "ema20": 95075.2,
+        "ema60": 97734.4,
+        "ema112": 108278.8,
+        "ema224": 123946.5,
+        "ema448": 132383.4,
         "above112": false,
         "above224": false,
         "above448": false,
@@ -4964,7 +5006,7 @@
         "boxLow": 75600,
         "boxHigh": 130700,
         "boxSpanPct": 72.9,
-        "chg5d": -4.04,
+        "chg5d": -4.24,
         "stage": "관찰",
         "stageLevel": 1,
         "stageReason": "제외 경고: 중대 악재(유상증자)",
@@ -4976,10 +5018,10 @@
         ],
         "candlesCount": 508,
         "strategy": {
-          "buyPrice": 93100,
+          "buyPrice": 92900,
           "buyBasis": "현재가 대비 -2% 눌림 분할",
-          "buy1": 93100,
-          "buy2": 88400,
+          "buy1": 92900,
+          "buy2": 88300,
           "stopPrice": 117200,
           "stopBasis": "기준봉(10/06) 시가 이탈 (시가 117,200원 / 저가 116,800원 참고)",
           "stopSource": "reference_bar",
@@ -5012,8 +5054,8 @@
       "score": {
         "total": 27.2,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 32.0,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 27.2,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "제외 경고 발생: 중대 악재(유상증자)",
@@ -5023,7 +5065,7 @@
             "score": 23.2,
             "max": 30,
             "available": true,
-            "note": "20일 외+기 +255,050주 / 양수일 10/20일 / 연속 1일 (잠정)"
+            "note": "20일 외+기 +262,050주 / 양수일 10/20일 / 연속 1일 (잠정)"
           },
           "news": {
             "score": 4.0,
@@ -5034,8 +5076,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 0.0,
@@ -5078,12 +5120,20 @@
           "pubDate": "Mon, 30 Nov 2026 08:00:00 GMT",
           "direction": "중립/확인",
           "origin": "google_news_rss"
+        },
+        {
+          "title": "에코프로비엠, 악재는 끝나가지만 이미 너무 떨어진 듯…목표가 48%↓-다올",
+          "source": "머니투데이",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9Zc0ZPNVlTN1JOMFItUVVmVGZXeEZ6TmNQRkRKMm53dVg3cU5mMFczYlpqVlZPN1FlSTRrMUh1WHg1cThnS1BtN1BLRi1pVEw3SW5sQVNUTGpiZ3h6SXptVGw0MkN5aEFm0gFuQVVfeXFMTk5OOWk5ZDFkQkZfVlFGc3A0SXpDSTZIRzhMOExuU0Iyb1hrdERVTldnZC1FcXIySlYyZW5jakN2bm1Jd1oyT2lNVzd6UUowaG1zSWR6b0c4THptQllkU0p4WUdzdWJzMnFyLTloMHc?oc=5",
+          "pubDate": "Mon, 30 Nov 2026 08:00:00 GMT",
+          "direction": "중립/확인",
+          "origin": "google_news_rss"
         }
       ],
       "midLongTerm": {
         "status": "관망",
         "bowlStage": "1번 하락/초기 횡보",
-        "entryRange": "91,200원 ~ 96,000원",
+        "entryRange": "91,000원 ~ 95,700원",
         "stopPrice": 117200,
         "stopBasis": "기준봉(10/06) 시가 이탈",
         "target1": 133900,
@@ -5098,30 +5148,30 @@
           "제외 경고 발생: 중대 악재(유상증자)",
           "뉴스·일정 재료 부족(4.0/20점)",
           "영상 모멘텀 약함(0.0/15점): 최근 3채널 직접 언급 미확인",
-          "EMA112(108,282원) 하회 구간",
-          "EMA224(123,948원) 하회 구간"
+          "EMA112(108,279원) 하회 구간",
+          "EMA224(123,946원) 하회 구간"
         ],
         "futureTriggerConditions": [
           "경고 사유 해소(거래량 감소·바닥 재다지기·악재 소화) 확인 전까지 관망",
           "신규 수주·실적·공시 등 확인 가능한 호재 재료 동반 시",
-          "EMA112(108,282원) 돌파 후 눌림 지지 확인 시 타점 전환",
-          "EMA224(123,948원) 안착 및 거래량 동반 양봉 출현 시"
+          "EMA112(108,279원) 돌파 후 눌림 지지 확인 시 타점 전환",
+          "EMA224(123,946원) 안착 및 거래량 동반 양봉 출현 시"
         ],
         "resistanceSummary": [
           "매물대 저항: 105,400원 / 110,000원 / 114,600원",
           "최근 60일 박스 상단(전고점 저항): 130,700원 (하단 지지 75,600원)",
-          "장기이평 저항/지지: EMA112 108,282원 · EMA224 123,948원 · EMA448 132,384원"
+          "장기이평 저항/지지: EMA112 108,279원 · EMA224 123,946원 · EMA448 132,383원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/247540.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/247540.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/247540.png",
-      "updatedAtKST": "2026-12-24 13:39:46 KST"
+      "updatedAtKST": "2026-12-24 14:28:27 KST"
     }
   ],
   "events": [
     {
-      "id": "news-322000-390730719",
+      "id": "news-322000-742514122",
       "date": "2026-12-24",
       "code": "322000",
       "name": "HD현대에너지솔루션",
@@ -5139,7 +5189,7 @@
       "status": "후보"
     },
     {
-      "id": "news-373220-411506818",
+      "id": "news-373220-877878393",
       "date": "2026-12-24",
       "code": "373220",
       "name": "LG에너지솔루션",
@@ -5157,7 +5207,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-457852993",
+      "id": "news-066570-717411276",
       "date": "2026-12-24",
       "code": "066570",
       "name": "LG전자",
@@ -5175,7 +5225,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-566539413",
+      "id": "news-121600-964887378",
       "date": "2026-12-24",
       "code": "121600",
       "name": "나노신소재",
@@ -5193,7 +5243,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-566539413",
+      "id": "news-121600-964887378",
       "date": "2026-12-24",
       "code": "121600",
       "name": "나노신소재",
@@ -5211,7 +5261,7 @@
       "status": "후보"
     },
     {
-      "id": "news-290550-706437929",
+      "id": "news-290550-41904366",
       "date": "2026-12-24",
       "code": "290550",
       "name": "디케이티",
@@ -5229,7 +5279,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-721862082",
+      "id": "news-068270-172853857",
       "date": "2026-12-24",
       "code": "068270",
       "name": "셀트리온",
@@ -5247,7 +5297,7 @@
       "status": "후보"
     },
     {
-      "id": "news-096530-798032756",
+      "id": "news-096530-734235316",
       "date": "2026-12-24",
       "code": "096530",
       "name": "씨젠",
@@ -5265,7 +5315,7 @@
       "status": "후보"
     },
     {
-      "id": "news-247540-521232144",
+      "id": "news-247540-373022868",
       "date": "2026-12-24",
       "code": "247540",
       "name": "에코프로비엠",
@@ -5283,7 +5333,7 @@
       "status": "후보"
     },
     {
-      "id": "news-003670-848016346",
+      "id": "news-003670-592021337",
       "date": "2026-12-24",
       "code": "003670",
       "name": "포스코퓨처엠",
@@ -5301,7 +5351,7 @@
       "status": "후보"
     },
     {
-      "id": "news-352820-605953923",
+      "id": "news-352820-244001081",
       "date": "2026-12-24",
       "code": "352820",
       "name": "하이브",
@@ -5319,7 +5369,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-633484764",
+      "id": "news-068270-269065209",
       "date": "2027-01-15",
       "code": "068270",
       "name": "셀트리온",
@@ -5338,6 +5388,56 @@
     }
   ],
   "videos": [
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "AnGCD34-6ik",
+      "title": "🎄대외 불확실성은 완화됐지만 여전한 수급 불균형…크리스마스 이후 국내 증시에서 확인할 변수ㅣ권다영, 민재기, 김태성 [2시 마켓워치]",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🧀 카블리 치즈 5개 세트 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22374\n♨️ 에어히터 프로2 최초, 15만원대!\n👉 https://web.rethinkmall.com/link/22372\n========================\n👞 [Deepp] 일상의 감각을 더하는 프리미엄 스니커즈 🌟\n☺️ 보행 누적 피로도 31.7% 감소 공식 검증 완료\n👉 https://www.deepp.co.kr/\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https",
+      "url": "https://www.youtube.com/watch?v=AnGCD34-6ik",
+      "published": "2026-12-24T04:19:33+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "yj-DlAxOuvI",
+      "title": "코인 자체보다 산업 확장 주목…토큰화·스테이블코인 시대의 투자 기준은? | 서동주, 김동환, 정준영 벤처캐피탈리스트 팀장 [크립토 PLUS]",
+      "description": "📢 한화투자증권 리서치센터 디지털자산 정책 인사이트 보러가기 (11월)\n\nhttps://blog.naver.com/PostView.naver?blogId=trihanwha&logNo=224502879656&categoryNo=113&parentCategoryNo=113&from=thumbnailList",
+      "url": "https://www.youtube.com/watch?v=yj-DlAxOuvI",
+      "published": "2026-12-24T03:27:14+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "Xg3Gzysp6ZU",
+      "title": "[26.12.24 오전 방송 전체보기] PCE 예상 상회·유가 하락 속 뉴욕증시 3대지수 반등...트럼프, 칩법 거부권 시사",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🧀 카블리 치즈 5개 세트 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22374\n♨️ 에어히터 프로2 최초, 15만원대!\n👉 https://web.rethinkmall.com/link/22372\n========================\n👞 [Deepp] 일상의 감각을 더하는 프리미엄 스니커즈 🌟\n☺️ 보행 누적 피로도 31.7% 감소 공식 검증 완료\n👉 https://www.deepp.co.kr/\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https",
+      "url": "https://www.youtube.com/watch?v=Xg3Gzysp6ZU",
+      "published": "2026-12-24T03:23:06+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "SN_DEmlmIpA",
+      "title": "전 금융권으로 번진 양자내성 전환 과제, 미국과 한국의 대응 속도 차이 | 서동주, 김동환, 박현영 뉴스1 기자 [크립토 PLUS]",
+      "description": "📢 한화투자증권 리서치센터 디지털자산 정책 인사이트 보러가기 (11월)\n\nhttps://blog.naver.com/PostView.naver?blogId=trihanwha&logNo=224502879656&categoryNo=113&parentCategoryNo=113&from=thumbnailList",
+      "url": "https://www.youtube.com/watch?v=SN_DEmlmIpA",
+      "published": "2026-12-24T03:18:31+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "AGc8iVN3hRg",
+      "title": "긍정의 변동성 온다, 1월 예측은 의미 없는 이유 | 이선엽 AFW파트너스 대표 [더블 업]",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🧀 카블리 치즈 5개 세트 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22374\n♨️ 에어히터 프로2 최초, 15만원대!\n👉 https://web.rethinkmall.com/link/22372\n========================\n👞 [Deepp] 일상의 감각을 더하는 프리미엄 스니커즈 🌟\n☺️ 보행 누적 피로도 31.7% 감소 공식 검증 완료\n👉 https://www.deepp.co.kr/\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https",
+      "url": "https://www.youtube.com/watch?v=AGc8iVN3hRg",
+      "published": "2026-12-24T03:12:38+00:00"
+    },
     {
       "channel": "삼프로TV",
       "channelShort": "삼프로",
@@ -5402,61 +5502,11 @@
       "channel": "삼프로TV",
       "channelShort": "삼프로",
       "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
-      "videoId": "Xg3Gzysp6ZU",
-      "title": "[26.12.24 오전 방송 전체보기] PCE 예상 상회·유가 하락 속 뉴욕증시 3대지수 반등...트럼프, 칩법 거부권 시사",
-      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🧀 카블리 치즈 5개 세트 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22374\n♨️ 에어히터 프로2 최초, 15만원대!\n👉 https://web.rethinkmall.com/link/22372\n========================\n👞 [Deepp] 일상의 감각을 더하는 프리미엄 스니커즈 🌟\n☺️ 보행 누적 피로도 31.7% 감소 공식 검증 완료\n👉 https://www.deepp.co.kr/\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https",
-      "url": "https://www.youtube.com/watch?v=Xg3Gzysp6ZU",
-      "published": "2026-12-23T20:24:55+00:00"
-    },
-    {
-      "channel": "삼프로TV",
-      "channelShort": "삼프로",
-      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
       "videoId": "4rJTKgtV9MU",
       "title": "연말 신규 매수는 참으세요! 밀사·그사 절대 금지, 대형주·배당주 위주로 현금 챙길 때ㅣ명민준, 박가영, 유창희 [주린이 구조대]",
       "description": "✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현을 지금 만나보세요!\n👉https://bit.ly/46OIrLB\n========================\n🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🥩 박미란 함박 28개 최초, 2만원대!\n👉 https://web.rethinkmall.com/link/22352\n🧵 아놀드파마 터틀넥 5벌 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22354\n========================\n👞 [Deepp] 일상의 감각을 더하는 프리미엄 스니커즈 🌟\n☺️ 보행 누적 피로도 31.7% 감소 공식 검증 완료\n👉 https://www.deepp.co.kr/\n========",
       "url": "https://www.youtube.com/watch?v=4rJTKgtV9MU",
       "published": "2026-12-23T12:00:26+00:00"
-    },
-    {
-      "channel": "삼프로TV",
-      "channelShort": "삼프로",
-      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
-      "videoId": "1YSXtOhJR68",
-      "title": "미국 반도체 규제에도 버틴 국장, 원화 초강세인데 외국인은 왜 안 살까?ㅣ명민준, 박가영, 송재경 [주린이 구조대]",
-      "description": "✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현을 지금 만나보세요!\n👉https://bit.ly/46OIrLB\n========================\n🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🥩 박미란 함박 28개 최초, 2만원대!\n👉 https://web.rethinkmall.com/link/22352\n🧵 아놀드파마 터틀넥 5벌 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22354\n========================\n👞 [Deepp] 일상의 감각을 더하는 프리미엄 스니커즈 🌟\n☺️ 보행 누적 피로도 31.7% 감소 공식 검증 완료\n👉 https://www.deepp.co.kr/\n========",
-      "url": "https://www.youtube.com/watch?v=1YSXtOhJR68",
-      "published": "2026-12-23T11:00:26+00:00"
-    },
-    {
-      "channel": "삼프로TV",
-      "channelShort": "삼프로",
-      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
-      "videoId": "42EvDoGRVBY",
-      "title": "[26.12.23 오후 방송 전체보기] 14거래일 만의 외국인 순매수 기대도 잠시, 반도체 규제와 PCE 물가·연말 증시 불확실성 여전...내일 증시 회복 전략은?",
-      "description": "✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB\n========================\n🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🥩 박미란 함박 28개 최초, 2만원대!\n👉 https://web.rethinkmall.com/link/22352\n🧵 아놀드파마 터틀넥 5벌 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22354\n========================\n👞 [Deepp] 일상의 감각을 더하는 프리미엄 스니커즈 🌟\n☺️ 보행 누적 피로도 31.7% 감소 공식 검증 완료\n👉 https://www.deepp.co.kr/\n=======",
-      "url": "https://www.youtube.com/watch?v=42EvDoGRVBY",
-      "published": "2026-12-23T10:11:12+00:00"
-    },
-    {
-      "channel": "삼프로TV",
-      "channelShort": "삼프로",
-      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
-      "videoId": "vkV3gh7rhmE",
-      "title": "AI 투자 정점과 주가의 정점은 다르다…2027년에도 증시 상승 기회가 남아 있는 이유ㅣ홍선애, 김한진 삼프로TV 이코노미스트 [여의도 인사이트]",
-      "description": "✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB\n========================\n🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🥩 박미란 함박 28개 최초, 2만원대!\n👉 https://web.rethinkmall.com/link/22352\n🧵 아놀드파마 터틀넥 5벌 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22354\n========================\n👞 [Deepp] 일상의 감각을 더하는 프리미엄 스니커즈 🌟\n☺️ 보행 누적 피로도 31.7% 감소 공식 검증 완료\n👉 https://www.deepp.co.kr/\n=======",
-      "url": "https://www.youtube.com/watch?v=vkV3gh7rhmE",
-      "published": "2026-12-23T09:23:21+00:00"
-    },
-    {
-      "channel": "삼프로TV",
-      "channelShort": "삼프로",
-      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
-      "videoId": "DTY0R15ipkE",
-      "title": "[12월 23일 마감시황] 급등주 쫓다가 오히려 다칩니다! 연말 무리한 매수보다 현금을 확보하고 1월을 준비해야 하는 이유ㅣ홍선애, 이권희, 장우진 [클로징벨 라이브]",
-      "description": "🚨주식의 시대 제.대.로 배우자!📈\n🔥이권희의 투자 나침반을 바로 만나보세요!\n👉https://bit.ly/46OIrLB\n🚨진짜 투자의 지혜📈\n🔥범송공자 장우진의 투자서당을 바로 만나보세요!\n👉https://bit.ly/46OIrLB\n✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB\n========================\n🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🥩 박미란 함박 28개 최초, 2만원대!\n👉 https://web.rethinkmall.com/link/22352\n🧵 아놀드파마 터틀넥 5벌 최초, 3만원대!\n👉 https://web.rethinkmall.com/link",
-      "url": "https://www.youtube.com/watch?v=DTY0R15ipkE",
-      "published": "2026-12-23T08:21:43+00:00"
     }
   ]
 }
