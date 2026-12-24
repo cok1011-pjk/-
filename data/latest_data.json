@@ -5,23 +5,61 @@
       "channel": "삼프로TV",
       "shortName": "삼프로",
       "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
-      "videoCount": 0,
+      "videoCount": 5,
       "sourceNote": "RSS 제목·설명 기준 (자막 미제공)",
-      "themes": [],
+      "themes": [
+        "반도체",
+        "AI",
+        "수급"
+      ],
       "matchedStocks": [],
-      "summary": "최근 영상 RSS 미수신 (확인필요)",
-      "recentVideos": []
+      "summary": "최근 5편 수집 (RSS 제목·설명 기준): [12월 24일 마감시황] 연말 무리한 매수는 금물! 대형주로 · 오전에 오르고 오후에 밀리면 '절반' 줄이세요! 순환매 장세 ",
+      "recentVideos": [
+        {
+          "title": "[12월 24일 마감시황] 연말 무리한 매수는 금물! 대형주로 이동하는 수급과 2027년 투자 기회ㅣ홍선애, 이권희, 김장열 [클로징벨 라이브]",
+          "url": "https://www.youtube.com/watch?v=d1YP7z6X1iE",
+          "published": "2026-12-24"
+        },
+        {
+          "title": "오전에 오르고 오후에 밀리면 '절반' 줄이세요! 순환매 장세 생존 공식과 연말 전망ㅣ권다영, 김태성 아이에셋 본부장 [2시 마켓워치]",
+          "url": "https://www.youtube.com/watch?v=oczvx4_1HMM",
+          "published": "2026-12-24"
+        },
+        {
+          "title": "내년 1월엔 어떤 전략이 통할까? 성향별 연초 트레이딩 우선순위 총정리ㅣ권다영, 민재기 KB PRIME CLUB 팀장 [2시 마켓워치]",
+          "url": "https://www.youtube.com/watch?v=NI95n8QiZhc",
+          "published": "2026-12-24"
+        }
+      ]
     },
     {
       "channel": "주식단테",
       "shortName": "단테",
       "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
-      "videoCount": 0,
+      "videoCount": 5,
       "sourceNote": "RSS 제목·설명 기준 (자막 미제공)",
-      "themes": [],
+      "themes": [
+        "AI"
+      ],
       "matchedStocks": [],
-      "summary": "최근 영상 RSS 미수신 (확인필요)",
-      "recentVideos": []
+      "summary": "최근 5편 수집 (RSS 제목·설명 기준): 단타 쳤다가 스윙까지 다 먹는 '단스' 핵심 자리 · 20년차 주식고수가 전하는 수익 핵심 원리",
+      "recentVideos": [
+        {
+          "title": "단타 쳤다가 스윙까지 다 먹는 '단스' 핵심 자리",
+          "url": "https://www.youtube.com/shorts/maoP6ZJ64zo",
+          "published": "2026-12-24"
+        },
+        {
+          "title": "20년차 주식고수가 전하는 수익 핵심 원리",
+          "url": "https://www.youtube.com/watch?v=XeTpWrCsdtw",
+          "published": "2026-12-24"
+        },
+        {
+          "title": "당신이 꿈꾸던 투자자, 지금 모습과 같나요?",
+          "url": "https://www.youtube.com/shorts/0GlhCcJo140",
+          "published": "2026-12-24"
+        }
+      ]
     },
     {
       "channel": "이진우의 손에 잡히는 경제",
@@ -185,7 +223,7 @@
     }
   ],
   "macro": {
-    "updatedAtKST": "2026-12-24 16:19:04 KST",
+    "updatedAtKST": "2026-12-24 17:51:37 KST",
     "items": [
       {
         "symbol": "^GSPC",
@@ -218,17 +256,17 @@
         "symbol": "^VIX",
         "name": "VIX",
         "unit": "",
-        "price": 15.68,
-        "changePct": -9.63,
-        "date": "2026-12-23",
+        "price": 15.6,
+        "changePct": -0.51,
+        "date": "2026-12-24",
         "ok": true
       },
       {
         "symbol": "KRW=X",
         "name": "원·달러",
         "unit": "원",
-        "price": 1336.09,
-        "changePct": -0.02,
+        "price": 1335.66,
+        "changePct": -0.05,
         "date": "2026-12-24",
         "ok": true
       },
@@ -236,8 +274,8 @@
         "symbol": "CL=F",
         "name": "WTI 유가",
         "unit": "$",
-        "price": 80.76,
-        "changePct": -0.65,
+        "price": 81.0,
+        "changePct": -0.36,
         "date": "2026-12-24",
         "ok": true
       },
@@ -311,7 +349,7 @@
     }
   },
   "initialized": true,
-  "updatedAtKST": "2026-12-24 16:19:04 KST",
+  "updatedAtKST": "2026-12-24 17:51:37 KST",
   "tradeDate": "20261224",
   "marketSession": "장마감",
   "supplyStatus": "확정",
@@ -325,16 +363,16 @@
   },
   "sourceStatus": {
     "kis": {
-      "ok": true,
-      "message": "성공 (12/12종목)"
+      "ok": false,
+      "message": "인증/토큰 실패: HTTPSConnectionPool(host='openapi.koreainvestment.com', port=9443): Max retries exceeded with url: /oauth2/tokenP (Caused by ConnectTimeoutError(<HTTPSConnectio"
     },
     "news": {
       "ok": true,
       "message": "성공 (12/12종목, 후보 12건)"
     },
     "youtube": {
-      "ok": false,
-      "message": "YouTube RSS 3채널 조회 실패"
+      "ok": true,
+      "message": "성공 (3/3채널: 삼프로, 단테, 손경제, 36건)"
     },
     "dart": {
       "ok": false,
@@ -5167,7 +5205,7 @@
   ],
   "events": [
     {
-      "id": "news-322000-67039640",
+      "id": "news-322000-267847007",
       "date": "2026-12-24",
       "code": "322000",
       "name": "HD현대에너지솔루션",
@@ -5185,14 +5223,14 @@
       "status": "후보"
     },
     {
-      "id": "news-373220-580339284",
+      "id": "news-373220-962583479",
       "date": "2026-12-24",
       "code": "373220",
       "name": "LG에너지솔루션",
       "title": "K배터리 3사 ESS 수주 '순항'..연말까지 뒷심 발휘",
       "source": "머니투데이",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9zZ2Q3aEIwaWxzVmtmTUcydTJsRG1FS3ZZYnNkNWpFS0tEWDEyUGdxZHM3MGp3Y3hKa3dBVnVBZ0UzY2xpM0hwZXNRS25EN2dxSnppYkRkUGo2dWtZQmRZT1lTZ0t3VzV6ZWduUdIBckFVX3lxTFBSR05BTkJxOC1oQkNWMzR6Yjc4dDUwakRpRjlYM1kxblc2TzA2eDY0RnNBUS1GYkNqdmI2ekNwZG9sRWNoNThiVjVGVWdJUmhYaXJwYjVxTTI1LUppTzk5aWVLbG9ib0JmMTZNeW1wVzUzQQ?oc=5",
-      "pubDate": "Thu, 24 Dec 2026 04:35:58 GMT",
+      "pubDate": "Thu, 24 Dec 2026 07:38:17 GMT",
       "keywords": [
         "수주"
       ],
@@ -5203,7 +5241,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-831651553",
+      "id": "news-066570-885014835",
       "date": "2026-12-24",
       "code": "066570",
       "name": "LG전자",
@@ -5221,7 +5259,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-380525516",
+      "id": "news-121600-999755265",
       "date": "2026-12-24",
       "code": "121600",
       "name": "나노신소재",
@@ -5239,7 +5277,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-380525516",
+      "id": "news-121600-999755265",
       "date": "2026-12-24",
       "code": "121600",
       "name": "나노신소재",
@@ -5257,7 +5295,7 @@
       "status": "후보"
     },
     {
-      "id": "news-290550-900284753",
+      "id": "news-290550-570328848",
       "date": "2026-12-24",
       "code": "290550",
       "name": "디케이티",
@@ -5275,7 +5313,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-906896792",
+      "id": "news-068270-907339561",
       "date": "2026-12-24",
       "code": "068270",
       "name": "셀트리온",
@@ -5293,7 +5331,7 @@
       "status": "후보"
     },
     {
-      "id": "news-096530-478657643",
+      "id": "news-096530-987141128",
       "date": "2026-12-24",
       "code": "096530",
       "name": "씨젠",
@@ -5311,7 +5349,7 @@
       "status": "후보"
     },
     {
-      "id": "news-247540-983300978",
+      "id": "news-247540-210739116",
       "date": "2026-12-24",
       "code": "247540",
       "name": "에코프로비엠",
@@ -5329,7 +5367,7 @@
       "status": "후보"
     },
     {
-      "id": "news-003670-133313766",
+      "id": "news-003670-734320455",
       "date": "2026-12-24",
       "code": "003670",
       "name": "포스코퓨처엠",
@@ -5347,7 +5385,7 @@
       "status": "후보"
     },
     {
-      "id": "news-352820-372648830",
+      "id": "news-352820-619331376",
       "date": "2026-12-24",
       "code": "352820",
       "name": "하이브",
@@ -5365,7 +5403,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-61649339",
+      "id": "news-068270-764709635",
       "date": "2027-01-15",
       "code": "068270",
       "name": "셀트리온",
@@ -5385,6 +5423,166 @@
   ],
   "videos": [
     {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "d1YP7z6X1iE",
+      "title": "[12월 24일 마감시황] 연말 무리한 매수는 금물! 대형주로 이동하는 수급과 2027년 투자 기회ㅣ홍선애, 이권희, 김장열 [클로징벨 라이브]",
+      "description": "🚨진짜 투자의 지혜📈\n🔥김장열의 반도체·IT 투자 교실을 바로 만나보세요!\n👉https://bit.ly/46OIrLB\n🚨주식의 시대 제.대.로 배우자!📈\n🔥이권희의 투자 나침반을 바로 만나보세요!\n👉https://bit.ly/46OIrLB\n✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB \n========================\n🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🧀 카블리 치즈 5개 세트 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22374\n♨️ 에어히터 프로2 최초, 15만원대!\n👉 https://web.rethinkmall.com/",
+      "url": "https://www.youtube.com/watch?v=d1YP7z6X1iE",
+      "published": "2026-12-24T08:13:49+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "maoP6ZJ64zo",
+      "title": "단타 쳤다가 스윙까지 다 먹는 '단스' 핵심 자리",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/maoP6ZJ64zo",
+      "published": "2026-12-24T08:00:19+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "XeTpWrCsdtw",
+      "title": "20년차 주식고수가 전하는 수익 핵심 원리",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/watch?v=XeTpWrCsdtw",
+      "published": "2026-12-24T07:30:11+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "oczvx4_1HMM",
+      "title": "오전에 오르고 오후에 밀리면 '절반' 줄이세요! 순환매 장세 생존 공식과 연말 전망ㅣ권다영, 김태성 아이에셋 본부장 [2시 마켓워치]",
+      "description": "✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB \n========================\n🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🧀 카블리 치즈 5개 세트 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22374\n♨️ 에어히터 프로2 최초, 15만원대!\n👉 https://web.rethinkmall.com/link/22372\n========================\n👞 [Deepp] 일상의 감각을 더하는 프리미엄 스니커즈 🌟\n☺️ 보행 누적 피로도 31.7% 감소 공식 검증 완료\n👉 https://www.deepp.co.kr/\n======",
+      "url": "https://www.youtube.com/watch?v=oczvx4_1HMM",
+      "published": "2026-12-24T07:07:58+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "0GlhCcJo140",
+      "title": "당신이 꿈꾸던 투자자, 지금 모습과 같나요?",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/0GlhCcJo140",
+      "published": "2026-12-24T07:00:21+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "NI95n8QiZhc",
+      "title": "내년 1월엔 어떤 전략이 통할까? 성향별 연초 트레이딩 우선순위 총정리ㅣ권다영, 민재기 KB PRIME CLUB 팀장 [2시 마켓워치]",
+      "description": "✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB \n========================\n🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🧀 카블리 치즈 5개 세트 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22374\n♨️ 에어히터 프로2 최초, 15만원대!\n👉 https://web.rethinkmall.com/link/22372\n========================\n👞 [Deepp] 일상의 감각을 더하는 프리미엄 스니커즈 🌟\n☺️ 보행 누적 피로도 31.7% 감소 공식 검증 완료\n👉 https://www.deepp.co.kr/\n======",
+      "url": "https://www.youtube.com/watch?v=NI95n8QiZhc",
+      "published": "2026-12-24T06:06:39+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "E7782-tIbEY",
+      "title": "현대차 장기보유 시 꼭 알아야 할 시간 싸움 전략",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/E7782-tIbEY",
+      "published": "2026-12-24T06:00:02+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "wK6vFQPYIno",
+      "title": "1억 투자 전 반드시 체크할 매매 기준 1가지",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/wK6vFQPYIno",
+      "published": "2026-12-24T05:00:22+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "ryUJwu4tCn0",
+      "title": "메리~크리스마스 국장 산타 선물 주시나요?!ㅣ2026.12.24(목) 하이라이트",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/watch?v=ryUJwu4tCn0",
+      "published": "2026-12-24T04:28:29+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "AnGCD34-6ik",
+      "title": "🎄 연말 배당 막차부터 1월 효과까지…과거 20년 연말·연초 수익률에서 찾는 투자 전략ㅣ명민준, 박가영, 황유현 [주린이 구조대]",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🧀 카블리 치즈 5개 세트 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22375\n♨️ 에어히터 프로2 최초, 15만원대!\n👉 https://web.rethinkmall.com/link/22373\n========================\n👞 [Deepp] 일상의 감각을 더하는 프리미엄 스니커즈 🌟\n☺️ 보행 누적 피로도 31.7% 감소 공식 검증 완료\n👉 https://www.deepp.co.kr/\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https",
+      "url": "https://www.youtube.com/watch?v=AnGCD34-6ik",
+      "published": "2026-12-24T04:19:33+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "yj-DlAxOuvI",
+      "title": "코인 자체보다 산업 확장 주목…토큰화·스테이블코인 시대의 투자 기준은? | 서동주, 김동환, 정준영 벤처캐피탈리스트 팀장 [크립토 PLUS]",
+      "description": "📢 한화투자증권 리서치센터 디지털자산 정책 인사이트 보러가기 (11월)\n\nhttps://blog.naver.com/PostView.naver?blogId=trihanwha&logNo=224502879656&categoryNo=113&parentCategoryNo=113&from=thumbnailList",
+      "url": "https://www.youtube.com/watch?v=yj-DlAxOuvI",
+      "published": "2026-12-24T03:27:14+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "Xg3Gzysp6ZU",
+      "title": "[26.12.24 오전 방송 전체보기] PCE 예상 상회·유가 하락 속 뉴욕증시 3대지수 반등...트럼프, 칩법 거부권 시사",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🧀 카블리 치즈 5개 세트 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22374\n♨️ 에어히터 프로2 최초, 15만원대!\n👉 https://web.rethinkmall.com/link/22372\n========================\n👞 [Deepp] 일상의 감각을 더하는 프리미엄 스니커즈 🌟\n☺️ 보행 누적 피로도 31.7% 감소 공식 검증 완료\n👉 https://www.deepp.co.kr/\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https",
+      "url": "https://www.youtube.com/watch?v=Xg3Gzysp6ZU",
+      "published": "2026-12-24T03:23:06+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "SN_DEmlmIpA",
+      "title": "아크 체인과 무기한 선물 시장 구도...서클이 베리에이셔널에 3억 달러 투자한 이유는? | 서동주, 김동환, 박현영 뉴스1 기자 [크립토 PLUS]",
+      "description": "📢 한화투자증권 리서치센터 디지털자산 정책 인사이트 보러가기 (11월)\n\nhttps://blog.naver.com/PostView.naver?blogId=trihanwha&logNo=224502879656&categoryNo=113&parentCategoryNo=113&from=thumbnailList",
+      "url": "https://www.youtube.com/watch?v=SN_DEmlmIpA",
+      "published": "2026-12-24T03:18:31+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "AGc8iVN3hRg",
+      "title": "긍정의 변동성 온다, 1월 예측은 의미 없는 이유 | 이선엽 AFW파트너스 대표 [더블 업]",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🧀 카블리 치즈 5개 세트 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22374\n♨️ 에어히터 프로2 최초, 15만원대!\n👉 https://web.rethinkmall.com/link/22372\n========================\n👞 [Deepp] 일상의 감각을 더하는 프리미엄 스니커즈 🌟\n☺️ 보행 누적 피로도 31.7% 감소 공식 검증 완료\n👉 https://www.deepp.co.kr/\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https",
+      "url": "https://www.youtube.com/watch?v=AGc8iVN3hRg",
+      "published": "2026-12-24T03:12:38+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "VrrgiMvwJlk",
+      "title": "'연말 까지 횡보' 순환매 눈치 게임 이기는 법은? | 이주연 M인베스트먼트 대표 [더블 체크]",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🧀 카블리 치즈 5개 세트 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22374\n♨️ 에어히터 프로2 최초, 15만원대!\n👉 https://web.rethinkmall.com/link/22372\n========================\n👞 [Deepp] 일상의 감각을 더하는 프리미엄 스니커즈 🌟\n☺️ 보행 누적 피로도 31.7% 감소 공식 검증 완료\n👉 https://www.deepp.co.kr/\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https",
+      "url": "https://www.youtube.com/watch?v=VrrgiMvwJlk",
+      "published": "2026-12-24T03:04:03+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "9tMAgaP7pF0",
+      "title": "올해 증시가 알려준 투자 교훈...2027년 ETF 6:4 포트폴리오, 그 전략은? | 박현지 NH투자증권 과장 [아침N투자]",
+      "description": "🏦연금부터 절세까지! 연금솔루션 종합상담 바로가기!\n👉https://naver.me/5mvcvsOL\n\n NH와 함께하는 ETF 사연접수\n👉https://docs.google.com/forms/d/e/1FAIpQLScrsJh9uAnp5nnOZc5tKPupJCsHRApM0F_PO7pICu0T8nZTiQ/viewform\n\nAI 컨설턴트 서아인 만나러 가기\n👉https://youtube.com/playlist?list=PLpuIUHDeW76P5s0BRnG712psHSzJTr0bf&si=xpqqG_CqvG9IluQf",
+      "url": "https://www.youtube.com/watch?v=9tMAgaP7pF0",
+      "published": "2026-12-24T02:41:31+00:00"
+    },
+    {
       "channel": "이진우의 손에 잡히는 경제",
       "channelShort": "손경제",
       "channelId": "UCiYbaVEODktcsh09454Grow",
@@ -5395,6 +5593,16 @@
       "published": "2026-12-24T01:05:16+00:00"
     },
     {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "llc4ZcRzOrA",
+      "title": "오르면 또 떨어지는 코스피, 그럼에도 상승을 전망하는 이유는? | 박병창 MP파트너스 대표 [마켓 인사이드]",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🧀 카블리 치즈 5개 세트 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22374\n♨️ 에어히터 프로2 최초, 15만원대!\n👉 https://web.rethinkmall.com/link/22372\n========================\n👞 [Deepp] 일상의 감각을 더하는 프리미엄 스니커즈 🌟\n☺️ 보행 누적 피로도 31.7% 감소 공식 검증 완료\n👉 https://www.deepp.co.kr/\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https",
+      "url": "https://www.youtube.com/watch?v=llc4ZcRzOrA",
+      "published": "2026-12-24T00:09:09+00:00"
+    },
+    {
       "channel": "이진우의 손에 잡히는 경제",
       "channelShort": "손경제",
       "channelId": "UCiYbaVEODktcsh09454Grow",
@@ -5403,6 +5611,16 @@
       "description": "#한국은행 #기준금리 #금리인상 #추가금리인상 #금리전망 #고금리 #금융안정보고서 #서울아파트 #서울집값 #아파트값 #집값하락 #부동산 #부동산전망 #부동산시장 #부동산정책 #주택공급 #공급부족 #아파트입주 #주택담보대출 #대출규제 #가계부채 #건설주 #AI #인공지능 #AI에이전트 #AI결제 #챗GPT #오픈AI #앤트로픽 #클로드 #구글 #AI안전성 #AI규제 #신용카드 #카드사 #신한카드 #하나카드 #BC카드 #금융위원회 #핀테크 #간편결제 #헌법재판소 #헌재 #대법원 #재판소원 #헌법소원 #사법개혁 #공정거래위원회 #공정위 #과징금 #녹십자 #기업규제 #국내증시 #주식투자 #이진우 #손에잡히는경제\n\n※진행: 이진우 기자\n\n[깊이 있는 경제뉴스]\n1) 금리 인상 효과 분석한 한은.. 집값 얼마나 잡힐까",
       "url": "https://www.youtube.com/watch?v=iboItFcnZBg",
       "published": "2026-12-24T00:05:44+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "8VFJIwdLyZw",
+      "title": "미 재무 \"중국과 무역 휴전 6개월 연장\" vs 중국 \"희토류 보복 검토\" | 공공기관 174곳 지방 이전…균형 발전 vs 선정기준 논란 | 권순우 삼프로TV 취재팀장 [뉴스3]",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🧀 카블리 치즈 5개 세트 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22374\n♨️ 에어히터 프로2 최초, 15만원대!\n👉 https://web.rethinkmall.com/link/22372\n========================\n👞 [Deepp] 일상의 감각을 더하는 프리미엄 스니커즈 🌟\n☺️ 보행 누적 피로도 31.7% 감소 공식 검증 완료\n👉 https://www.deepp.co.kr/\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https",
+      "url": "https://www.youtube.com/watch?v=8VFJIwdLyZw",
+      "published": "2026-12-23T23:29:39+00:00"
     },
     {
       "channel": "이진우의 손에 잡히는 경제",
@@ -5425,6 +5643,56 @@
       "published": "2026-12-23T09:00:32+00:00"
     },
     {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "-A5nQVl-1EU",
+      "title": "각도만 봤는데 완벽한 바닥 신호 떴습니다",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/-A5nQVl-1EU",
+      "published": "2026-12-23T09:00:15+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "006rS0I89WA",
+      "title": "단타하는 사람들 공감할 순간 BEST 7",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/006rS0I89WA",
+      "published": "2026-12-23T07:00:14+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "-9hsAdSYxfk",
+      "title": "수익 내고 싶다면 이 개념부터 아세요",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/-9hsAdSYxfk",
+      "published": "2026-12-23T06:00:21+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "xDsBwJeQ3BU",
+      "title": "손실 났을 때 절대 이렇게 하면 안 됩니다",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/xDsBwJeQ3BU",
+      "published": "2026-12-23T05:00:13+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "Ep1XZc1xAuQ",
+      "title": "보름 넘게 이어진 박스피…산타랠리, 오늘 밤에 달렸다!ㅣ2026.12.23(수) 하이라이트",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/watch?v=Ep1XZc1xAuQ",
+      "published": "2026-12-23T04:45:27+00:00"
+    },
+    {
       "channel": "이진우의 손에 잡히는 경제",
       "channelShort": "손경제",
       "channelId": "UCiYbaVEODktcsh09454Grow",
@@ -5443,6 +5711,16 @@
       "description": "#반도체 #반도체슈퍼사이클 #반도체사이클 #반도체전망 #삼성전자 #SK하이닉스 #마이크론 #외국인매도 #외국인투자자 #코스피 #코스닥 #국내증시 #미국증시 #2027년증시전망 #주도주 #로봇 #AI #AI버블 #닷컴버블 #기준금리 #일본금리인상 #고금리 #채권 #투자전략 #금융시장 #이선엽 #이선엽대표 #AFW파트너스 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스 #손경제 \n\n[ai를 통해 정리한 내용입니다]\n\n📈 반도체의 시대는 끝났나? 2027년 투자 전략\n최근 반도체 주가가 주춤하는 가운데 보안과 로봇, 바이오 관련 기업들이 새로운 주도주로 떠오르고 있습니다. 이선엽 대표는 이러한 흐름을 AI 산업의 성장세가 다양한 분야로 확장되는 과정으로 해석합니다. 반도체 공급과잉과 ",
       "url": "https://www.youtube.com/watch?v=bUuMkFDAadw",
       "published": "2026-12-22T11:00:33+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "SYYgUCZfl1o",
+      "title": "폭등 나온 보안주 ⸱  레전드 차트 분석",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/SYYgUCZfl1o",
+      "published": "2026-12-22T09:00:34+00:00"
     },
     {
       "channel": "이진우의 손에 잡히는 경제",
