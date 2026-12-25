@@ -185,7 +185,7 @@
     }
   ],
   "macro": {
-    "updatedAtKST": "2026-12-25 12:56:13 KST",
+    "updatedAtKST": "2026-12-25 13:41:41 KST",
     "items": [
       {
         "symbol": "^GSPC",
@@ -227,8 +227,8 @@
         "symbol": "KRW=X",
         "name": "원·달러",
         "unit": "원",
-        "price": 1333.43,
-        "changePct": -0.21,
+        "price": 1333.02,
+        "changePct": -0.24,
         "date": "2026-12-25",
         "ok": true
       },
@@ -311,7 +311,7 @@
     }
   },
   "initialized": true,
-  "updatedAtKST": "2026-12-25 12:56:13 KST",
+  "updatedAtKST": "2026-12-25 13:41:41 KST",
   "tradeDate": "20261225",
   "marketSession": "장중",
   "supplyStatus": "잠정",
@@ -747,7 +747,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/121600.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/121600.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/121600.png",
-      "updatedAtKST": "2026-12-25 12:56:13 KST"
+      "updatedAtKST": "2026-12-25 13:41:41 KST"
     },
     {
       "code": "068270",
@@ -1151,7 +1151,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/068270.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/068270.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/068270.png",
-      "updatedAtKST": "2026-12-25 12:56:13 KST"
+      "updatedAtKST": "2026-12-25 13:41:41 KST"
     },
     {
       "code": "290550",
@@ -1533,7 +1533,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/290550.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/290550.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/290550.png",
-      "updatedAtKST": "2026-12-25 12:56:13 KST"
+      "updatedAtKST": "2026-12-25 13:41:41 KST"
     },
     {
       "code": "066570",
@@ -1934,7 +1934,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/066570.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/066570.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/066570.png",
-      "updatedAtKST": "2026-12-25 12:56:13 KST"
+      "updatedAtKST": "2026-12-25 13:41:41 KST"
     },
     {
       "code": "036810",
@@ -2319,7 +2319,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/036810.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/036810.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/036810.png",
-      "updatedAtKST": "2026-12-25 12:56:13 KST"
+      "updatedAtKST": "2026-12-25 13:41:41 KST"
     },
     {
       "code": "352820",
@@ -2729,7 +2729,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/352820.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/352820.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/352820.png",
-      "updatedAtKST": "2026-12-25 12:56:13 KST"
+      "updatedAtKST": "2026-12-25 13:41:41 KST"
     },
     {
       "code": "373220",
@@ -3147,7 +3147,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/373220.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/373220.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/373220.png",
-      "updatedAtKST": "2026-12-25 12:56:13 KST"
+      "updatedAtKST": "2026-12-25 13:41:41 KST"
     },
     {
       "code": "322000",
@@ -3549,7 +3549,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/322000.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/322000.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/322000.png",
-      "updatedAtKST": "2026-12-25 12:56:13 KST"
+      "updatedAtKST": "2026-12-25 13:41:41 KST"
     },
     {
       "code": "096530",
@@ -3945,7 +3945,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/096530.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/096530.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/096530.png",
-      "updatedAtKST": "2026-12-25 12:56:13 KST"
+      "updatedAtKST": "2026-12-25 13:41:41 KST"
     },
     {
       "code": "003670",
@@ -4292,10 +4292,10 @@
           "origin": "google_news_rss"
         },
         {
-          "title": "포스코퓨처엠(003670) 11월 4주차 리포트",
-          "source": "데일리바이트",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBscXh2QTdjeGdHSDJhVy13ZzUxU0puaFJkMHNQUXlxTVg3aS1SUFhGX1hmZFhxbVhWLVVPSU00bGJybkZHcjM1MTJNTk1lTnNVYTUwM25MT1FuWHFBb2h0Ukk5dHRLYlUzZGpFOGNyLWVic283NWx2RV9Uay1ycWs?oc=5",
-          "pubDate": "Mon, 30 Nov 2026 08:00:00 GMT",
+          "title": "포스코퓨처엠, 국내 첫 LFP 양극재 대량 양산 출하",
+          "source": "코리아리포트",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE84N2xrdW53OTZTMGgzWXUwNkViY0QxU0RHRmg5WjRQbUcySElfV01BQ2pyUXREOHlkY21KT0hRbzRLUkZpaTh0LTBmMmpUZkR6REc5UjNaLTVOREN3ZXdfeGIzc2lUQ3NoeE5oOUUzeDA?oc=5",
+          "pubDate": "Tue, 22 Dec 2026 07:47:28 GMT",
           "direction": "중립/확인",
           "origin": "google_news_rss"
         }
@@ -4336,7 +4336,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/003670.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/003670.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/003670.png",
-      "updatedAtKST": "2026-12-25 12:56:13 KST"
+      "updatedAtKST": "2026-12-25 13:41:41 KST"
     },
     {
       "code": "247540",
@@ -4750,7 +4750,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/247540.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/247540.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/247540.png",
-      "updatedAtKST": "2026-12-25 12:56:13 KST"
+      "updatedAtKST": "2026-12-25 13:41:41 KST"
     },
     {
       "code": "328130",
@@ -5152,12 +5152,12 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/328130.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/328130.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/328130.png",
-      "updatedAtKST": "2026-12-25 12:56:13 KST"
+      "updatedAtKST": "2026-12-25 13:41:41 KST"
     }
   ],
   "events": [
     {
-      "id": "news-322000-859721776",
+      "id": "news-322000-717073963",
       "date": "2026-12-25",
       "code": "322000",
       "name": "HD현대에너지솔루션",
@@ -5175,7 +5175,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-182496449",
+      "id": "news-066570-668802876",
       "date": "2026-12-25",
       "code": "066570",
       "name": "LG전자",
@@ -5193,7 +5193,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-963148146",
+      "id": "news-121600-644101465",
       "date": "2026-12-25",
       "code": "121600",
       "name": "나노신소재",
@@ -5211,7 +5211,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-963148146",
+      "id": "news-121600-644101465",
       "date": "2026-12-25",
       "code": "121600",
       "name": "나노신소재",
@@ -5229,7 +5229,7 @@
       "status": "후보"
     },
     {
-      "id": "news-290550-86455133",
+      "id": "news-290550-476733628",
       "date": "2026-12-25",
       "code": "290550",
       "name": "디케이티",
@@ -5247,7 +5247,7 @@
       "status": "후보"
     },
     {
-      "id": "news-096530-868131090",
+      "id": "news-096530-408610024",
       "date": "2026-12-25",
       "code": "096530",
       "name": "씨젠",
@@ -5265,7 +5265,7 @@
       "status": "후보"
     },
     {
-      "id": "news-247540-901583237",
+      "id": "news-247540-677453738",
       "date": "2026-12-25",
       "code": "247540",
       "name": "에코프로비엠",
@@ -5283,7 +5283,7 @@
       "status": "후보"
     },
     {
-      "id": "news-003670-235918561",
+      "id": "news-003670-877432680",
       "date": "2026-12-25",
       "code": "003670",
       "name": "포스코퓨처엠",
@@ -5301,7 +5301,7 @@
       "status": "후보"
     },
     {
-      "id": "news-352820-990745574",
+      "id": "news-352820-368970784",
       "date": "2026-12-25",
       "code": "352820",
       "name": "하이브",
@@ -5319,7 +5319,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-81213832",
+      "id": "news-068270-320108056",
       "date": "2027-01-15",
       "code": "068270",
       "name": "셀트리온",
