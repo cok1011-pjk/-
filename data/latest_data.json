@@ -77,8 +77,13 @@
         "트럼프"
       ],
       "matchedStocks": [],
-      "summary": "최근 5편 수집 (RSS 제목·설명 기준): [손경제] 美 반도체 규제｜상급종합병원｜일본여행｜2026122 · 트럼프는 왜 왕따였던 푸틴 편에 섰나 - 이문영 교수 (서울대",
+      "summary": "최근 5편 수집 (RSS 제목·설명 기준): 🔴 [손경제플러스 LIVE] 산타에 숨겨진 크리스마스 경제학  · [손경제] 美 반도체 규제｜상급종합병원｜일본여행｜2026122",
       "recentVideos": [
+        {
+          "title": "🔴 [손경제플러스 LIVE] 산타에 숨겨진 크리스마스 경제학 - 이종훈 작가",
+          "url": "https://www.youtube.com/watch?v=ni99ZhnriYg",
+          "published": "2026-12-25"
+        },
         {
           "title": "[손경제] 美 반도체 규제｜상급종합병원｜일본여행｜20261225(금)",
           "url": "https://www.youtube.com/watch?v=9XmV9qXjQOM",
@@ -87,11 +92,6 @@
         {
           "title": "트럼프는 왜 왕따였던 푸틴 편에 섰나 - 이문영 교수 (서울대 통일평화연구원)",
           "url": "https://www.youtube.com/watch?v=u3NvZqn4gOA",
-          "published": "2026-12-24"
-        },
-        {
-          "title": "[손경제] 금리 인상과 집값｜AI 결제｜첫 재판소원｜20261224(목)",
-          "url": "https://www.youtube.com/watch?v=iboItFcnZBg",
           "published": "2026-12-24"
         }
       ]
@@ -208,7 +208,7 @@
     }
   ],
   "macro": {
-    "updatedAtKST": "2026-12-25 09:26:29 KST",
+    "updatedAtKST": "2026-12-25 10:33:46 KST",
     "items": [
       {
         "symbol": "^GSPC",
@@ -250,8 +250,8 @@
         "symbol": "KRW=X",
         "name": "원·달러",
         "unit": "원",
-        "price": 1332.99,
-        "changePct": -0.24,
+        "price": 1333.13,
+        "changePct": -0.23,
         "date": "2026-12-25",
         "ok": true
       },
@@ -334,7 +334,7 @@
     }
   },
   "initialized": true,
-  "updatedAtKST": "2026-12-25 09:26:29 KST",
+  "updatedAtKST": "2026-12-25 10:33:46 KST",
   "tradeDate": "20261225",
   "marketSession": "장중",
   "supplyStatus": "잠정",
@@ -770,7 +770,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/121600.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/121600.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/121600.png",
-      "updatedAtKST": "2026-12-25 09:26:29 KST"
+      "updatedAtKST": "2026-12-25 10:33:46 KST"
     },
     {
       "code": "068270",
@@ -1174,7 +1174,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/068270.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/068270.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/068270.png",
-      "updatedAtKST": "2026-12-25 09:26:29 KST"
+      "updatedAtKST": "2026-12-25 10:33:46 KST"
     },
     {
       "code": "290550",
@@ -1556,7 +1556,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/290550.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/290550.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/290550.png",
-      "updatedAtKST": "2026-12-25 09:26:29 KST"
+      "updatedAtKST": "2026-12-25 10:33:46 KST"
     },
     {
       "code": "066570",
@@ -1949,7 +1949,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/066570.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/066570.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/066570.png",
-      "updatedAtKST": "2026-12-25 09:26:29 KST"
+      "updatedAtKST": "2026-12-25 10:33:46 KST"
     },
     {
       "code": "036810",
@@ -2334,7 +2334,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/036810.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/036810.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/036810.png",
-      "updatedAtKST": "2026-12-25 09:26:29 KST"
+      "updatedAtKST": "2026-12-25 10:33:46 KST"
     },
     {
       "code": "352820",
@@ -2700,6 +2700,14 @@
           "pubDate": "Wed, 02 Dec 2026 08:00:00 GMT",
           "direction": "상향/긍정",
           "origin": "google_news_rss"
+        },
+        {
+          "title": "베스트 애널리스트가 답하다…2027 유망 종목 [스페셜 리포트]",
+          "source": "매일경제",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4yeW90NURXQndoTmIzcXRPUWNrSV9YQ19oZG55UU1DbDZ5Q2tGYW9hZElHcEIxc3lEMzFLRXpwT3NTWHoxM25qLThzTkRYOXhFbE11Vg?oc=5",
+          "pubDate": "Fri, 18 Dec 2026 02:33:04 GMT",
+          "direction": "중립/확인",
+          "origin": "google_news_rss"
         }
       ],
       "midLongTerm": {
@@ -2736,7 +2744,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/352820.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/352820.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/352820.png",
-      "updatedAtKST": "2026-12-25 09:26:29 KST"
+      "updatedAtKST": "2026-12-25 10:33:46 KST"
     },
     {
       "code": "373220",
@@ -3154,7 +3162,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/373220.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/373220.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/373220.png",
-      "updatedAtKST": "2026-12-25 09:26:29 KST"
+      "updatedAtKST": "2026-12-25 10:33:46 KST"
     },
     {
       "code": "322000",
@@ -3556,7 +3564,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/322000.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/322000.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/322000.png",
-      "updatedAtKST": "2026-12-25 09:26:29 KST"
+      "updatedAtKST": "2026-12-25 10:33:46 KST"
     },
     {
       "code": "096530",
@@ -3952,7 +3960,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/096530.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/096530.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/096530.png",
-      "updatedAtKST": "2026-12-25 09:26:29 KST"
+      "updatedAtKST": "2026-12-25 10:33:46 KST"
     },
     {
       "code": "003670",
@@ -4291,14 +4299,6 @@
       "matchedVideos": [],
       "analystNotes": [
         {
-          "title": "포스코퓨처엠(003670) 11월 4주차 리포트",
-          "source": "데일리바이트",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBscXh2QTdjeGdHSDJhVy13ZzUxU0puaFJkMHNQUXlxTVg3aS1SUFhGX1hmZFhxbVhWLVVPSU00bGJybkZHcjM1MTJNTk1lTnNVYTUwM25MT1FuWHFBb2h0Ukk5dHRLYlUzZGpFOGNyLWVic283NWx2RV9Uay1ycWs?oc=5",
-          "pubDate": "Mon, 30 Nov 2026 08:00:00 GMT",
-          "direction": "중립/확인",
-          "origin": "google_news_rss"
-        },
-        {
           "title": "[리포트 브리핑]포스코퓨처엠, 'LFP 전환, 성장영역의 확장' 목표가 260,000원 - 상상인증권",
           "source": "뉴스핌",
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA5R0NnN3NKM3ZXSGQ5THg1X2VYTVBBLWdyRDNGSXdqbVpDX0txaGljR05nY3YwdEI5akxRYnk5bHc5UzBBUkR1ZUlUT0l0YjFEVDRDbHlLeXE0cm5V?oc=5",
@@ -4343,7 +4343,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/003670.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/003670.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/003670.png",
-      "updatedAtKST": "2026-12-25 09:26:29 KST"
+      "updatedAtKST": "2026-12-25 10:33:46 KST"
     },
     {
       "code": "247540",
@@ -4757,7 +4757,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/247540.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/247540.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/247540.png",
-      "updatedAtKST": "2026-12-25 09:26:29 KST"
+      "updatedAtKST": "2026-12-25 10:33:46 KST"
     },
     {
       "code": "328130",
@@ -5159,12 +5159,12 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/328130.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/328130.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/328130.png",
-      "updatedAtKST": "2026-12-25 09:26:29 KST"
+      "updatedAtKST": "2026-12-25 10:33:46 KST"
     }
   ],
   "events": [
     {
-      "id": "news-322000-537158671",
+      "id": "news-322000-697220549",
       "date": "2026-12-25",
       "code": "322000",
       "name": "HD현대에너지솔루션",
@@ -5182,7 +5182,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-32924215",
+      "id": "news-066570-844568405",
       "date": "2026-12-25",
       "code": "066570",
       "name": "LG전자",
@@ -5200,7 +5200,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-669940657",
+      "id": "news-121600-345995578",
       "date": "2026-12-25",
       "code": "121600",
       "name": "나노신소재",
@@ -5218,7 +5218,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-669940657",
+      "id": "news-121600-345995578",
       "date": "2026-12-25",
       "code": "121600",
       "name": "나노신소재",
@@ -5236,7 +5236,7 @@
       "status": "후보"
     },
     {
-      "id": "news-290550-351491654",
+      "id": "news-290550-366256090",
       "date": "2026-12-25",
       "code": "290550",
       "name": "디케이티",
@@ -5254,7 +5254,7 @@
       "status": "후보"
     },
     {
-      "id": "news-096530-703247742",
+      "id": "news-096530-503065171",
       "date": "2026-12-25",
       "code": "096530",
       "name": "씨젠",
@@ -5272,7 +5272,7 @@
       "status": "후보"
     },
     {
-      "id": "news-247540-509279735",
+      "id": "news-247540-547554425",
       "date": "2026-12-25",
       "code": "247540",
       "name": "에코프로비엠",
@@ -5290,7 +5290,7 @@
       "status": "후보"
     },
     {
-      "id": "news-003670-598758700",
+      "id": "news-003670-626845127",
       "date": "2026-12-25",
       "code": "003670",
       "name": "포스코퓨처엠",
@@ -5308,7 +5308,7 @@
       "status": "후보"
     },
     {
-      "id": "news-352820-695346159",
+      "id": "news-352820-986431479",
       "date": "2026-12-25",
       "code": "352820",
       "name": "하이브",
@@ -5326,7 +5326,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-591202819",
+      "id": "news-068270-223797470",
       "date": "2027-01-15",
       "code": "068270",
       "name": "셀트리온",
@@ -5345,6 +5345,16 @@
     }
   ],
   "videos": [
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "ni99ZhnriYg",
+      "title": "🔴 [손경제플러스 LIVE] 산타에 숨겨진 크리스마스 경제학 - 이종훈 작가",
+      "description": "#산타 #산타클로스 #크리스마스 #성탄절 #코카콜라 #마케팅 #마케팅전략 #브랜드 #경제역사 #세계사 #미국경제 #백화점 #소비심리 #크리스마스선물 #산타마을 #핀란드 #관광산업 #이종훈작가 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스\n\n※진행: 박정호 명지대 교수\n\n◈ 방송시간\n\n- 유튜브: 매일 오전 10시 30분 ~ 11시 20분\n- 라디오: MBC 표준FM 매일 저녁 10시 5분 ~ 11시",
+      "url": "https://www.youtube.com/watch?v=ni99ZhnriYg",
+      "published": "2026-12-25T01:21:55+00:00"
+    },
     {
       "channel": "이진우의 손에 잡히는 경제",
       "channelShort": "손경제",
@@ -5694,16 +5704,6 @@
       "description": "#자동차 #전기차 #트럼프 #현대차 #현대자동차 #자동차관련주 #자동차부품 #자동차산업 #전기차 #비야디 #테슬라 #커넥티드카 #자율주행 #미중갈등 #관세 #한미정상회담 #한미무역협상 #무역흑자 #무역적자 #주한미군 #대미투자 #반도체 #반도체수출 #삼성전자 #SK하이닉스 #반도체관련주 #국내증시 #코스피 #주식투자 #새벽배송 #새벽배송규제 #쿠팡 #마켓컬리 #컬리 #로켓배송 #택배 #택배기사 #배송기사 #야간근무 #물류산업 #물류비 #이커머스 #온라인쇼핑 #소비자물가 #이진우 #손에잡히는경제\n\n※진행: 이진우 기자\n\n[깊이 있는 경제뉴스]\n1) 美, 중국차 진입 제한법 통과.. 국내차 득실은?\n2) 무역흑자 압박하는 트럼프.. 또 대미 투자 요구?\n3) 새벽배송 근무 제한 논란.. 기사들 집단 반발도\n-김",
       "url": "https://www.youtube.com/watch?v=hYYWbRQZNvw",
       "published": "2026-12-21T00:04:27+00:00"
-    },
-    {
-      "channel": "이진우의 손에 잡히는 경제",
-      "channelShort": "손경제",
-      "channelId": "UCiYbaVEODktcsh09454Grow",
-      "videoId": "7S0wh1np9I0",
-      "title": "연남동은 OK, 성수동은 위험한 이유 - 유정수 대표 (글로우 서울)",
-      "description": "#유정수 #유정수대표 #글로우서울 #소비트렌드 #외식산업 #외식업 #자영업 #창업 #장사 #브랜드전략 #브랜딩 #출구전략 #한식 #일식 #연남동 #성수동 #젠트리피케이션 #사업 #가게 #디저트 #두바이쫀득쿠키 #두쫀쿠 #버터떡 #과일찹쌀떡 #머랭롤 #유행 #소비심리 #경험소비 #가격전략 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손경제  #손에잡히는경제플러스\n\n[ai를 통해 정리한 내용입니다]\n\n🍰 탕후루부터 두쫀쿠까지, 유행은 어떻게 돈이 될까?\n탕후루부터 두바이 쫀득쿠키, 과일 찹쌀떡, 머랭롤까지 잇따라 인기를 끈 디저트에는 공통점이 있습니다. 바로 서로 다른 식감의 조합입니다. 세계 각국의 음식과 고급 식재료가 대중화되면서 맛과 향만으로 차별화하기 어려워졌고, 새로운 식감이 소비자들의 호",
-      "url": "https://www.youtube.com/watch?v=7S0wh1np9I0",
-      "published": "2026-12-20T11:00:13+00:00"
     }
   ]
 }
