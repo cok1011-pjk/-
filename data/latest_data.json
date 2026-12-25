@@ -185,7 +185,7 @@
     }
   ],
   "macro": {
-    "updatedAtKST": "2026-12-25 12:11:19 KST",
+    "updatedAtKST": "2026-12-25 12:56:13 KST",
     "items": [
       {
         "symbol": "^GSPC",
@@ -227,8 +227,8 @@
         "symbol": "KRW=X",
         "name": "원·달러",
         "unit": "원",
-        "price": 1333.1,
-        "changePct": -0.24,
+        "price": 1333.43,
+        "changePct": -0.21,
         "date": "2026-12-25",
         "ok": true
       },
@@ -311,7 +311,7 @@
     }
   },
   "initialized": true,
-  "updatedAtKST": "2026-12-25 12:11:19 KST",
+  "updatedAtKST": "2026-12-25 12:56:13 KST",
   "tradeDate": "20261225",
   "marketSession": "장중",
   "supplyStatus": "잠정",
@@ -333,8 +333,8 @@
       "message": "성공 (12/12종목, 후보 10건)"
     },
     "youtube": {
-      "ok": true,
-      "message": "성공 (2/3채널: 삼프로, 단테, 24건)"
+      "ok": false,
+      "message": "YouTube RSS 3채널 조회 실패"
     },
     "dart": {
       "ok": false,
@@ -666,8 +666,8 @@
       "score": {
         "total": 68.0,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 68.0,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 80.0,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 68.0점으로 추천 기준(70점) 미달",
@@ -688,8 +688,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 29.0,
@@ -710,10 +710,10 @@
           "origin": "google_news_rss"
         },
         {
-          "title": "[리포트 브리핑]나노신소재, 'CNT 도전재 성장에 더해지는 태양전지 소재' NR - 상상인증권",
+          "title": "[리포트 브리핑]나노신소재, '도전재와 태양전지, 두 성장축 기대' Not Rated - 상상인증권",
           "source": "뉴스핌",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5keTFVNzFwZHpRS2dLUDg2aE96Zng4Q2NJZmNZXzk3TzcwUnhhazRPRTVFaFZZY1g4MnJkdVhiZDRWY0p6NzdIRlRPbGZlaWI0NkdMQmRXQ0NQeHFG?oc=5",
-          "pubDate": "Mon, 14 Dec 2026 03:50:00 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBzRWFaT291S1M4THgwQ3J6UjhEUUEwSDJFdnNIa1JVNnRIdEZuSTdiQ2RvR0pBQVBQOVJnTC1JNkowWkx2WDhUZEZCSUkxelBsRG8wX2xtN2hibTRM?oc=5",
+          "pubDate": "Fri, 27 Nov 2026 08:00:00 GMT",
           "direction": "상향/긍정",
           "origin": "google_news_rss"
         }
@@ -747,7 +747,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/121600.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/121600.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/121600.png",
-      "updatedAtKST": "2026-12-25 12:11:19 KST"
+      "updatedAtKST": "2026-12-25 12:56:13 KST"
     },
     {
       "code": "068270",
@@ -1053,8 +1053,8 @@
       "score": {
         "total": 66.4,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 66.4,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 78.1,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 66.4점으로 추천 기준(70점) 미달",
@@ -1075,8 +1075,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 35,
@@ -1151,7 +1151,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/068270.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/068270.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/068270.png",
-      "updatedAtKST": "2026-12-25 12:11:19 KST"
+      "updatedAtKST": "2026-12-25 12:56:13 KST"
     },
     {
       "code": "290550",
@@ -1459,8 +1459,8 @@
       "score": {
         "total": 58.6,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 58.6,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 68.9,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 58.6점으로 추천 기준(70점) 미달",
@@ -1481,8 +1481,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 29.0,
@@ -1533,7 +1533,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/290550.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/290550.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/290550.png",
-      "updatedAtKST": "2026-12-25 12:11:19 KST"
+      "updatedAtKST": "2026-12-25 12:56:13 KST"
     },
     {
       "code": "066570",
@@ -1836,8 +1836,8 @@
       "score": {
         "total": 58.2,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 58.2,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 68.5,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 58.2점으로 추천 기준(70점) 미달",
@@ -1858,8 +1858,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 20.0,
@@ -1934,7 +1934,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/066570.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/066570.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/066570.png",
-      "updatedAtKST": "2026-12-25 12:11:19 KST"
+      "updatedAtKST": "2026-12-25 12:56:13 KST"
     },
     {
       "code": "036810",
@@ -2237,8 +2237,8 @@
       "score": {
         "total": 54.6,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 54.6,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 64.2,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 54.6점으로 추천 기준(70점) 미달",
@@ -2259,8 +2259,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 20.0,
@@ -2319,7 +2319,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/036810.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/036810.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/036810.png",
-      "updatedAtKST": "2026-12-25 12:11:19 KST"
+      "updatedAtKST": "2026-12-25 12:56:13 KST"
     },
     {
       "code": "352820",
@@ -2627,8 +2627,8 @@
       "score": {
         "total": 52.0,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 52.0,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 61.2,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 52.0점으로 추천 기준(70점) 미달",
@@ -2649,8 +2649,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 15.0,
@@ -2729,7 +2729,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/352820.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/352820.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/352820.png",
-      "updatedAtKST": "2026-12-25 12:11:19 KST"
+      "updatedAtKST": "2026-12-25 12:56:13 KST"
     },
     {
       "code": "373220",
@@ -3037,8 +3037,8 @@
       "score": {
         "total": 40.6,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 40.6,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 47.8,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 40.6점으로 추천 기준(70점) 미달",
@@ -3059,8 +3059,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 9.0,
@@ -3147,7 +3147,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/373220.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/373220.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/373220.png",
-      "updatedAtKST": "2026-12-25 12:11:19 KST"
+      "updatedAtKST": "2026-12-25 12:56:13 KST"
     },
     {
       "code": "322000",
@@ -3455,8 +3455,8 @@
       "score": {
         "total": 35.6,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 35.6,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 41.9,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 35.6점으로 추천 기준(70점) 미달",
@@ -3477,8 +3477,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 9.0,
@@ -3549,7 +3549,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/322000.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/322000.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/322000.png",
-      "updatedAtKST": "2026-12-25 12:11:19 KST"
+      "updatedAtKST": "2026-12-25 12:56:13 KST"
     },
     {
       "code": "096530",
@@ -3857,8 +3857,8 @@
       "score": {
         "total": 34.4,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 34.4,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 40.5,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 34.4점으로 추천 기준(70점) 미달",
@@ -3879,8 +3879,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 9.0,
@@ -3945,7 +3945,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/096530.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/096530.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/096530.png",
-      "updatedAtKST": "2026-12-25 12:11:19 KST"
+      "updatedAtKST": "2026-12-25 12:56:13 KST"
     },
     {
       "code": "003670",
@@ -4248,8 +4248,8 @@
       "score": {
         "total": 15.8,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 15.8,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 18.6,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 15.8점으로 추천 기준(70점) 미달",
@@ -4270,8 +4270,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 0.0,
@@ -4289,6 +4289,14 @@
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA5R0NnN3NKM3ZXSGQ5THg1X2VYTVBBLWdyRDNGSXdqbVpDX0txaGljR05nY3YwdEI5akxRYnk5bHc5UzBBUkR1ZUlUT0l0YjFEVDRDbHlLeXE0cm5V?oc=5",
           "pubDate": "Fri, 27 Nov 2026 08:00:00 GMT",
           "direction": "상향/긍정",
+          "origin": "google_news_rss"
+        },
+        {
+          "title": "포스코퓨처엠(003670) 11월 4주차 리포트",
+          "source": "데일리바이트",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBscXh2QTdjeGdHSDJhVy13ZzUxU0puaFJkMHNQUXlxTVg3aS1SUFhGX1hmZFhxbVhWLVVPSU00bGJybkZHcjM1MTJNTk1lTnNVYTUwM25MT1FuWHFBb2h0Ukk5dHRLYlUzZGpFOGNyLWVic283NWx2RV9Uay1ycWs?oc=5",
+          "pubDate": "Mon, 30 Nov 2026 08:00:00 GMT",
+          "direction": "중립/확인",
           "origin": "google_news_rss"
         }
       ],
@@ -4328,7 +4336,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/003670.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/003670.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/003670.png",
-      "updatedAtKST": "2026-12-25 12:11:19 KST"
+      "updatedAtKST": "2026-12-25 12:56:13 KST"
     },
     {
       "code": "247540",
@@ -4636,8 +4644,8 @@
       "score": {
         "total": 14.6,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 14.6,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 17.2,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "제외 경고 발생: 중대 악재(유상증자), EMA448 크게 하회 + 수급 이탈",
@@ -4658,8 +4666,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 0.0,
@@ -4742,7 +4750,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/247540.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/247540.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/247540.png",
-      "updatedAtKST": "2026-12-25 12:11:19 KST"
+      "updatedAtKST": "2026-12-25 12:56:13 KST"
     },
     {
       "code": "328130",
@@ -5054,8 +5062,8 @@
       "score": {
         "total": 12.0,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 12.0,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 14.1,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "제외 경고 발생: 설거지 경고(고점권 대량매도/수급 이탈), 당일 급락(-24.7%), 5일 급락(-27.7%)",
@@ -5076,8 +5084,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 0.0,
@@ -5144,12 +5152,12 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/328130.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/328130.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/328130.png",
-      "updatedAtKST": "2026-12-25 12:11:19 KST"
+      "updatedAtKST": "2026-12-25 12:56:13 KST"
     }
   ],
   "events": [
     {
-      "id": "news-322000-62479866",
+      "id": "news-322000-859721776",
       "date": "2026-12-25",
       "code": "322000",
       "name": "HD현대에너지솔루션",
@@ -5167,7 +5175,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-838314907",
+      "id": "news-066570-182496449",
       "date": "2026-12-25",
       "code": "066570",
       "name": "LG전자",
@@ -5185,7 +5193,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-536707218",
+      "id": "news-121600-963148146",
       "date": "2026-12-25",
       "code": "121600",
       "name": "나노신소재",
@@ -5203,7 +5211,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-536707218",
+      "id": "news-121600-963148146",
       "date": "2026-12-25",
       "code": "121600",
       "name": "나노신소재",
@@ -5221,7 +5229,7 @@
       "status": "후보"
     },
     {
-      "id": "news-290550-764347346",
+      "id": "news-290550-86455133",
       "date": "2026-12-25",
       "code": "290550",
       "name": "디케이티",
@@ -5239,7 +5247,7 @@
       "status": "후보"
     },
     {
-      "id": "news-096530-207505949",
+      "id": "news-096530-868131090",
       "date": "2026-12-25",
       "code": "096530",
       "name": "씨젠",
@@ -5257,7 +5265,7 @@
       "status": "후보"
     },
     {
-      "id": "news-247540-837511487",
+      "id": "news-247540-901583237",
       "date": "2026-12-25",
       "code": "247540",
       "name": "에코프로비엠",
@@ -5275,7 +5283,7 @@
       "status": "후보"
     },
     {
-      "id": "news-003670-837036493",
+      "id": "news-003670-235918561",
       "date": "2026-12-25",
       "code": "003670",
       "name": "포스코퓨처엠",
@@ -5293,7 +5301,7 @@
       "status": "후보"
     },
     {
-      "id": "news-352820-745666229",
+      "id": "news-352820-990745574",
       "date": "2026-12-25",
       "code": "352820",
       "name": "하이브",
@@ -5311,7 +5319,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-98776892",
+      "id": "news-068270-81213832",
       "date": "2027-01-15",
       "code": "068270",
       "name": "셀트리온",
