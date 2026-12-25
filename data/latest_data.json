@@ -66,35 +66,12 @@
       "channel": "이진우의 손에 잡히는 경제",
       "shortName": "손경제",
       "channelId": "UCiYbaVEODktcsh09454Grow",
-      "videoCount": 5,
+      "videoCount": 0,
       "sourceNote": "RSS 제목·설명 기준 (자막 미제공)",
-      "themes": [
-        "반도체",
-        "AI",
-        "인공지능",
-        "금리",
-        "환율",
-        "트럼프"
-      ],
+      "themes": [],
       "matchedStocks": [],
-      "summary": "최근 5편 수집 (RSS 제목·설명 기준): 🔴 [손경제플러스 LIVE] 산타에 숨겨진 크리스마스 경제학  · [손경제] 美 반도체 규제｜상급종합병원｜일본여행｜2026122",
-      "recentVideos": [
-        {
-          "title": "🔴 [손경제플러스 LIVE] 산타에 숨겨진 크리스마스 경제학 - 이종훈 작가",
-          "url": "https://www.youtube.com/watch?v=ni99ZhnriYg",
-          "published": "2026-12-25"
-        },
-        {
-          "title": "[손경제] 美 반도체 규제｜상급종합병원｜일본여행｜20261225(금)",
-          "url": "https://www.youtube.com/watch?v=9XmV9qXjQOM",
-          "published": "2026-12-25"
-        },
-        {
-          "title": "트럼프는 왜 왕따였던 푸틴 편에 섰나 - 이문영 교수 (서울대 통일평화연구원)",
-          "url": "https://www.youtube.com/watch?v=u3NvZqn4gOA",
-          "published": "2026-12-24"
-        }
-      ]
+      "summary": "최근 영상 RSS 미수신 (확인필요)",
+      "recentVideos": []
     }
   ],
   "sectorBriefing": [
@@ -114,22 +91,6 @@
       "sampleTitles": [
         "[종목상담 주식민원처리반] CNT 도전재 사업 신규 수주 확대 '나노신소재'",
         "[종목상담 주식민원처리반] CNT 도전재 사업 신규 수주 확대 '나노신소재'"
-      ]
-    },
-    {
-      "sector": "바이오/제약",
-      "total": 2,
-      "pos": 1,
-      "neg": 0,
-      "neutral": 1,
-      "bias": "호재 우세",
-      "note": "긍정 재료(1건)가 부정(0건)보다 많아 수급 유입 시 우호적 흐름 가능",
-      "stocks": [
-        "셀트리온"
-      ],
-      "sampleTitles": [
-        "셀트리온, 4중 작용 비만신약 주요 독성시험 완료…내달 美 임상 신청",
-        "셀트리온 \"비만신약후보 독성시험 마쳐…1월 FDA에 임상 신청\""
       ]
     },
     {
@@ -206,10 +167,25 @@
       "sampleTitles": [
         "컴투스플랫폼, AI 특화 게임 백엔드 플랫폼 '하이브 액실' 출시"
       ]
+    },
+    {
+      "sector": "바이오/제약",
+      "total": 1,
+      "pos": 1,
+      "neg": 0,
+      "neutral": 0,
+      "bias": "호재 우세",
+      "note": "긍정 재료(1건)가 부정(0건)보다 많아 수급 유입 시 우호적 흐름 가능",
+      "stocks": [
+        "셀트리온"
+      ],
+      "sampleTitles": [
+        "셀트리온 \"비만신약후보 독성시험 마쳐…1월 FDA에 임상 신청\""
+      ]
     }
   ],
   "macro": {
-    "updatedAtKST": "2026-12-25 11:23:36 KST",
+    "updatedAtKST": "2026-12-25 12:11:19 KST",
     "items": [
       {
         "symbol": "^GSPC",
@@ -251,7 +227,7 @@
         "symbol": "KRW=X",
         "name": "원·달러",
         "unit": "원",
-        "price": 1333.04,
+        "price": 1333.1,
         "changePct": -0.24,
         "date": "2026-12-25",
         "ok": true
@@ -269,9 +245,9 @@
         "symbol": "^KS11",
         "name": "코스피",
         "unit": "",
-        "price": 5223.44,
-        "changePct": 0.97,
-        "date": "2026-12-23",
+        "price": 5246.43,
+        "changePct": 0.44,
+        "date": "2026-12-24",
         "ok": true
       }
     ]
@@ -335,7 +311,7 @@
     }
   },
   "initialized": true,
-  "updatedAtKST": "2026-12-25 11:23:36 KST",
+  "updatedAtKST": "2026-12-25 12:11:19 KST",
   "tradeDate": "20261225",
   "marketSession": "장중",
   "supplyStatus": "잠정",
@@ -354,11 +330,11 @@
     },
     "news": {
       "ok": true,
-      "message": "성공 (12/12종목, 후보 11건)"
+      "message": "성공 (12/12종목, 후보 10건)"
     },
     "youtube": {
       "ok": true,
-      "message": "성공 (3/3채널: 삼프로, 단테, 손경제, 36건)"
+      "message": "성공 (2/3채널: 삼프로, 단테, 24건)"
     },
     "dart": {
       "ok": false,
@@ -734,10 +710,10 @@
           "origin": "google_news_rss"
         },
         {
-          "title": "[리포트 브리핑]나노신소재, '도전재와 태양전지, 두 성장축 기대' Not Rated - 상상인증권",
+          "title": "[리포트 브리핑]나노신소재, 'CNT 도전재 성장에 더해지는 태양전지 소재' NR - 상상인증권",
           "source": "뉴스핌",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBzRWFaT291S1M4THgwQ3J6UjhEUUEwSDJFdnNIa1JVNnRIdEZuSTdiQ2RvR0pBQVBQOVJnTC1JNkowWkx2WDhUZEZCSUkxelBsRG8wX2xtN2hibTRM?oc=5",
-          "pubDate": "Fri, 27 Nov 2026 08:00:00 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5keTFVNzFwZHpRS2dLUDg2aE96Zng4Q2NJZmNZXzk3TzcwUnhhazRPRTVFaFZZY1g4MnJkdVhiZDRWY0p6NzdIRlRPbGZlaWI0NkdMQmRXQ0NQeHFG?oc=5",
+          "pubDate": "Mon, 14 Dec 2026 03:50:00 GMT",
           "direction": "상향/긍정",
           "origin": "google_news_rss"
         }
@@ -771,7 +747,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/121600.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/121600.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/121600.png",
-      "updatedAtKST": "2026-12-25 11:23:36 KST"
+      "updatedAtKST": "2026-12-25 12:11:19 KST"
     },
     {
       "code": "068270",
@@ -1094,7 +1070,7 @@
             "score": 11.0,
             "max": 20,
             "available": true,
-            "note": "관련 2건 (호재 1 / 악재 0 / 공시 0)"
+            "note": "관련 1건 (호재 1 / 악재 0 / 공시 0)"
           },
           "youtube": {
             "score": 0.0,
@@ -1175,7 +1151,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/068270.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/068270.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/068270.png",
-      "updatedAtKST": "2026-12-25 11:23:36 KST"
+      "updatedAtKST": "2026-12-25 12:11:19 KST"
     },
     {
       "code": "290550",
@@ -1557,7 +1533,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/290550.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/290550.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/290550.png",
-      "updatedAtKST": "2026-12-25 11:23:36 KST"
+      "updatedAtKST": "2026-12-25 12:11:19 KST"
     },
     {
       "code": "066570",
@@ -1958,7 +1934,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/066570.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/066570.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/066570.png",
-      "updatedAtKST": "2026-12-25 11:23:36 KST"
+      "updatedAtKST": "2026-12-25 12:11:19 KST"
     },
     {
       "code": "036810",
@@ -2343,7 +2319,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/036810.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/036810.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/036810.png",
-      "updatedAtKST": "2026-12-25 11:23:36 KST"
+      "updatedAtKST": "2026-12-25 12:11:19 KST"
     },
     {
       "code": "352820",
@@ -2753,7 +2729,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/352820.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/352820.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/352820.png",
-      "updatedAtKST": "2026-12-25 11:23:36 KST"
+      "updatedAtKST": "2026-12-25 12:11:19 KST"
     },
     {
       "code": "373220",
@@ -3097,6 +3073,14 @@
       "matchedVideos": [],
       "analystNotes": [
         {
+          "title": "iM증권 \"LG에너지솔루션 목표주가 하향, 글로벌 증시 하락 반영\"",
+          "source": "비즈니스포스트",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1BQWExcmVPeThSRWFFemExdmlscjlwU3ZhRjJkVFN6STZMNVQxbGZ0T0JFUU1Gb0JrR0xJOWtSQldMQ0taem1GRHBRdEEzaGZqcnc0bDRhRzBFZklETHA0T0Nha1laODFQYjZOUW5SVmdrTTA?oc=5",
+          "pubDate": "Tue, 01 Dec 2026 08:00:00 GMT",
+          "direction": "하향/주의",
+          "origin": "google_news_rss"
+        },
+        {
           "title": "[모닝 리포트] \"LG에너지솔루션, 북미 ESS 성장 수혜 지속…매수 유지\"",
           "source": "뉴스핌",
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1peXQ0OURwVGgxLXhqMjNLd1dOTzdIRFBxaUVEYlRrRk8tZkZFZUZkZHY0Z3dMcUxKZjRXcWN2c24ydV9iYm5UN2N1dHk3b1ViSkROOFdUWmljVmlE?oc=5",
@@ -3110,14 +3094,6 @@
           "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1yakZXQ2hFSTBoTHBUeFZXemFhakttZlFPazVVSnVqa0ZIM0h5ejR6NDkyWmdiYU0wMW9EQzFpdDFJOVlUdkJxYXRJOHdxYjhFSjU0a1V4eEMyQnc?oc=5",
           "pubDate": "Tue, 01 Dec 2026 08:00:00 GMT",
           "direction": "중립/확인",
-          "origin": "google_news_rss"
-        },
-        {
-          "title": "iM증권 \"LG에너지솔루션 목표주가 하향, 글로벌 증시 하락 반영\"",
-          "source": "비즈니스포스트",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1BQWExcmVPeThSRWFFemExdmlscjlwU3ZhRjJkVFN6STZMNVQxbGZ0T0JFUU1Gb0JrR0xJOWtSQldMQ0taem1GRHBRdEEzaGZqcnc0bDRhRzBFZklETHA0T0Nha1laODFQYjZOUW5SVmdrTTA?oc=5",
-          "pubDate": "Tue, 01 Dec 2026 01:15:21 GMT",
-          "direction": "하향/주의",
           "origin": "google_news_rss"
         },
         {
@@ -3171,7 +3147,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/373220.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/373220.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/373220.png",
-      "updatedAtKST": "2026-12-25 11:23:36 KST"
+      "updatedAtKST": "2026-12-25 12:11:19 KST"
     },
     {
       "code": "322000",
@@ -3573,7 +3549,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/322000.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/322000.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/322000.png",
-      "updatedAtKST": "2026-12-25 11:23:36 KST"
+      "updatedAtKST": "2026-12-25 12:11:19 KST"
     },
     {
       "code": "096530",
@@ -3969,7 +3945,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/096530.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/096530.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/096530.png",
-      "updatedAtKST": "2026-12-25 11:23:36 KST"
+      "updatedAtKST": "2026-12-25 12:11:19 KST"
     },
     {
       "code": "003670",
@@ -4314,22 +4290,6 @@
           "pubDate": "Fri, 27 Nov 2026 08:00:00 GMT",
           "direction": "상향/긍정",
           "origin": "google_news_rss"
-        },
-        {
-          "title": "포스코퓨처엠(003670) 11월 4주차 리포트",
-          "source": "데일리바이트",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBscXh2QTdjeGdHSDJhVy13ZzUxU0puaFJkMHNQUXlxTVg3aS1SUFhGX1hmZFhxbVhWLVVPSU00bGJybkZHcjM1MTJNTk1lTnNVYTUwM25MT1FuWHFBb2h0Ukk5dHRLYlUzZGpFOGNyLWVic283NWx2RV9Uay1ycWs?oc=5",
-          "pubDate": "Mon, 30 Nov 2026 08:00:00 GMT",
-          "direction": "중립/확인",
-          "origin": "google_news_rss"
-        },
-        {
-          "title": "포스코퓨처엠, 국내 첫 LFP 양극재 대량 양산 출하",
-          "source": "코리아리포트",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE84N2xrdW53OTZTMGgzWXUwNkViY0QxU0RHRmg5WjRQbUcySElfV01BQ2pyUXREOHlkY21KT0hRbzRLUkZpaTh0LTBmMmpUZkR6REc5UjNaLTVOREN3ZXdfeGIzc2lUQ3NoeE5oOUUzeDA?oc=5",
-          "pubDate": "Tue, 22 Dec 2026 07:47:28 GMT",
-          "direction": "중립/확인",
-          "origin": "google_news_rss"
         }
       ],
       "midLongTerm": {
@@ -4368,7 +4328,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/003670.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/003670.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/003670.png",
-      "updatedAtKST": "2026-12-25 11:23:36 KST"
+      "updatedAtKST": "2026-12-25 12:11:19 KST"
     },
     {
       "code": "247540",
@@ -4782,7 +4742,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/247540.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/247540.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/247540.png",
-      "updatedAtKST": "2026-12-25 11:23:36 KST"
+      "updatedAtKST": "2026-12-25 12:11:19 KST"
     },
     {
       "code": "328130",
@@ -5184,12 +5144,12 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/328130.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/328130.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/328130.png",
-      "updatedAtKST": "2026-12-25 11:23:36 KST"
+      "updatedAtKST": "2026-12-25 12:11:19 KST"
     }
   ],
   "events": [
     {
-      "id": "news-322000-985989091",
+      "id": "news-322000-62479866",
       "date": "2026-12-25",
       "code": "322000",
       "name": "HD현대에너지솔루션",
@@ -5207,7 +5167,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-971055894",
+      "id": "news-066570-838314907",
       "date": "2026-12-25",
       "code": "066570",
       "name": "LG전자",
@@ -5225,7 +5185,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-501929939",
+      "id": "news-121600-536707218",
       "date": "2026-12-25",
       "code": "121600",
       "name": "나노신소재",
@@ -5243,7 +5203,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-501929939",
+      "id": "news-121600-536707218",
       "date": "2026-12-25",
       "code": "121600",
       "name": "나노신소재",
@@ -5261,7 +5221,7 @@
       "status": "후보"
     },
     {
-      "id": "news-290550-625044918",
+      "id": "news-290550-764347346",
       "date": "2026-12-25",
       "code": "290550",
       "name": "디케이티",
@@ -5279,25 +5239,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-39502568",
-      "date": "2026-12-25",
-      "code": "068270",
-      "name": "셀트리온",
-      "title": "셀트리온, 4중 작용 비만신약 주요 독성시험 완료…내달 美 임상 신청",
-      "source": "팜이데일리",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOc3JnTkhoOUJzUXVrQzZNY2hsRzZhQ0hGTkJaaGdja01tMWRJU3ZoYm1reTMwSGdwNVBKZHdfeHZvM0V6T19EVzViZE84Vm9qWGlRcFE3d0V1b2dCQlNTVDdGZnZrRWV4M2NqWHJRNHpsSnZoeWUtTFlPa0paRUJCNXJQNA?oc=5",
-      "pubDate": "Tue, 22 Dec 2026 07:15:49 GMT",
-      "keywords": [
-        "임상"
-      ],
-      "impact": "중립",
-      "direction": "관망/확인",
-      "impactBasis": "방향성 중립 키워드 — 실제 발표 수치·계약 규모 및 시장 반응 확인 권장",
-      "type": "news",
-      "status": "후보"
-    },
-    {
-      "id": "news-096530-983935818",
+      "id": "news-096530-207505949",
       "date": "2026-12-25",
       "code": "096530",
       "name": "씨젠",
@@ -5315,7 +5257,7 @@
       "status": "후보"
     },
     {
-      "id": "news-247540-719286649",
+      "id": "news-247540-837511487",
       "date": "2026-12-25",
       "code": "247540",
       "name": "에코프로비엠",
@@ -5333,7 +5275,7 @@
       "status": "후보"
     },
     {
-      "id": "news-003670-565057059",
+      "id": "news-003670-837036493",
       "date": "2026-12-25",
       "code": "003670",
       "name": "포스코퓨처엠",
@@ -5351,7 +5293,7 @@
       "status": "후보"
     },
     {
-      "id": "news-352820-999057754",
+      "id": "news-352820-745666229",
       "date": "2026-12-25",
       "code": "352820",
       "name": "하이브",
@@ -5369,7 +5311,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-376384130",
+      "id": "news-068270-98776892",
       "date": "2027-01-15",
       "code": "068270",
       "name": "셀트리온",
@@ -5399,26 +5341,6 @@
       "published": "2026-12-25T02:00:35+00:00"
     },
     {
-      "channel": "이진우의 손에 잡히는 경제",
-      "channelShort": "손경제",
-      "channelId": "UCiYbaVEODktcsh09454Grow",
-      "videoId": "ni99ZhnriYg",
-      "title": "🔴 [손경제플러스 LIVE] 산타에 숨겨진 크리스마스 경제학 - 이종훈 작가",
-      "description": "#산타 #산타클로스 #크리스마스 #성탄절 #코카콜라 #마케팅 #마케팅전략 #브랜드 #경제역사 #세계사 #미국경제 #백화점 #소비심리 #크리스마스선물 #산타마을 #핀란드 #관광산업 #이종훈작가 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스\n\n※진행: 박정호 명지대 교수\n\n◈ 방송시간\n\n- 유튜브: 매일 오전 10시 30분 ~ 11시 20분\n- 라디오: MBC 표준FM 매일 저녁 10시 5분 ~ 11시",
-      "url": "https://www.youtube.com/watch?v=ni99ZhnriYg",
-      "published": "2026-12-25T01:21:55+00:00"
-    },
-    {
-      "channel": "이진우의 손에 잡히는 경제",
-      "channelShort": "손경제",
-      "channelId": "UCiYbaVEODktcsh09454Grow",
-      "videoId": "9XmV9qXjQOM",
-      "title": "[손경제] 美 반도체 규제｜상급종합병원｜일본여행｜20261225(금)",
-      "description": "#트럼프 #시진핑 #미중무역전쟁 #미중무역협상 #무역휴전 #미중갈등 #반도체 #반도체산업 #반도체관련주 #반도체장비 #삼성전자 #SK하이닉스 #엔비디아 #마이크론 #ASML #TSMC #AMD #AI반도체 #인공지능 #희토류 #미국증시 #나스닥 #뉴욕증시 #미국주식 #국내증시 #코스피 #주식투자 #상급종합병원 #대학병원 #종합병원 #건강보험 #실손보험 #보험금 #진료비 #의료비 #의료정책 #엔저 #엔화 #환율 #일본경제 #일본여행 #일본쇼핑 #해외여행 #항공주 #대한항공 #제주항공 #항공권 #저가항공 #이진우 #손에잡히는경제\n\n※진행: 이진우 기자\n\n[깊이 있는 경제뉴스]\n1) 미중 무역휴전 6개월 연장.. 韓 반도체 영향은?\n2) 상급종합병원 47곳 지정.. 진료비·보험금 변화는?\n3) 한일 항공 여객 3",
-      "url": "https://www.youtube.com/watch?v=9XmV9qXjQOM",
-      "published": "2026-12-25T00:03:06+00:00"
-    },
-    {
       "channel": "삼프로TV",
       "channelShort": "삼프로",
       "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
@@ -5437,16 +5359,6 @@
       "description": "🚨주식 제대로 배우자🚨\n🔥이지환의 이지한 주식 수업🔥\n삼프로 구독 서비스를 바로 만나보세요\n👉https://bit.ly/46OIrLB\n✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB \n========================\n🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🧀 카블리 치즈 5개 세트 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22374\n♨️ 에어히터 프로2 최초, 15만원대!\n👉 https://web.rethinkmall.com/link/22372\n========================\n👞 [Deepp] 일상의 감각을 더하는 프",
       "url": "https://www.youtube.com/watch?v=BTHD4Cxg1RE",
       "published": "2026-12-24T12:00:22+00:00"
-    },
-    {
-      "channel": "이진우의 손에 잡히는 경제",
-      "channelShort": "손경제",
-      "channelId": "UCiYbaVEODktcsh09454Grow",
-      "videoId": "u3NvZqn4gOA",
-      "title": "트럼프는 왜 왕따였던 푸틴 편에 섰나 - 이문영 교수 (서울대 통일평화연구원)",
-      "description": "#미중러 #미국 #중국 #러시아 #트럼프 #푸틴 #시진핑 #젤렌스키 #우크라이나 #러시아우크라이나전쟁 #종전협상 #G20 #G20정상회의 #세계질서 #국제정세 #국제외교 #지정학 #미러관계 #미중관계 #중러관계 #유럽 #얄타회담 #러시아경제 #대러제재 #러시아진출기업 #이문영 #이문영교수 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스\n\n[ai를 통해 정리한 내용입니다]\n\n🌏 미·중·러의 밀착, 달라지는 세계 질서\n미국 마이애미에서 열린 G20 정상회의를 통해 국제사회의 달라진 힘의 균형이 드러났습니다. 트럼프 대통령은 다자주의보다 자국의 이익을 앞세운 거래 외교에 집중했고, 시진핑과의 관계 개선은 물론 푸틴의 외교적 복귀에도 힘을 실어주고 있습니다. 특히 러시아·우크라이나 전쟁",
-      "url": "https://www.youtube.com/watch?v=u3NvZqn4gOA",
-      "published": "2026-12-24T11:00:23+00:00"
     },
     {
       "channel": "삼프로TV",
@@ -5609,36 +5521,6 @@
       "published": "2026-12-24T03:23:06+00:00"
     },
     {
-      "channel": "이진우의 손에 잡히는 경제",
-      "channelShort": "손경제",
-      "channelId": "UCiYbaVEODktcsh09454Grow",
-      "videoId": "iboItFcnZBg",
-      "title": "[손경제] 금리 인상과 집값｜AI 결제｜첫 재판소원｜20261224(목)",
-      "description": "#한국은행 #기준금리 #금리인상 #추가금리인상 #금리전망 #고금리 #금융안정보고서 #서울아파트 #서울집값 #아파트값 #집값하락 #부동산 #부동산전망 #부동산시장 #부동산정책 #주택공급 #공급부족 #아파트입주 #주택담보대출 #대출규제 #가계부채 #건설주 #AI #인공지능 #AI에이전트 #AI결제 #챗GPT #오픈AI #앤트로픽 #클로드 #구글 #AI안전성 #AI규제 #신용카드 #카드사 #신한카드 #하나카드 #BC카드 #금융위원회 #핀테크 #간편결제 #헌법재판소 #헌재 #대법원 #재판소원 #헌법소원 #사법개혁 #공정거래위원회 #공정위 #과징금 #녹십자 #기업규제 #국내증시 #주식투자 #이진우 #손에잡히는경제\n\n※진행: 이진우 기자\n\n[깊이 있는 경제뉴스]\n1) 금리 인상 효과 분석한 한은.. 집값 얼마나 잡힐까",
-      "url": "https://www.youtube.com/watch?v=iboItFcnZBg",
-      "published": "2026-12-24T00:05:44+00:00"
-    },
-    {
-      "channel": "이진우의 손에 잡히는 경제",
-      "channelShort": "손경제",
-      "channelId": "UCiYbaVEODktcsh09454Grow",
-      "videoId": "NvAz4xTkSjQ",
-      "title": "GTX가 결국 서울 공동화 만듭니다 - 최진석 철도경제연구소장",
-      "description": "#국가철도망구축계획 #5차국가철도망구축계획 #철도망 #철도투자 #GTX #GTXA #GTXB #GTXC #GTXD #GTXE #GTXF #수도권광역급행철도 #수도권 #수도권교통 #교통망 #광역철도 #철도노선 #철도사업 #철도경제 #철도사업성 #예비타당성조사 #김포골드라인 #역세권 #부동산 #수도권부동산 #교통호재 #지역개발 #지방철도 #균형발전 #최진석 #최진석소장 #철도경제연구소 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스\n\n[ai를 통해 정리한 내용입니다]\n\n🚄 100조 원 철도망 계획, 최대 수혜 지역은 어디?\n신규 사업 규모만 100조 원이 넘는 제5차 국가철도망 구축계획이 발표되면서 전국의 교통망과 지역경제에 어떤 변화가 찾아올지 관심이 집중되고 있습니다. 이번 계획",
-      "url": "https://www.youtube.com/watch?v=NvAz4xTkSjQ",
-      "published": "2026-12-23T11:00:32+00:00"
-    },
-    {
-      "channel": "이진우의 손에 잡히는 경제",
-      "channelShort": "손경제",
-      "channelId": "UCiYbaVEODktcsh09454Grow",
-      "videoId": "ZNdaU8w2PXA",
-      "title": "프랑스, 국가부도 오나? - 하수정 경제 전문 기자",
-      "description": "#프랑스 #프랑스경제 #프랑스백화점 #BHV #쉬인 #테무 #프랑스다이소 #기업도산 #경기침체 #소비침체 #재정적자 #국가부채 #유럽경제 #하수정 #하수정기자 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스\n\n[ai를 통해 정리한 내용입니다]\n\n🇫🇷 170년 백화점도 무너졌다…프랑스 경제의 위기\n프랑스의 170년 역사를 자랑하는 BHV 마레 백화점이 폐점 위기에 놓였습니다. 경영난을 극복하기 위해 중국 초저가 패션 브랜드 쉬인을 입점시켰지만, 오히려 소비자들의 거센 반발과 기존 입점 브랜드들의 이탈을 초래하면서 경영 상황은 더욱 악화됐습니다. 문제는 이러한 위기가 개별 기업의 경영 실패를 넘어 프랑스 경제 전반으로 확산되고 있다는 점입니다. 에너지 가격 상승과 고용시장 악화로 가",
-      "url": "https://www.youtube.com/watch?v=ZNdaU8w2PXA",
-      "published": "2026-12-23T09:00:32+00:00"
-    },
-    {
       "channel": "주식단테",
       "channelShort": "단테",
       "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
@@ -5687,66 +5569,6 @@
       "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
       "url": "https://www.youtube.com/watch?v=Ep1XZc1xAuQ",
       "published": "2026-12-23T04:45:27+00:00"
-    },
-    {
-      "channel": "이진우의 손에 잡히는 경제",
-      "channelShort": "손경제",
-      "channelId": "UCiYbaVEODktcsh09454Grow",
-      "videoId": "H4eSnafTOlI",
-      "title": "[손경제] 50조 민생 대책｜'GPT-에이다' 공개｜20261223(수)",
-      "description": "#경제성장률 #한국경제 #경제전망 #경제정책 #민생대책 #민생지원 #내수경기 #내수회복 #경기부양 #양극화 #정부예산 #재정정책 #공공일자리 #일자리 #서민금융 #채무조정 #채무탕감 #새출발기금 #새도약기금 #소상공인 #자영업자 #저신용자 #정책금융 #공공주택 #임대주택 #부동산 #주거정책 #한국은행 #반도체 #반도체수출 #삼성전자 #SK하이닉스 #오픈AI #챗GPT #샘올트먼 #GPT에이다 #앤트로픽 #클로드 #엔비디아 #젠슨황 #일론머스크 #인공지능 #AI #AI산업 #AI투자 #AI반도체 #AI기업 #AI양극화 #AI기술 #AI경쟁 #AI관련주 #기업공개 #미국증시 #미국주식 #나스닥 #빅테크 #스타트업 #이진우 #손에잡히는경제\n\n※진행: 이진우 기자\n\n[깊이 있는 경제뉴스]\n1) 정부, 50조 민생 ",
-      "url": "https://www.youtube.com/watch?v=H4eSnafTOlI",
-      "published": "2026-12-23T00:06:52+00:00"
-    },
-    {
-      "channel": "이진우의 손에 잡히는 경제",
-      "channelShort": "손경제",
-      "channelId": "UCiYbaVEODktcsh09454Grow",
-      "videoId": "bUuMkFDAadw",
-      "title": "한국 증시 저평가, 만회할 기회는 이때 옵니다 - 이선엽 AFW파트너스 대표",
-      "description": "#반도체 #반도체슈퍼사이클 #반도체사이클 #반도체전망 #삼성전자 #SK하이닉스 #마이크론 #외국인매도 #외국인투자자 #코스피 #코스닥 #국내증시 #미국증시 #2027년증시전망 #주도주 #로봇 #AI #AI버블 #닷컴버블 #기준금리 #일본금리인상 #고금리 #채권 #투자전략 #금융시장 #이선엽 #이선엽대표 #AFW파트너스 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스 #손경제 \n\n[ai를 통해 정리한 내용입니다]\n\n📈 반도체의 시대는 끝났나? 2027년 투자 전략\n최근 반도체 주가가 주춤하는 가운데 보안과 로봇, 바이오 관련 기업들이 새로운 주도주로 떠오르고 있습니다. 이선엽 대표는 이러한 흐름을 AI 산업의 성장세가 다양한 분야로 확장되는 과정으로 해석합니다. 반도체 공급과잉과 ",
-      "url": "https://www.youtube.com/watch?v=bUuMkFDAadw",
-      "published": "2026-12-22T11:00:33+00:00"
-    },
-    {
-      "channel": "이진우의 손에 잡히는 경제",
-      "channelShort": "손경제",
-      "channelId": "UCiYbaVEODktcsh09454Grow",
-      "videoId": "jMPYjDEIx-o",
-      "title": "[손경제] 인력 불균형｜구리·로봇 급락｜소프트뱅크 자금난｜20261222(화)",
-      "description": "#손정의 #소프트뱅크 #오픈AI #챗GPT #엔비디아 #앤트로픽 #AI #인공지능 #AI투자 #AI버블 #AI거품 #AI관련주 #AI데이터센터 #데이터센터 #스타게이트 #알리바바 #일본증시 #미국증시 #나스닥 #기술주 #미국주식 #해외주식 #서학개미 #반도체 #삼성전자 #SK하이닉스 #반도체관련주 #구리 #구리가격 #구리관련주 #구리ETF #원자재 #원자재투자 #철강 #철강주 #전력망 #전력관련주 #전선관련주 #로봇 #로봇관련주 #휴머노이드 #피지컬AI #중국로봇 #중국증시 #중국경제 #분산투자 #주식투자 #국내증시 #코스피 #코스닥 #인력난 #노동시장 #청년취업 #청년일자리 #취업난 #수도권집중 #지방소멸 #인구감소 #외국인근로자 #공공기관지방이전 #고령화 #한국경제 #이진우 #손에잡히는경제\n\n※진행: 이",
-      "url": "https://www.youtube.com/watch?v=jMPYjDEIx-o",
-      "published": "2026-12-22T00:06:32+00:00"
-    },
-    {
-      "channel": "이진우의 손에 잡히는 경제",
-      "channelShort": "손경제",
-      "channelId": "UCiYbaVEODktcsh09454Grow",
-      "videoId": "k7AR6gnOMW0",
-      "title": "[글로벌리포트] 우주에서 술 빚는 日 | 인도 탄광 사고 | 美 세차장 투자 열풍 (이혜인 기자)",
-      "description": "#글로벌리포트 #일본 #우주산업 #우주맥주 #우주사케 #닷사이 #스페이스X #국제우주정거장 #ISS #우주관광 #발효식품 #인도 #인도경제 #석탄 #탄광 #자리아 #빈곤 #빈부격차 #미국 #미국부자 #세차장 #세차장투자 #자동세차장 #사모펀드 #KKR #구독경제 #트럼프 #감세정책 #특별감가상각 #절세 #공급과잉 #이혜인 #이혜인기자 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스 #손경제\n\n[ai를 통해 정리한 내용입니다]\n\n🍺 아이템 1 (00:00) 일본은 왜 우주에서 맥주를 만들까?\n일본 기업들이 국제우주정거장에서 직접 맥주를 빚는 실험에 나섰습니다. 막대한 비용을 들여 만드는 맥주는 고작 100mL에 불과하지만, 진짜 목적은 우주에서 배양한 효모를 지구로 가져와 맥주를 ",
-      "url": "https://www.youtube.com/watch?v=k7AR6gnOMW0",
-      "published": "2026-12-21T11:00:15+00:00"
-    },
-    {
-      "channel": "이진우의 손에 잡히는 경제",
-      "channelShort": "손경제",
-      "channelId": "UCiYbaVEODktcsh09454Grow",
-      "videoId": "SjX4VE1KLWw",
-      "title": "챗GPT한테 스타크래프트 시켜봤습니다 - 김덕진 소장 (IT 커뮤니케이션 연구소)",
-      "description": "#텍코노미 #AI #인공지능 #자비스 #아이언맨 #오픈AI #OpenAI #챗GPT #ChatGPT #스카이다이브 #Skydive #아스트라 #GPT #테라 #GPTLive #AI에이전트 #컴퓨터유즈 #스타크래프트 #토큰격차 #AI구독료 #AI보안 #앤트로픽 #Anthropic #클로드 #Claude #AI연구 #AI패권 #소버린AI #국산AI #김덕진 #김덕진소장 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스\n\n[ai를 통해 정리한 내용입니다]\n\n🤖 현실판 자비스 등장, 이제 AI가 사람에게 일을 시킨다\n오픈AI가 새롭게 선보인 ‘스카이다이브’가 AI 활용의 패러다임을 바꾸고 있습니다. 실시간으로 컴퓨터 화면을 인식하고 직접 마우스와 키보드를 조작하는 것은 물론, 모르는 기능",
-      "url": "https://www.youtube.com/watch?v=SjX4VE1KLWw",
-      "published": "2026-12-21T09:00:31+00:00"
-    },
-    {
-      "channel": "이진우의 손에 잡히는 경제",
-      "channelShort": "손경제",
-      "channelId": "UCiYbaVEODktcsh09454Grow",
-      "videoId": "hYYWbRQZNvw",
-      "title": "[손경제] 中 자동차 규제｜대미 투자 압박｜새벽배송 규제｜20261221(월)",
-      "description": "#자동차 #전기차 #트럼프 #현대차 #현대자동차 #자동차관련주 #자동차부품 #자동차산업 #전기차 #비야디 #테슬라 #커넥티드카 #자율주행 #미중갈등 #관세 #한미정상회담 #한미무역협상 #무역흑자 #무역적자 #주한미군 #대미투자 #반도체 #반도체수출 #삼성전자 #SK하이닉스 #반도체관련주 #국내증시 #코스피 #주식투자 #새벽배송 #새벽배송규제 #쿠팡 #마켓컬리 #컬리 #로켓배송 #택배 #택배기사 #배송기사 #야간근무 #물류산업 #물류비 #이커머스 #온라인쇼핑 #소비자물가 #이진우 #손에잡히는경제\n\n※진행: 이진우 기자\n\n[깊이 있는 경제뉴스]\n1) 美, 중국차 진입 제한법 통과.. 국내차 득실은?\n2) 무역흑자 압박하는 트럼프.. 또 대미 투자 요구?\n3) 새벽배송 근무 제한 논란.. 기사들 집단 반발도\n-김",
-      "url": "https://www.youtube.com/watch?v=hYYWbRQZNvw",
-      "published": "2026-12-21T00:04:27+00:00"
     }
   ]
 }
