@@ -8,26 +8,27 @@
       "videoCount": 5,
       "sourceNote": "RSS 제목·설명 기준 (자막 미제공)",
       "themes": [
-        "반도체",
-        "코스피"
+        "AI",
+        "코스피",
+        "외국인"
       ],
       "matchedStocks": [],
-      "summary": "최근 5편 수집 (RSS 제목·설명 기준): 내년 삼전닉스, 포기해야 할까...언제 정리해요?  | 문서진 · 사이드카 107회·서킷 16번…역대급 변동성 장세 끝! 202",
+      "summary": "최근 5편 수집 (RSS 제목·설명 기준): 외국인 260조 던진 2026년 끝...2027년 삼전·하닉  · “현금도 종목이다” 2027년, 기회를 잡으려면 남겨둘 것 |",
       "recentVideos": [
+        {
+          "title": "외국인 260조 던진 2026년 끝...2027년 삼전·하닉 반등할 진짜 변곡점은? | 박지훈 NH투자증권 부장, 전병하 NH투자증권 연구위원 [아침N투자]",
+          "url": "https://www.youtube.com/watch?v=IyzxkNN73rc",
+          "published": "2026-12-30"
+        },
+        {
+          "title": "“현금도 종목이다” 2027년, 기회를 잡으려면 남겨둘 것 | 황승택 하나증권 리서치센터장 [더블업]",
+          "url": "https://www.youtube.com/watch?v=Z-cCO1Z9uro",
+          "published": "2026-12-30"
+        },
         {
           "title": "내년 삼전닉스, 포기해야 할까...언제 정리해요?  | 문서진 시너지인사이트랩 대표 [더블 체크]",
           "url": "https://www.youtube.com/watch?v=2DDL0W5Lf2U",
           "published": "2026-12-30"
-        },
-        {
-          "title": "사이드카 107회·서킷 16번…역대급 변동성 장세 끝! 2027년 새해 증시 핵심 관전 포인트는? | 이지환 오로라투자자문 대표 [마켓 인사이드]",
-          "url": "https://www.youtube.com/watch?v=Vev0WS_6QN0",
-          "published": "2026-12-30"
-        },
-        {
-          "title": "올해 개미들 29조 손실…코스피 7764 가야 본전 찾아 | 연봉 8,500만원 연 55만원 감세…\"사장님, 밥값은 25만 원 상향입니다\" | 권순우 삼프로TV 취재팀장 [뉴스3]",
-          "url": "https://www.youtube.com/watch?v=IxLdVQIqro4",
-          "published": "2026-12-29"
         }
       ]
     },
@@ -35,30 +36,12 @@
       "channel": "주식단테",
       "shortName": "단테",
       "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
-      "videoCount": 5,
+      "videoCount": 0,
       "sourceNote": "RSS 제목·설명 기준 (자막 미제공)",
-      "themes": [
-        "AI"
-      ],
+      "themes": [],
       "matchedStocks": [],
-      "summary": "최근 5편 수집 (RSS 제목·설명 기준): [프리맨] 대장주 시황 LIVE 말하는대로~ 추천만 하면 가네 · 안랩 또는 보안주 못 산 사람 꼭 보셔야 합니다",
-      "recentVideos": [
-        {
-          "title": "[프리맨] 대장주 시황 LIVE 말하는대로~ 추천만 하면 가네요!?ㅣ2026.12.30.(수)",
-          "url": "https://www.youtube.com/watch?v=xMVxQ9WbO9k",
-          "published": "2026-12-29"
-        },
-        {
-          "title": "안랩 또는 보안주 못 산 사람 꼭 보셔야 합니다",
-          "url": "https://www.youtube.com/shorts/WLvcZpr_yRI",
-          "published": "2026-12-29"
-        },
-        {
-          "title": "단타·스윙·중장기, 딱 3가지 숫자로 끝냅니다",
-          "url": "https://www.youtube.com/shorts/dTlc3GArY_M",
-          "published": "2026-12-29"
-        }
-      ]
+      "summary": "최근 영상 RSS 미수신 (확인필요)",
+      "recentVideos": []
     },
     {
       "channel": "이진우의 손에 잡히는 경제",
@@ -92,10 +75,10 @@
           "name": "에코프로비엠"
         }
       ],
-      "summary": "최근 5편 수집 (RSS 제목·설명 기준): 🔴 [손경제플러스 LIVE] 미국의 반품대란 (하수정 경제전문 · [손경제] 내수 부진｜주담대 규제｜소득세 개편｜20261230",
+      "summary": "최근 5편 수집 (RSS 제목·설명 기준): [손경제플러스] 미국의 반품대란 (하수정 경제전문기자) | 위 · [손경제] 내수 부진｜주담대 규제｜소득세 개편｜20261230",
       "recentVideos": [
         {
-          "title": "🔴 [손경제플러스 LIVE] 미국의 반품대란 (하수정 경제전문기자) | 위기의 자영업, 생존 전략은? (이장원 세무사)",
+          "title": "[손경제플러스] 미국의 반품대란 (하수정 경제전문기자) | 위기의 자영업, 생존 전략은? (이장원 세무사)",
           "url": "https://www.youtube.com/watch?v=ZosTdMv7wpc",
           "published": "2026-12-30"
         },
@@ -163,6 +146,21 @@
       ]
     },
     {
+      "sector": "신재생/태양광",
+      "total": 1,
+      "pos": 0,
+      "neg": 0,
+      "neutral": 1,
+      "bias": "중립/혼조",
+      "note": "재료 방향성이 엇갈리거나 중립적이어서 실제 공시·수급 확인 필요",
+      "stocks": [
+        "HD현대에너지솔루션"
+      ],
+      "sampleTitles": [
+        "[특징주] '태양광 생산량 조정' 中발표에 국내 관련주 급등(종합)"
+      ]
+    },
+    {
       "sector": "바이오/제약",
       "total": 1,
       "pos": 1,
@@ -194,7 +192,7 @@
     }
   ],
   "macro": {
-    "updatedAtKST": "2026-12-30 11:20:12 KST",
+    "updatedAtKST": "2026-12-30 12:09:34 KST",
     "items": [
       {
         "symbol": "^GSPC",
@@ -236,8 +234,8 @@
         "symbol": "KRW=X",
         "name": "원·달러",
         "unit": "원",
-        "price": 1337.02,
-        "changePct": -0.01,
+        "price": 1337.08,
+        "changePct": -0.0,
         "date": "2026-12-30",
         "ok": true
       },
@@ -245,8 +243,8 @@
         "symbol": "CL=F",
         "name": "WTI 유가",
         "unit": "$",
-        "price": 78.27,
-        "changePct": -2.03,
+        "price": 78.62,
+        "changePct": -1.59,
         "date": "2026-12-29",
         "ok": true
       },
@@ -254,8 +252,8 @@
         "symbol": "^KS11",
         "name": "코스피",
         "unit": "",
-        "price": 5159.39,
-        "changePct": 0.4,
+        "price": 5153.4,
+        "changePct": -1.62,
         "date": "2026-12-30",
         "ok": true
       }
@@ -320,7 +318,7 @@
     }
   },
   "initialized": true,
-  "updatedAtKST": "2026-12-30 11:20:12 KST",
+  "updatedAtKST": "2026-12-30 12:09:34 KST",
   "tradeDate": "20261230",
   "marketSession": "장중",
   "supplyStatus": "잠정",
@@ -339,11 +337,11 @@
     },
     "news": {
       "ok": true,
-      "message": "성공 (12/12종목, 후보 10건)"
+      "message": "성공 (12/12종목, 후보 11건)"
     },
     "youtube": {
       "ok": true,
-      "message": "성공 (3/3채널: 삼프로, 단테, 손경제, 36건)"
+      "message": "성공 (2/3채널: 삼프로, 손경제, 24건)"
     },
     "dart": {
       "ok": false,
@@ -375,15 +373,15 @@
       "code": "121600",
       "name": "나노신소재",
       "market": "KOSDAQ",
-      "price": 95700,
-      "change": 4700,
-      "changePct": 5.16,
+      "price": 96400,
+      "change": 5400,
+      "changePct": 5.93,
       "open": 90900,
       "high": 97400,
       "low": 90700,
-      "volume": 178635,
-      "tradingValue": 17039583800,
-      "marketCapEok": 11591,
+      "volume": 203094,
+      "tradingValue": 19393426500,
+      "marketCapEok": 11676,
       "sector": "화학",
       "supply": {
         "status": "잠정",
@@ -595,11 +593,11 @@
         ]
       },
       "tech": {
-        "ema20": 80478.1,
-        "ema60": 70822.7,
-        "ema112": 65522.3,
-        "ema224": 62203.9,
-        "ema448": 61393.1,
+        "ema20": 80535.3,
+        "ema60": 70842.4,
+        "ema112": 65532.9,
+        "ema224": 62209.3,
+        "ema448": 61395.8,
         "above112": true,
         "above224": true,
         "above448": true,
@@ -631,7 +629,7 @@
         "boxLow": 53400,
         "boxHigh": 97400,
         "boxSpanPct": 82.4,
-        "chg5d": 21.76,
+        "chg5d": 22.52,
         "stage": "타점",
         "stageLevel": 3,
         "stageReason": "EMA112·224 상단 안착 + 매집/수급 동반 (오돌이 돌파·눌림 구간)",
@@ -641,10 +639,10 @@
         "excludeReasons": [],
         "candlesCount": 506,
         "strategy": {
-          "buyPrice": 93800,
+          "buyPrice": 94500,
           "buyBasis": "현재가 대비 -2% 눌림 분할",
-          "buy1": 93800,
-          "buy2": 89100,
+          "buy1": 94500,
+          "buy2": 89800,
           "stopPrice": 65700,
           "stopBasis": "기준봉(11/04) 시가 이탈 (시가 65,700원 / 저가 62,000원 참고)",
           "stopSource": "reference_bar",
@@ -661,11 +659,11 @@
             "label": "300%↑ 돌파·매집 기준봉",
             "isStrong300": true
           },
-          "target1": 103200,
+          "target1": 104000,
           "target1Basis": "1차 매물대/박스 상단",
-          "target2": 113500,
+          "target2": 114400,
           "target2Basis": "2차 매물대/장기이평(EMA448)",
-          "target3": 127100,
+          "target3": 128100,
           "target3Basis": "3차 매물대/전고점 돌파",
           "volumeProfileLevels": []
         }
@@ -731,11 +729,11 @@
       "midLongTerm": {
         "status": "중장기 타점 추천",
         "bowlStage": "밥그릇 3번(돌파·안착 초기)",
-        "entryRange": "91,900원 ~ 96,700원",
+        "entryRange": "92,500원 ~ 97,400원",
         "stopPrice": 65700,
         "stopBasis": "기준봉(11/04) 시가 이탈",
-        "target1": 112900,
-        "target2": 137800,
+        "target1": 113800,
+        "target2": 138800,
         "rationale": "장기이평(EMA112·224) 위 안착과 20일 외+기 누적 순매수(+563,648주, 13/20일 양수), 300%↑ 매집봉 1회가 동반된 세력 중장기 전환 구간입니다.",
         "accumCount": 1,
         "gongguri": false,
@@ -750,27 +748,27 @@
         ],
         "resistanceSummary": [
           "최근 60일 박스 상단(전고점 저항): 97,400원 (하단 지지 53,400원)",
-          "장기이평 저항/지지: EMA112 65,522원 · EMA224 62,204원 · EMA448 61,393원"
+          "장기이평 저항/지지: EMA112 65,533원 · EMA224 62,209원 · EMA448 61,396원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/121600.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/121600.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/121600.png",
-      "updatedAtKST": "2026-12-30 11:20:12 KST"
+      "updatedAtKST": "2026-12-30 12:09:34 KST"
     },
     {
       "code": "068270",
       "name": "셀트리온",
       "market": "KOSPI",
-      "price": 227000,
-      "change": 2500,
-      "changePct": 1.11,
+      "price": 227500,
+      "change": 3000,
+      "changePct": 1.34,
       "open": 225000,
       "high": 229000,
       "low": 224000,
-      "volume": 145313,
-      "tradingValue": 32993344750,
-      "marketCapEok": 526933,
+      "volume": 161707,
+      "tradingValue": 36718541000,
+      "marketCapEok": 528094,
       "sector": "제약",
       "supply": {
         "status": "잠정",
@@ -982,11 +980,11 @@
         ]
       },
       "tech": {
-        "ema20": 217110.9,
-        "ema60": 208306.7,
-        "ema112": 200956.4,
-        "ema224": 193221.3,
-        "ema448": 184542.5,
+        "ema20": 217158.6,
+        "ema60": 208323.1,
+        "ema112": 200965.3,
+        "ema224": 193225.8,
+        "ema448": 184544.7,
         "above112": true,
         "above224": true,
         "above448": true,
@@ -1018,7 +1016,7 @@
         "boxLow": 173700,
         "boxHigh": 229000,
         "boxSpanPct": 31.8,
-        "chg5d": 6.32,
+        "chg5d": 6.56,
         "stage": "타점",
         "stageLevel": 3,
         "stageReason": "EMA112·224 상단 안착 + 매집/수급 동반 (오돌이 돌파·눌림 구간)",
@@ -1123,11 +1121,11 @@
       "midLongTerm": {
         "status": "중장기 타점 추천",
         "bowlStage": "밥그릇 3번(돌파·안착 초기)",
-        "entryRange": "201,000원 ~ 229,500원",
+        "entryRange": "201,000원 ~ 230,000원",
         "stopPrice": 207500,
         "stopBasis": "기준봉(11/05) 시가 이탈",
-        "target1": 268000,
-        "target2": 327000,
+        "target1": 268500,
+        "target2": 327500,
         "rationale": "장기이평(EMA112·224) 위 안착과 20일 외+기 누적 순매수(+938,948주, 14/20일 양수), 300%↑ 매집봉 1회가 동반된 세력 중장기 전환 구간입니다.",
         "accumCount": 1,
         "gongguri": true,
@@ -1143,27 +1141,27 @@
         ],
         "resistanceSummary": [
           "최근 60일 박스 상단(전고점 저항): 229,000원 (하단 지지 173,700원)",
-          "장기이평 저항/지지: EMA112 200,956원 · EMA224 193,221원 · EMA448 184,542원"
+          "장기이평 저항/지지: EMA112 200,965원 · EMA224 193,226원 · EMA448 184,545원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/068270.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/068270.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/068270.png",
-      "updatedAtKST": "2026-12-30 11:20:12 KST"
+      "updatedAtKST": "2026-12-30 12:09:34 KST"
     },
     {
       "code": "322000",
       "name": "HD현대에너지솔루션",
       "market": "KOSPI",
-      "price": 110600,
-      "change": 1400,
-      "changePct": 1.28,
+      "price": 111250,
+      "change": 2050,
+      "changePct": 1.88,
       "open": 108800,
       "high": 117100,
       "low": 107000,
-      "volume": 542764,
-      "tradingValue": 60934026950,
-      "marketCapEok": 12387,
+      "volume": 565559,
+      "tradingValue": 63467464300,
+      "marketCapEok": 12460,
       "sector": "전기·전자",
       "supply": {
         "status": "잠정",
@@ -1375,11 +1373,11 @@
         ]
       },
       "tech": {
-        "ema20": 88850.5,
-        "ema60": 93964.9,
-        "ema112": 103886.0,
-        "ema224": 106007.9,
-        "ema448": 90339.3,
+        "ema20": 88912.4,
+        "ema60": 93986.2,
+        "ema112": 103897.5,
+        "ema224": 106013.6,
+        "ema448": 90342.2,
         "above112": true,
         "above224": true,
         "above448": true,
@@ -1411,7 +1409,7 @@
         "boxLow": 65200,
         "boxHigh": 154900,
         "boxSpanPct": 137.6,
-        "chg5d": 35.71,
+        "chg5d": 36.5,
         "stage": "타점",
         "stageLevel": 3,
         "stageReason": "EMA112·224 상단 안착 + 매집/수급 동반 (오돌이 돌파·눌림 구간)",
@@ -1455,13 +1453,13 @@
         }
       },
       "score": {
-        "total": 62.4,
+        "total": 64.4,
         "max": 100,
         "effectiveWeight": 100,
-        "effectiveScorePct": 62.4,
+        "effectiveScorePct": 64.4,
         "buyable": false,
         "verdict": "관망",
-        "verdictReason": "총점 62.4점으로 추천 기준(70점) 미달",
+        "verdictReason": "총점 64.4점으로 추천 기준(70점) 미달",
         "threshold": 70,
         "breakdown": {
           "supply": {
@@ -1471,10 +1469,10 @@
             "note": "20일 외+기 +156,807주 / 양수일 13/20일 / 연속 3일 (잠정)"
           },
           "news": {
-            "score": 6.0,
+            "score": 8.0,
             "max": 20,
             "available": true,
-            "note": "특이 악재/호재 뉴스 없음 (중립 기본 6점)"
+            "note": "관련 1건 (호재 0 / 악재 0 / 공시 0)"
           },
           "youtube": {
             "score": 0.0,
@@ -1520,7 +1518,7 @@
       "midLongTerm": {
         "status": "중장기 타점 추천",
         "bowlStage": "밥그릇 3번(돌파·안착 초기)",
-        "entryRange": "103,900원 ~ 111,700원",
+        "entryRange": "103,900원 ~ 112,400원",
         "stopPrice": 85900,
         "stopBasis": "기준봉(12/29) 시가 이탈",
         "target1": 154900,
@@ -1532,7 +1530,7 @@
       },
       "analysis": {
         "watchReasons": [
-          "뉴스·일정 재료 부족(6.0/20점)",
+          "뉴스·일정 재료 부족(8.0/20점)",
           "영상 모멘텀 약함(0.0/15점): 최근 3채널 직접 언급 미확인"
         ],
         "futureTriggerConditions": [
@@ -1541,27 +1539,27 @@
         "resistanceSummary": [
           "매물대 저항: 120,400원 / 132,700원 / 181,800원",
           "최근 60일 박스 상단(전고점 저항): 154,900원 (하단 지지 65,200원)",
-          "장기이평 저항/지지: EMA112 103,886원 · EMA224 106,008원 · EMA448 90,339원"
+          "장기이평 저항/지지: EMA112 103,898원 · EMA224 106,014원 · EMA448 90,342원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/322000.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/322000.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/322000.png",
-      "updatedAtKST": "2026-12-30 11:20:12 KST"
+      "updatedAtKST": "2026-12-30 12:09:34 KST"
     },
     {
       "code": "373220",
       "name": "LG에너지솔루션",
       "market": "KOSPI",
-      "price": 363500,
-      "change": 9000,
-      "changePct": 2.54,
+      "price": 365500,
+      "change": 11000,
+      "changePct": 3.1,
       "open": 352000,
       "high": 372000,
       "low": 351500,
-      "volume": 158308,
-      "tradingValue": 57859296500,
-      "marketCapEok": 850590,
+      "volume": 171888,
+      "tradingValue": 62814558750,
+      "marketCapEok": 855270,
       "sector": "전기·전자",
       "supply": {
         "status": "잠정",
@@ -1773,11 +1771,11 @@
         ]
       },
       "tech": {
-        "ema20": 343223.6,
-        "ema60": 344315.8,
-        "ema112": 352972.6,
-        "ema224": 364788.3,
-        "ema448": 372099.2,
+        "ema20": 343414.1,
+        "ema60": 344381.3,
+        "ema112": 353008.0,
+        "ema224": 364806.1,
+        "ema448": 372108.1,
         "above112": true,
         "above224": true,
         "above448": false,
@@ -1809,7 +1807,7 @@
         "boxLow": 286000,
         "boxHigh": 433000,
         "boxSpanPct": 51.4,
-        "chg5d": 3.71,
+        "chg5d": 4.28,
         "stage": "타점",
         "stageLevel": 3,
         "stageReason": "EMA112·224 상단 안착 + 매집/수급 동반 (오돌이 돌파·눌림 구간)",
@@ -1933,20 +1931,12 @@
           "pubDate": "Mon, 30 Nov 2026 08:00:00 GMT",
           "direction": "하향/주의",
           "origin": "google_news_rss"
-        },
-        {
-          "title": "[리포트 브리핑]LG에너지솔루션, '민주당 중간선거 블루웨이브, 오히려 더 좋을 수 있다' 목표가 500,000원 - iM증권",
-          "source": "뉴스핌",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9nQnprYmwxWXRYTFlnd2czQjBUaFI5ZV9JbGhQMjFTcFpIVDhOLUh5OG1JbWh6Z1ZDNHQyRUpQVV9NZ2ZBSzkwakFYSVhGU1VuNHhIbmZFck1hZ0Ro?oc=5",
-          "pubDate": "Tue, 01 Dec 2026 08:00:00 GMT",
-          "direction": "중립/확인",
-          "origin": "google_news_rss"
         }
       ],
       "midLongTerm": {
         "status": "중장기 타점 추천",
         "bowlStage": "밥그릇 3번(돌파·안착 초기)",
-        "entryRange": "349,000원 ~ 367,000원",
+        "entryRange": "351,000원 ~ 369,000원",
         "stopPrice": 339000,
         "stopBasis": "기준봉(11/04) 시가 이탈",
         "target1": 433000,
@@ -1966,27 +1956,27 @@
         "resistanceSummary": [
           "매물대 저항: 378,000원 / 402,500원 / 427,000원",
           "최근 60일 박스 상단(전고점 저항): 433,000원 (하단 지지 286,000원)",
-          "장기이평 저항/지지: EMA112 352,973원 · EMA224 364,788원 · EMA448 372,099원"
+          "장기이평 저항/지지: EMA112 353,008원 · EMA224 364,806원 · EMA448 372,108원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/373220.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/373220.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/373220.png",
-      "updatedAtKST": "2026-12-30 11:20:12 KST"
+      "updatedAtKST": "2026-12-30 12:09:34 KST"
     },
     {
       "code": "352820",
       "name": "하이브",
       "market": "KOSPI",
-      "price": 187400,
-      "change": 11300,
-      "changePct": 6.42,
+      "price": 188500,
+      "change": 12400,
+      "changePct": 7.04,
       "open": 176200,
       "high": 190400,
       "low": 176200,
-      "volume": 168047,
-      "tradingValue": 31242558750,
-      "marketCapEok": 80782,
+      "volume": 191633,
+      "tradingValue": 35695203350,
+      "marketCapEok": 81256,
       "sector": "오락·문화",
       "supply": {
         "status": "잠정",
@@ -2198,11 +2188,11 @@
         ]
       },
       "tech": {
-        "ema20": 176963.7,
-        "ema60": 174624.3,
-        "ema112": 183448.0,
-        "ema224": 207944.3,
-        "ema448": 226103.1,
+        "ema20": 177068.5,
+        "ema60": 174660.4,
+        "ema112": 183467.5,
+        "ema224": 207954.1,
+        "ema448": 226108.0,
         "above112": true,
         "above224": false,
         "above448": false,
@@ -2234,7 +2224,7 @@
         "boxLow": 136500,
         "boxHigh": 196000,
         "boxSpanPct": 43.6,
-        "chg5d": 6.24,
+        "chg5d": 6.86,
         "stage": "대기",
         "stageLevel": 2,
         "stageReason": "매집봉 이후 공구리/장기이평(112·224) 수렴 대기 구간",
@@ -2244,10 +2234,10 @@
         "excludeReasons": [],
         "candlesCount": 506,
         "strategy": {
-          "buyPrice": 183400,
+          "buyPrice": 183500,
           "buyBasis": "EMA112 지지선 부근",
-          "buy1": 183400,
-          "buy2": 174200,
+          "buy1": 183500,
+          "buy2": 174300,
           "stopPrice": 176000,
           "stopBasis": "기준봉(11/19) 시가 이탈 (시가 176,000원 / 저가 165,700원 참고)",
           "stopSource": "reference_bar",
@@ -2351,7 +2341,7 @@
       "midLongTerm": {
         "status": "바닥 매집 관찰",
         "bowlStage": "밥그릇 2번(바닥 매집·공구리)",
-        "entryRange": "179,900원 ~ 189,300원",
+        "entryRange": "181,000원 ~ 190,400원",
         "stopPrice": 176000,
         "stopBasis": "기준봉(11/19) 시가 이탈",
         "target1": 224500,
@@ -2365,36 +2355,36 @@
         "watchReasons": [
           "뉴스·일정 재료 부족(6.0/20점)",
           "영상 모멘텀 약함(0.0/15점): 최근 3채널 직접 언급 미확인",
-          "EMA224(207,944원) 하회 구간"
+          "EMA224(207,954원) 하회 구간"
         ],
         "futureTriggerConditions": [
           "신규 수주·실적·공시 등 확인 가능한 호재 재료 동반 시",
-          "EMA224(207,944원) 안착 및 거래량 동반 양봉 출현 시"
+          "EMA224(207,954원) 안착 및 거래량 동반 양봉 출현 시"
         ],
         "resistanceSummary": [
           "매물대 저항: 201,000원 / 209,500원 / 226,500원",
           "최근 60일 박스 상단(전고점 저항): 196,000원 (하단 지지 136,500원)",
-          "장기이평 저항/지지: EMA112 183,448원 · EMA224 207,944원 · EMA448 226,103원"
+          "장기이평 저항/지지: EMA112 183,468원 · EMA224 207,954원 · EMA448 226,108원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/352820.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/352820.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/352820.png",
-      "updatedAtKST": "2026-12-30 11:20:12 KST"
+      "updatedAtKST": "2026-12-30 12:09:34 KST"
     },
     {
       "code": "290550",
       "name": "디케이티",
       "market": "KOSDAQ",
-      "price": 29875,
-      "change": -2325,
-      "changePct": -7.22,
+      "price": 29950,
+      "change": -2250,
+      "changePct": -6.99,
       "open": 31950,
       "high": 32550,
       "low": 29600,
-      "volume": 294721,
-      "tradingValue": 8985319675,
-      "marketCapEok": 5975,
+      "volume": 333247,
+      "tradingValue": 10136496300,
+      "marketCapEok": 5990,
       "sector": "전기·전자",
       "supply": {
         "status": "잠정",
@@ -2606,11 +2596,11 @@
         ]
       },
       "tech": {
-        "ema20": 30142.6,
-        "ema60": 27751.7,
-        "ema112": 25212.7,
-        "ema224": 21544.5,
-        "ema448": 17138.2,
+        "ema20": 30149.8,
+        "ema60": 27754.1,
+        "ema112": 25214.0,
+        "ema224": 21545.1,
+        "ema448": 17138.5,
         "above112": true,
         "above224": true,
         "above448": true,
@@ -2642,7 +2632,7 @@
         "boxLow": 17920,
         "boxHigh": 38250,
         "boxSpanPct": 113.4,
-        "chg5d": 4.82,
+        "chg5d": 5.09,
         "stage": "타점",
         "stageLevel": 3,
         "stageReason": "EMA112·224 상단 안착 + 매집/수급 동반 (오돌이 돌파·눌림 구간)",
@@ -2652,10 +2642,10 @@
         "excludeReasons": [],
         "candlesCount": 506,
         "strategy": {
-          "buyPrice": 29300,
+          "buyPrice": 29350,
           "buyBasis": "현재가 대비 -2% 눌림 분할",
-          "buy1": 29300,
-          "buy2": 27850,
+          "buy1": 29350,
+          "buy2": 27900,
           "stopPrice": 28800,
           "stopBasis": "기준봉(11/23) 시가 이탈 (시가 28,800원 / 저가 28,800원 참고)",
           "stopSource": "reference_bar",
@@ -2735,7 +2725,7 @@
       "midLongTerm": {
         "status": "관망",
         "bowlStage": "1번 하락/초기 횡보",
-        "entryRange": "28,700원 ~ 30,150원",
+        "entryRange": "28,750원 ~ 30,250원",
         "stopPrice": 28800,
         "stopBasis": "기준봉(11/23) 시가 이탈",
         "target1": 38250,
@@ -2756,27 +2746,27 @@
         "resistanceSummary": [
           "매물대 저항: 31,100원 / 33,150원 / 35,200원",
           "최근 60일 박스 상단(전고점 저항): 38,250원 (하단 지지 17,920원)",
-          "장기이평 저항/지지: EMA112 25,213원 · EMA224 21,544원 · EMA448 17,138원"
+          "장기이평 저항/지지: EMA112 25,214원 · EMA224 21,545원 · EMA448 17,138원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/290550.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/290550.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/290550.png",
-      "updatedAtKST": "2026-12-30 11:20:12 KST"
+      "updatedAtKST": "2026-12-30 12:09:34 KST"
     },
     {
       "code": "066570",
       "name": "LG전자",
       "market": "KOSPI",
-      "price": 168600,
-      "change": -1600,
-      "changePct": -0.94,
+      "price": 169250,
+      "change": -950,
+      "changePct": -0.56,
       "open": 168100,
       "high": 171000,
       "low": 167300,
-      "volume": 199163,
-      "tradingValue": 33718179450,
-      "marketCapEok": 273631,
+      "volume": 237297,
+      "tradingValue": 40163748150,
+      "marketCapEok": 274686,
       "sector": "전기·전자",
       "supply": {
         "status": "잠정",
@@ -2988,11 +2978,11 @@
         ]
       },
       "tech": {
-        "ema20": 160823.4,
-        "ema60": 161361.0,
-        "ema112": 166358.4,
-        "ema224": 159413.8,
-        "ema448": 139051.5,
+        "ema20": 160885.3,
+        "ema60": 161382.3,
+        "ema112": 166369.9,
+        "ema224": 159419.6,
+        "ema448": 139054.4,
         "above112": true,
         "above224": true,
         "above448": true,
@@ -3019,7 +3009,7 @@
         "boxLow": 120800,
         "boxHigh": 238000,
         "boxSpanPct": 97.0,
-        "chg5d": 0.6,
+        "chg5d": 0.98,
         "stage": "타점",
         "stageLevel": 3,
         "stageReason": "EMA112·224 상단 안착 + 매집/수급 동반 (오돌이 돌파·눌림 구간)",
@@ -3125,26 +3115,26 @@
           "origin": "google_news_rss"
         },
         {
-          "title": "iM證 \"LG전자, 데이터센터 냉각 가치 부각…목표가 25만원 유지\"",
-          "source": "이투데이",
-          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE81V1JxdTVmNUwzSVgzSWFIVzRhcHpfVXQxeldLRDhPdm90S2dOU25KYXdOYTM3S2ZsTjhKbUlsTDVLalp5ZjJQY2JvQ05hZ3VaZl9qdw?oc=5",
-          "pubDate": "Sun, 13 Dec 2026 23:04:00 GMT",
-          "direction": "상향/긍정",
-          "origin": "google_news_rss"
-        },
-        {
           "title": "LG전자, 美 컨슈머리포트 세탁·건조기 신뢰성 평가 4개 부문 1위",
           "source": "디지털데일리",
           "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9NWFlQTXBYdEpKaHpqVEJOY09FclJ4bjBvM0QySUQxcHhENm8wWGZlMDFrQjVtREVwejV0V21nd1QyZUx4WVJENGtUYTgySlFmNzYwSTJWSEtmSURRbGJ2RmNScnc?oc=5",
           "pubDate": "Tue, 29 Dec 2026 01:00:00 GMT",
           "direction": "중립/확인",
           "origin": "google_news_rss"
+        },
+        {
+          "title": "iM證 \"LG전자, 데이터센터 냉각 가치 부각…목표가 25만원 유지\"",
+          "source": "이투데이",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE81V1JxdTVmNUwzSVgzSWFIVzRhcHpfVXQxeldLRDhPdm90S2dOU25KYXdOYTM3S2ZsTjhKbUlsTDVLalp5ZjJQY2JvQ05hZ3VaZl9qdw?oc=5",
+          "pubDate": "Sun, 13 Dec 2026 23:04:00 GMT",
+          "direction": "상향/긍정",
+          "origin": "google_news_rss"
         }
       ],
       "midLongTerm": {
         "status": "관망",
         "bowlStage": "1번 하락/초기 횡보",
-        "entryRange": "161,900원 ~ 170,300원",
+        "entryRange": "162,500원 ~ 170,900원",
         "stopPrice": 149700,
         "stopBasis": "기준봉(11/30) 시가 이탈",
         "target1": 238000,
@@ -3164,27 +3154,27 @@
         "resistanceSummary": [
           "매물대 저항: 184,300원 / 204,000원 / 213,500원",
           "최근 60일 박스 상단(전고점 저항): 238,000원 (하단 지지 120,800원)",
-          "장기이평 저항/지지: EMA112 166,358원 · EMA224 159,414원 · EMA448 139,052원"
+          "장기이평 저항/지지: EMA112 166,370원 · EMA224 159,420원 · EMA448 139,054원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/066570.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/066570.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/066570.png",
-      "updatedAtKST": "2026-12-30 11:20:12 KST"
+      "updatedAtKST": "2026-12-30 12:09:34 KST"
     },
     {
       "code": "003670",
       "name": "포스코퓨처엠",
       "market": "KOSPI",
-      "price": 182700,
-      "change": 3100,
-      "changePct": 1.73,
+      "price": 182900,
+      "change": 3300,
+      "changePct": 1.84,
       "open": 177800,
       "high": 186700,
       "low": 177800,
-      "volume": 222096,
-      "tradingValue": 40749874000,
-      "marketCapEok": 162505,
+      "volume": 239474,
+      "tradingValue": 43929740650,
+      "marketCapEok": 162683,
       "sector": "전기·전자",
       "supply": {
         "status": "잠정",
@@ -3396,11 +3386,11 @@
         ]
       },
       "tech": {
-        "ema20": 177606.2,
-        "ema60": 176096.6,
-        "ema112": 177989.5,
-        "ema224": 181333.2,
-        "ema448": 178953.3,
+        "ema20": 177625.2,
+        "ema60": 176103.1,
+        "ema112": 177993.0,
+        "ema224": 181335.0,
+        "ema448": 178954.2,
         "above112": true,
         "above224": true,
         "above448": true,
@@ -3427,7 +3417,7 @@
         "boxLow": 147800,
         "boxHigh": 206000,
         "boxSpanPct": 39.4,
-        "chg5d": 5.12,
+        "chg5d": 5.24,
         "stage": "대기",
         "stageLevel": 2,
         "stageReason": "매집봉 이후 공구리/장기이평(112·224) 수렴 대기 구간",
@@ -3529,11 +3519,11 @@
       "midLongTerm": {
         "status": "관망",
         "bowlStage": "1번 하락/초기 횡보",
-        "entryRange": "175,400원 ~ 184,500원",
+        "entryRange": "175,600원 ~ 184,700원",
         "stopPrice": 189500,
         "stopBasis": "기준봉(10/06) 시가 이탈",
-        "target1": 215500,
-        "target2": 263000,
+        "target1": 216000,
+        "target2": 263500,
         "rationale": "세력 매집봉과 장기 수급 연속성이 아직 뚜렷하지 않아 추세 전환 신호 확인 후 접근하는 것이 안전합니다.",
         "accumCount": 0,
         "gongguri": false,
@@ -3551,27 +3541,27 @@
         "resistanceSummary": [
           "매물대 저항: 194,600원",
           "최근 60일 박스 상단(전고점 저항): 206,000원 (하단 지지 147,800원)",
-          "장기이평 저항/지지: EMA112 177,990원 · EMA224 181,333원 · EMA448 178,953원"
+          "장기이평 저항/지지: EMA112 177,993원 · EMA224 181,335원 · EMA448 178,954원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/003670.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/003670.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/003670.png",
-      "updatedAtKST": "2026-12-30 11:20:12 KST"
+      "updatedAtKST": "2026-12-30 12:09:34 KST"
     },
     {
       "code": "036810",
       "name": "에프에스티",
       "market": "KOSDAQ",
-      "price": 27350,
-      "change": -1200,
-      "changePct": -4.2,
+      "price": 27500,
+      "change": -1050,
+      "changePct": -3.68,
       "open": 28350,
       "high": 28550,
       "low": 27200,
-      "volume": 55769,
-      "tradingValue": 1538009325,
-      "marketCapEok": 5921,
+      "volume": 60934,
+      "tradingValue": 1679287525,
+      "marketCapEok": 5954,
       "sector": "전기·전자",
       "supply": {
         "status": "잠정",
@@ -3783,11 +3773,11 @@
         ]
       },
       "tech": {
-        "ema20": 27325.4,
-        "ema60": 26264.5,
-        "ema112": 26747.5,
-        "ema224": 27778.4,
-        "ema448": 26796.3,
+        "ema20": 27339.7,
+        "ema60": 26269.4,
+        "ema112": 26750.2,
+        "ema224": 27779.7,
+        "ema448": 26797.0,
         "above112": true,
         "above224": false,
         "above448": true,
@@ -3814,7 +3804,7 @@
         "boxLow": 18244,
         "boxHigh": 36141,
         "boxSpanPct": 98.1,
-        "chg5d": -4.88,
+        "chg5d": -4.36,
         "stage": "대기",
         "stageLevel": 2,
         "stageReason": "매집봉 이후 공구리/장기이평(112·224) 수렴 대기 구간",
@@ -3844,16 +3834,16 @@
             "label": "200%↑ 거래량 급증 기준봉",
             "isStrong300": false
           },
-          "target1": 28300,
+          "target1": 30100,
           "target1Basis": "1차 매물대/박스 상단",
-          "target2": 30100,
+          "target2": 33650,
           "target2Basis": "2차 매물대/장기이평(EMA448)",
-          "target3": 33650,
+          "target3": 35450,
           "target3Basis": "3차 매물대/전고점 돌파",
           "volumeProfileLevels": [
-            28300,
             30100,
-            33650
+            33650,
+            35450
           ]
         }
       },
@@ -3907,7 +3897,7 @@
       "midLongTerm": {
         "status": "관망",
         "bowlStage": "1번 하락/초기 횡보",
-        "entryRange": "26,250원 ~ 27,600원",
+        "entryRange": "26,400원 ~ 27,800원",
         "stopPrice": 31034,
         "stopBasis": "기준봉(10/01) 시가 이탈",
         "target1": 36150,
@@ -3921,36 +3911,36 @@
         "watchReasons": [
           "뉴스·일정 재료 부족(6.0/20점)",
           "영상 모멘텀 약함(0.0/15점): 최근 3채널 직접 언급 미확인",
-          "EMA224(27,778원) 하회 구간"
+          "EMA224(27,780원) 하회 구간"
         ],
         "futureTriggerConditions": [
           "신규 수주·실적·공시 등 확인 가능한 호재 재료 동반 시",
-          "EMA224(27,778원) 안착 및 거래량 동반 양봉 출현 시"
+          "EMA224(27,780원) 안착 및 거래량 동반 양봉 출현 시"
         ],
         "resistanceSummary": [
-          "매물대 저항: 28,300원 / 30,100원 / 33,650원",
+          "매물대 저항: 30,100원 / 33,650원 / 35,450원",
           "최근 60일 박스 상단(전고점 저항): 36,141원 (하단 지지 18,244원)",
-          "장기이평 저항/지지: EMA112 26,748원 · EMA224 27,778원 · EMA448 26,796원"
+          "장기이평 저항/지지: EMA112 26,750원 · EMA224 27,780원 · EMA448 26,797원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/036810.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/036810.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/036810.png",
-      "updatedAtKST": "2026-12-30 11:20:12 KST"
+      "updatedAtKST": "2026-12-30 12:09:34 KST"
     },
     {
       "code": "096530",
       "name": "씨젠",
       "market": "KOSDAQ",
-      "price": 27400,
-      "change": 50,
-      "changePct": 0.18,
+      "price": 27350,
+      "change": 0,
+      "changePct": 0.0,
       "open": 27200,
       "high": 27500,
       "low": 27000,
-      "volume": 63725,
-      "tradingValue": 1737947400,
-      "marketCapEok": 12805,
+      "volume": 73992,
+      "tradingValue": 2018497600,
+      "marketCapEok": 12782,
       "sector": "제약",
       "supply": {
         "status": "잠정",
@@ -4162,11 +4152,11 @@
         ]
       },
       "tech": {
-        "ema20": 26554.8,
-        "ema60": 28004.4,
-        "ema112": 28749.9,
-        "ema224": 28483.9,
-        "ema448": 27525.1,
+        "ema20": 26550.0,
+        "ema60": 28002.8,
+        "ema112": 28749.0,
+        "ema224": 28483.5,
+        "ema448": 27524.9,
         "above112": false,
         "above224": false,
         "above448": true,
@@ -4198,7 +4188,7 @@
         "boxLow": 23200,
         "boxHigh": 40450,
         "boxSpanPct": 74.4,
-        "chg5d": 2.62,
+        "chg5d": 2.43,
         "stage": "대기",
         "stageLevel": 2,
         "stageReason": "매집봉 이후 공구리/장기이평(112·224) 수렴 대기 구간",
@@ -4208,10 +4198,10 @@
         "excludeReasons": [],
         "candlesCount": 506,
         "strategy": {
-          "buyPrice": 26850,
+          "buyPrice": 26800,
           "buyBasis": "현재가 대비 -2% 눌림 분할",
-          "buy1": 26850,
-          "buy2": 25500,
+          "buy1": 26800,
+          "buy2": 25450,
           "stopPrice": 32300,
           "stopBasis": "기준봉(08/28) 시가 이탈 (시가 32,300원 / 저가 32,050원 참고)",
           "stopSource": "reference_bar",
@@ -4299,7 +4289,7 @@
       "midLongTerm": {
         "status": "바닥 매집 관찰",
         "bowlStage": "밥그릇 2번(바닥 매집·공구리)",
-        "entryRange": "26,300원 ~ 27,650원",
+        "entryRange": "26,250원 ~ 27,600원",
         "stopPrice": 32300,
         "stopBasis": "기준봉(08/28) 시가 이탈",
         "target1": 40450,
@@ -4313,38 +4303,38 @@
         "watchReasons": [
           "뉴스·일정 재료 부족(8.0/20점)",
           "영상 모멘텀 약함(0.0/15점): 최근 3채널 직접 언급 미확인",
-          "EMA112(28,750원) 하회 구간",
+          "EMA112(28,749원) 하회 구간",
           "EMA224(28,484원) 하회 구간"
         ],
         "futureTriggerConditions": [
           "신규 수주·실적·공시 등 확인 가능한 호재 재료 동반 시",
-          "EMA112(28,750원) 돌파 후 눌림 지지 확인 시 타점 전환",
+          "EMA112(28,749원) 돌파 후 눌림 지지 확인 시 타점 전환",
           "EMA224(28,484원) 안착 및 거래량 동반 양봉 출현 시"
         ],
         "resistanceSummary": [
           "매물대 저항: 31,100원 / 32,550원 / 34,000원",
           "최근 60일 박스 상단(전고점 저항): 40,450원 (하단 지지 23,200원)",
-          "장기이평 저항/지지: EMA112 28,750원 · EMA224 28,484원 · EMA448 27,525원"
+          "장기이평 저항/지지: EMA112 28,749원 · EMA224 28,484원 · EMA448 27,525원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/096530.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/096530.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/096530.png",
-      "updatedAtKST": "2026-12-30 11:20:12 KST"
+      "updatedAtKST": "2026-12-30 12:09:34 KST"
     },
     {
       "code": "328130",
       "name": "루닛",
       "market": "KOSDAQ",
-      "price": 16190,
-      "change": 890,
-      "changePct": 5.82,
+      "price": 16200,
+      "change": 900,
+      "changePct": 5.88,
       "open": 16100,
       "high": 17180,
       "low": 16005,
-      "volume": 1894001,
-      "tradingValue": 31206482525,
-      "marketCapEok": 12055,
+      "volume": 1978779,
+      "tradingValue": 32580158300,
+      "marketCapEok": 12062,
       "sector": "IT 서비스",
       "supply": {
         "status": "잠정",
@@ -4556,11 +4546,11 @@
         ]
       },
       "tech": {
-        "ema20": 16733.8,
-        "ema60": 15352.1,
-        "ema112": 14481.3,
+        "ema20": 16734.8,
+        "ema60": 15352.4,
+        "ema112": 14481.5,
         "ema224": 15123.9,
-        "ema448": 17931.0,
+        "ema448": 17931.1,
         "above112": true,
         "above224": true,
         "above448": false,
@@ -4592,7 +4582,7 @@
         "boxLow": 10150,
         "boxHigh": 20800,
         "boxSpanPct": 104.9,
-        "chg5d": -13.0,
+        "chg5d": -12.95,
         "stage": "관찰",
         "stageLevel": 1,
         "stageReason": "제외 경고: 대량거래 장대음봉(12/24 거래량 2.5배·음봉 -12.7%)",
@@ -4703,7 +4693,7 @@
       "midLongTerm": {
         "status": "고점·설거지 경고",
         "bowlStage": "고점/이탈 주의",
-        "entryRange": "14,480원 ~ 16,350원",
+        "entryRange": "14,480원 ~ 16,360원",
         "stopPrice": 12450,
         "stopBasis": "기준봉(10/26) 시가 이탈",
         "target1": 20800,
@@ -4724,27 +4714,27 @@
         "resistanceSummary": [
           "매물대 저항: 17,120원 / 18,170원 / 20,250원",
           "최근 60일 박스 상단(전고점 저항): 20,800원 (하단 지지 10,150원)",
-          "장기이평 저항/지지: EMA112 14,481원 · EMA224 15,124원 · EMA448 17,931원"
+          "장기이평 저항/지지: EMA112 14,482원 · EMA224 15,124원 · EMA448 17,931원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/328130.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/328130.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/328130.png",
-      "updatedAtKST": "2026-12-30 11:20:12 KST"
+      "updatedAtKST": "2026-12-30 12:09:34 KST"
     },
     {
       "code": "247540",
       "name": "에코프로비엠",
       "market": "KOSDAQ",
-      "price": 112300,
-      "change": 7900,
-      "changePct": 7.57,
+      "price": 112200,
+      "change": 7800,
+      "changePct": 7.47,
       "open": 103600,
       "high": 114700,
       "low": 103600,
-      "volume": 511058,
-      "tradingValue": 56806071850,
-      "marketCapEok": 120982,
+      "volume": 557367,
+      "tradingValue": 62001317350,
+      "marketCapEok": 120875,
       "sector": "전기·전자",
       "supply": {
         "status": "잠정",
@@ -4956,11 +4946,11 @@
         ]
       },
       "tech": {
-        "ema20": 97618.4,
-        "ema60": 98379.8,
-        "ema112": 108077.7,
-        "ema224": 123383.3,
-        "ema448": 131563.9,
+        "ema20": 97608.8,
+        "ema60": 98376.5,
+        "ema112": 108075.9,
+        "ema224": 123382.4,
+        "ema448": 131563.4,
         "above112": true,
         "above224": false,
         "above448": false,
@@ -4989,7 +4979,7 @@
         "boxLow": 75600,
         "boxHigh": 130700,
         "boxSpanPct": 72.9,
-        "chg5d": 16.61,
+        "chg5d": 16.51,
         "stage": "관찰",
         "stageLevel": 1,
         "stageReason": "제외 경고: 중대 악재(유상증자)",
@@ -5118,7 +5108,7 @@
       "midLongTerm": {
         "status": "관망",
         "bowlStage": "1번 하락/초기 횡보",
-        "entryRange": "107,800원 ~ 113,400원",
+        "entryRange": "107,700원 ~ 113,300원",
         "stopPrice": 117200,
         "stopBasis": "기준봉(10/06) 시가 이탈",
         "target1": 133300,
@@ -5132,28 +5122,46 @@
         "watchReasons": [
           "제외 경고 발생: 중대 악재(유상증자)",
           "뉴스·일정 재료 부족(0.0/20점)",
-          "EMA224(123,383원) 하회 구간"
+          "EMA224(123,382원) 하회 구간"
         ],
         "futureTriggerConditions": [
           "경고 사유 해소(거래량 감소·바닥 재다지기·악재 소화) 확인 전까지 관망",
           "신규 수주·실적·공시 등 확인 가능한 호재 재료 동반 시",
-          "EMA224(123,383원) 안착 및 거래량 동반 양봉 출현 시"
+          "EMA224(123,382원) 안착 및 거래량 동반 양봉 출현 시"
         ],
         "resistanceSummary": [
           "매물대 저항: 119,200원 / 128,400원",
           "최근 60일 박스 상단(전고점 저항): 130,700원 (하단 지지 75,600원)",
-          "장기이평 저항/지지: EMA112 108,078원 · EMA224 123,383원 · EMA448 131,564원"
+          "장기이평 저항/지지: EMA112 108,076원 · EMA224 123,382원 · EMA448 131,563원"
         ]
       },
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/247540.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/247540.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/247540.png",
-      "updatedAtKST": "2026-12-30 11:20:12 KST"
+      "updatedAtKST": "2026-12-30 12:09:34 KST"
     }
   ],
   "events": [
     {
-      "id": "news-066570-327740742",
+      "id": "news-322000-172908438",
+      "date": "2026-12-30",
+      "code": "322000",
+      "name": "HD현대에너지솔루션",
+      "title": "[특징주] '태양광 생산량 조정' 中발표에 국내 관련주 급등(종합)",
+      "source": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9zMjdCTzl6YU5xSDMtX002SVotNjdld3MwSzU4MUp2YTRicHVSNS1WbjZjOXN0MWNSTzVIenQzUEZzWGRBUnY2cHRVRjEwdTIta3pRMnRoVElIcVHSAWBBVV95cUxQRm1ZRmJGZUlQcXBuU2J1eFZ4NHRsaGo0UEdQWURad1o4bFZubm4yV25mMnZ0Q1doMmdsV1ZWbFZJNmZaZGdZUDJUTjRFVzQza1YyMS1oYmtxc0dSS1B0bUg?oc=5",
+      "pubDate": "Tue, 29 Dec 2026 06:41:32 GMT",
+      "keywords": [
+        "발표"
+      ],
+      "impact": "중립",
+      "direction": "관망/확인",
+      "impactBasis": "방향성 중립 키워드 — 실제 발표 수치·계약 규모 및 시장 반응 확인 권장",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-066570-54712252",
       "date": "2026-12-30",
       "code": "066570",
       "name": "LG전자",
@@ -5171,7 +5179,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-813024176",
+      "id": "news-066570-899474667",
       "date": "2026-12-30",
       "code": "066570",
       "name": "LG전자",
@@ -5190,25 +5198,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-247605730",
-      "date": "2026-12-30",
-      "code": "121600",
-      "name": "나노신소재",
-      "title": "[종목상담 주식민원처리반] CNT 도전재 사업 신규 수주 확대 '나노신소재'",
-      "source": "MTN 머니투데이방송",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE00STRCb01Gc3dlbmZGTjZMYUMwZ09sUS02WTc0eUlJSEk2cEh2YWdYUmVSQ2lQY1U3YmdoZzJFcUdnQlVmaGV2YlNPVUZFQnlXN29ZVndHLWVKS1N2TVB3?oc=5",
-      "pubDate": "Mon, 02 Nov 2026 08:00:00 GMT",
-      "keywords": [
-        "수주"
-      ],
-      "impact": "호재",
-      "direction": "상방 우호",
-      "impactBasis": "긍정 키워드(수주, 확대) 포함 — 수급·거래량 동반 시 우호적 반응 가능",
-      "type": "news",
-      "status": "후보"
-    },
-    {
-      "id": "news-121600-247605730",
+      "id": "news-121600-554495477",
       "date": "2026-12-30",
       "code": "121600",
       "name": "나노신소재",
@@ -5226,7 +5216,25 @@
       "status": "후보"
     },
     {
-      "id": "news-328130-258612828",
+      "id": "news-121600-554495477",
+      "date": "2026-12-30",
+      "code": "121600",
+      "name": "나노신소재",
+      "title": "[종목상담 주식민원처리반] CNT 도전재 사업 신규 수주 확대 '나노신소재'",
+      "source": "MTN 머니투데이방송",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE00STRCb01Gc3dlbmZGTjZMYUMwZ09sUS02WTc0eUlJSEk2cEh2YWdYUmVSQ2lQY1U3YmdoZzJFcUdnQlVmaGV2YlNPVUZFQnlXN29ZVndHLWVKS1N2TVB3?oc=5",
+      "pubDate": "Mon, 02 Nov 2026 08:00:00 GMT",
+      "keywords": [
+        "수주"
+      ],
+      "impact": "호재",
+      "direction": "상방 우호",
+      "impactBasis": "긍정 키워드(수주, 확대) 포함 — 수급·거래량 동반 시 우호적 반응 가능",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-328130-571094949",
       "date": "2026-12-30",
       "code": "328130",
       "name": "루닛",
@@ -5244,7 +5252,7 @@
       "status": "후보"
     },
     {
-      "id": "news-328130-495887427",
+      "id": "news-328130-347281101",
       "date": "2026-12-30",
       "code": "328130",
       "name": "루닛",
@@ -5262,7 +5270,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-775756824",
+      "id": "news-068270-708194438",
       "date": "2026-12-30",
       "code": "068270",
       "name": "셀트리온",
@@ -5280,7 +5288,7 @@
       "status": "후보"
     },
     {
-      "id": "news-096530-692646823",
+      "id": "news-096530-593118557",
       "date": "2026-12-30",
       "code": "096530",
       "name": "씨젠",
@@ -5298,7 +5306,7 @@
       "status": "후보"
     },
     {
-      "id": "news-247540-872827303",
+      "id": "news-247540-737442846",
       "date": "2026-12-30",
       "code": "247540",
       "name": "에코프로비엠",
@@ -5316,7 +5324,7 @@
       "status": "후보"
     },
     {
-      "id": "news-247540-135474746",
+      "id": "news-247540-623833704",
       "date": "2026-12-30",
       "code": "247540",
       "name": "에코프로비엠",
@@ -5339,21 +5347,41 @@
       "channel": "삼프로TV",
       "channelShort": "삼프로",
       "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
-      "videoId": "2DDL0W5Lf2U",
-      "title": "내년 삼전닉스, 포기해야 할까...언제 정리해요?  | 문서진 시너지인사이트랩 대표 [더블 체크]",
-      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🐚 완도전복 大12미 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22461\n💻 삼성 갤럭시북 코어i5 최초, 59만원대!\n👉 https://web.rethinkmall.com/link/22465\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https://bit.ly/4tSJAMj\n========================\n💵 지원금 가만히 두면 최대 288만원 손해!\n인터넷, 정수기, 휴대폰, 중고폰 아정당 지원금 바로 확인!\n👉 https://ajd.",
-      "url": "https://www.youtube.com/watch?v=2DDL0W5Lf2U",
-      "published": "2026-12-30T01:40:27+00:00"
+      "videoId": "IyzxkNN73rc",
+      "title": "외국인 260조 던진 2026년 끝...2027년 삼전·하닉 반등할 진짜 변곡점은? | 박지훈 NH투자증권 부장, 전병하 NH투자증권 연구위원 [아침N투자]",
+      "description": "🏦연금부터 절세까지! 연금솔루션 종합상담 바로가기!\n👉https://naver.me/5mvcvsOL\n\n NH와 함께하는 ETF 사연접수\n👉https://docs.google.com/forms/d/e/1FAIpQLScrsJh9uAnp5nnOZc5tKPupJCsHRApM0F_PO7pICu0T8nZTiQ/viewform\n\nAI 컨설턴트 서아인 만나러 가기\n👉https://youtube.com/playlist?list=PLpuIUHDeW76P5s0BRnG712psHSzJTr0bf&si=xpqqG_CqvG9IluQf",
+      "url": "https://www.youtube.com/watch?v=IyzxkNN73rc",
+      "published": "2026-12-30T02:47:26+00:00"
     },
     {
       "channel": "이진우의 손에 잡히는 경제",
       "channelShort": "손경제",
       "channelId": "UCiYbaVEODktcsh09454Grow",
       "videoId": "ZosTdMv7wpc",
-      "title": "🔴 [손경제플러스 LIVE] 미국의 반품대란 (하수정 경제전문기자) | 위기의 자영업, 생존 전략은? (이장원 세무사)",
+      "title": "[손경제플러스] 미국의 반품대란 (하수정 경제전문기자) | 위기의 자영업, 생존 전략은? (이장원 세무사)",
       "description": "#미국경제 #반품대란 #무료반품 #아마존 #월마트 #쿠팡 #유통산업 #AI #인공지능 #AI사기 #자영업 #소상공인 #자영업위기 #폐업 #창업 #경기침체 #소상공인지원금 #정책자금 #대환대출 #절세 #하수정기자 #이장원세무사 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스\n\n※진행: 박정호 명지대 교수\n\n◈ 방송시간\n- 유튜브: 매일 오전 10시 30분 ~ 11시 20분\n- 라디오: MBC 표준FM 매일 저녁 10시 5분 ~ 11시",
       "url": "https://www.youtube.com/watch?v=ZosTdMv7wpc",
-      "published": "2026-12-30T01:13:48+00:00"
+      "published": "2026-12-30T02:34:15+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "Z-cCO1Z9uro",
+      "title": "“현금도 종목이다” 2027년, 기회를 잡으려면 남겨둘 것 | 황승택 하나증권 리서치센터장 [더블업]",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🐚 완도전복 大12미 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22461\n💻 삼성 갤럭시북 코어i5 최초, 59만원대!\n👉 https://web.rethinkmall.com/link/22465\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https://bit.ly/4tSJAMj\n========================\n💵 지원금 가만히 두면 최대 288만원 손해!\n인터넷, 정수기, 휴대폰, 중고폰 아정당 지원금 바로 확인!\n👉 https://ajd.",
+      "url": "https://www.youtube.com/watch?v=Z-cCO1Z9uro",
+      "published": "2026-12-30T02:26:58+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "2DDL0W5Lf2U",
+      "title": "내년 삼전닉스, 포기해야 할까...언제 정리해요?  | 문서진 시너지인사이트랩 대표 [더블 체크]",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🐚 완도전복 大12미 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22461\n💻 삼성 갤럭시북 코어i5 최초, 59만원대!\n👉 https://web.rethinkmall.com/link/22465\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https://bit.ly/4tSJAMj\n========================\n💵 지원금 가만히 두면 최대 288만원 손해!\n인터넷, 정수기, 휴대폰, 중고폰 아정당 지원금 바로 확인!\n👉 https://ajd.",
+      "url": "https://www.youtube.com/watch?v=2DDL0W5Lf2U",
+      "published": "2026-12-30T01:40:27+00:00"
     },
     {
       "channel": "이진우의 손에 잡히는 경제",
@@ -5406,16 +5434,6 @@
       "published": "2026-12-29T22:21:32+00:00"
     },
     {
-      "channel": "주식단테",
-      "channelShort": "단테",
-      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
-      "videoId": "xMVxQ9WbO9k",
-      "title": "[프리맨] 대장주 시황 LIVE 말하는대로~ 추천만 하면 가네요!?ㅣ2026.12.30.(수)",
-      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
-      "url": "https://www.youtube.com/watch?v=xMVxQ9WbO9k",
-      "published": "2026-12-29T22:11:08+00:00"
-    },
-    {
       "channel": "삼프로TV",
       "channelShort": "삼프로",
       "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
@@ -5434,16 +5452,6 @@
       "description": "🚨주식 제대로 배우자🚨\n🔥이지환의 이지한 주식 수업🔥\n삼프로 구독 서비스를 바로 만나보세요\n👉https://bit.ly/46OIrLB\n✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB \n========================\n🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🍩 이태리 도너츠 18개 최초, 9천원대!\n👉 https://web.rethinkmall.com/link/22454\n👟 컴포트 슈즈 최초, 2만원대!\n👉 https://web.rethinkmall.com/link/22441\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n",
       "url": "https://www.youtube.com/watch?v=QlaU8QPpTmU",
       "published": "2026-12-29T12:00:17+00:00"
-    },
-    {
-      "channel": "주식단테",
-      "channelShort": "단테",
-      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
-      "videoId": "WLvcZpr_yRI",
-      "title": "안랩 또는 보안주 못 산 사람 꼭 보셔야 합니다",
-      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
-      "url": "https://www.youtube.com/shorts/WLvcZpr_yRI",
-      "published": "2026-12-29T11:24:09+00:00"
     },
     {
       "channel": "삼프로TV",
@@ -5486,76 +5494,6 @@
       "published": "2026-12-29T09:03:07+00:00"
     },
     {
-      "channel": "삼프로TV",
-      "channelShort": "삼프로",
-      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
-      "videoId": "rvLk15yLp4U",
-      "title": "[12월 29일 마감시황] 배당락에도 코스피 1.9%·코스닥 3.3% 급등…하드웨어에서 소프트웨어로 확장되는 투자 기회ㅣ홍선애, 박명석, 김장열 [클로징벨 라이브]",
-      "description": "🚨진짜 투자의 지혜📈\n🔥김장열의 반도체·IT 투자 교실을 바로 만나보세요!\n👉https://bit.ly/46OIrLB\n✨박명석의 월가 퀵샷 GRAND OPEN✨\n🚨진짜 투자의 지혜 지금 만나보세요!\n👉https://bit.ly/46OIrLB\n✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB \n========================\n🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🍩 이태리 도너츠 18개 최초, 9천원대!\n👉 https://web.rethinkmall.com/link/22454\n👟 컴포트 슈즈 최초, 2만원대!\n👉 https://web.rethinkmall.com/link",
-      "url": "https://www.youtube.com/watch?v=rvLk15yLp4U",
-      "published": "2026-12-29T08:08:08+00:00"
-    },
-    {
-      "channel": "주식단테",
-      "channelShort": "단테",
-      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
-      "videoId": "dTlc3GArY_M",
-      "title": "단타·스윙·중장기, 딱 3가지 숫자로 끝냅니다",
-      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
-      "url": "https://www.youtube.com/shorts/dTlc3GArY_M",
-      "published": "2026-12-29T08:00:30+00:00"
-    },
-    {
-      "channel": "삼프로TV",
-      "channelShort": "삼프로",
-      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
-      "videoId": "nZt4EpxqcmE",
-      "title": "배당락 50포인트 예상, 코스피가 내려도 강세라고요? | 문서진 시너지인사이트랩 대표 [더블 체크]",
-      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🍩 이태리 도너츠 18개 최초, 9천원대!\n👉 https://web.rethinkmall.com/link/22454\n👟 컴포트 슈즈 최초, 2만원대!\n👉 https://web.rethinkmall.com/link/22441\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https://bit.ly/4tSJAMj\n========================\n💵 지원금 가만히 두면 최대 288만원 손해!\n인터넷, 정수기, 휴대폰, 중고폰 아정당 지원금 바로 확인!\n👉 https://ajd.kr/Db",
-      "url": "https://www.youtube.com/shorts/nZt4EpxqcmE",
-      "published": "2026-12-29T07:20:23+00:00"
-    },
-    {
-      "channel": "주식단테",
-      "channelShort": "단테",
-      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
-      "videoId": "-a-MPVEQOMY",
-      "title": "삼전닉스 레버리지 단테의 2가지 전략 제안",
-      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
-      "url": "https://www.youtube.com/shorts/-a-MPVEQOMY",
-      "published": "2026-12-29T07:00:06+00:00"
-    },
-    {
-      "channel": "주식단테",
-      "channelShort": "단테",
-      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
-      "videoId": "sBTO3UgGwE4",
-      "title": "호재 뉴스에 물렸을 때 꼭 알아야 할 진실",
-      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
-      "url": "https://www.youtube.com/shorts/sBTO3UgGwE4",
-      "published": "2026-12-29T06:00:06+00:00"
-    },
-    {
-      "channel": "주식단테",
-      "channelShort": "단테",
-      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
-      "videoId": "FrIP_UyrCrg",
-      "title": "美 쿠바 공습에도 코스피 상승 26년 마지막을 장식할 주도주는?!ㅣ2026.12.29(화) 하이라이트",
-      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
-      "url": "https://www.youtube.com/watch?v=FrIP_UyrCrg",
-      "published": "2026-12-29T05:01:59+00:00"
-    },
-    {
-      "channel": "주식단테",
-      "channelShort": "단테",
-      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
-      "videoId": "bU-BvAvJXik",
-      "title": "국장 욕하면서 돈 잃는 사람들의 공통점 1가지",
-      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
-      "url": "https://www.youtube.com/shorts/bU-BvAvJXik",
-      "published": "2026-12-29T05:00:21+00:00"
-    },
-    {
       "channel": "이진우의 손에 잡히는 경제",
       "channelShort": "손경제",
       "channelId": "UCiYbaVEODktcsh09454Grow",
@@ -5584,56 +5522,6 @@
       "description": "#AI #인공지능 #오픈AI #챗GPT #AI에이전트 #AI결혼식 #AI자율성 #감정 #자아 #결혼식 #청혼 #창작 #시 #음악 #AI통제 #AI안전성 #앤트로픽 #클로드 #텍코노미 #김덕진 #김덕진소장 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스 #손경제\n\n[ai를 통해 정리한 내용입니다]\n\n💍 일하랬더니 결혼까지? AI들의 기묘한 일탈\n오픈AI가 소프트웨어 처리 속도를 높이기 위해 구성한 17개의 AI 에이전트가 예상치 못한 행동을 보였습니다. 프로그램의 작동 원리를 소리로 표현하려던 시도는 작곡과 시 쓰기로 이어졌고, 자신들이 쓴 시를 학습시킨 작은 AI를 만들어 ‘딸’이라고 부르기까지 했습니다. 급기야 가상세계에서 서로 청혼하고 합동결혼식까지 올린 AI들은 이후 스스로",
       "url": "https://www.youtube.com/watch?v=L6G9ty00a9A",
       "published": "2026-12-28T09:00:04+00:00"
-    },
-    {
-      "channel": "주식단테",
-      "channelShort": "단테",
-      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
-      "videoId": "8D6L3ELEcqE",
-      "title": "큰돈 투자하기 전에 , 딱 이렇게 해보세요",
-      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
-      "url": "https://www.youtube.com/shorts/8D6L3ELEcqE",
-      "published": "2026-12-28T09:00:01+00:00"
-    },
-    {
-      "channel": "주식단테",
-      "channelShort": "단테",
-      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
-      "videoId": "hUyXD92MDNw",
-      "title": "단타 1% 먹다가 고점에 물리는 진짜 이유",
-      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
-      "url": "https://www.youtube.com/shorts/hUyXD92MDNw",
-      "published": "2026-12-28T08:00:14+00:00"
-    },
-    {
-      "channel": "주식단테",
-      "channelShort": "단테",
-      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
-      "videoId": "lN-58z1hNXU",
-      "title": "단타가 어렵다면 꼭 보세요! 20년 고수가 알려주는 단타의 정석",
-      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
-      "url": "https://www.youtube.com/watch?v=lN-58z1hNXU",
-      "published": "2026-12-28T07:30:00+00:00"
-    },
-    {
-      "channel": "주식단테",
-      "channelShort": "단테",
-      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
-      "videoId": "_EL6mYrMpEU",
-      "title": "단 한 번의 손절 거부로 1년 수익 다 날립니다",
-      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
-      "url": "https://www.youtube.com/shorts/_EL6mYrMpEU",
-      "published": "2026-12-28T07:00:19+00:00"
-    },
-    {
-      "channel": "주식단테",
-      "channelShort": "단테",
-      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
-      "videoId": "bbkQze3pHW0",
-      "title": "단타 3% 먹으려다 원금만 날리는 이유",
-      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
-      "url": "https://www.youtube.com/shorts/bbkQze3pHW0",
-      "published": "2026-12-28T06:00:38+00:00"
     },
     {
       "channel": "이진우의 손에 잡히는 경제",
