@@ -21,8 +21,13 @@
           "name": "루닛"
         }
       ],
-      "summary": "최근 5편 수집 (RSS 제목·설명 기준): ‘코스피 7,000’ 1월 말을 주목해야 하는 이유 | 이한영 · 가치주보다 싸진 성장주…2027년 종목 장세 대비해 '의료AI",
+      "summary": "최근 5편 수집 (RSS 제목·설명 기준): 2027년에도 반도체다! 지금 중국에 주목해야 하는 이유 |  · ‘코스피 7,000’ 1월 말을 주목해야 하는 이유 | 이한영",
       "recentVideos": [
+        {
+          "title": "2027년에도 반도체다! 지금 중국에 주목해야 하는 이유 | 이건규 르네상스자산운용 대표 [2027 프로들의 선택]",
+          "url": "https://www.youtube.com/watch?v=pYvdMqaO6Lg",
+          "published": "2026-12-31"
+        },
         {
           "title": "‘코스피 7,000’ 1월 말을 주목해야 하는 이유 | 이한영 보고펀드자산운용 주식운용본부장 [2027 프로들의 선택]",
           "url": "https://www.youtube.com/watch?v=1bhWktndLJM",
@@ -31,11 +36,6 @@
         {
           "title": "가치주보다 싸진 성장주…2027년 종목 장세 대비해 '의료AI·보안'까지 넓혀볼 투자 전략ㅣ명민준, 박가영, 유창희 [주린이 구조대]",
           "url": "https://www.youtube.com/watch?v=-QovwPVJELQ",
-          "published": "2026-12-30"
-        },
-        {
-          "title": "전쟁부터 연준의 금리 인상까지…예상을 뒤엎은 2026년 증시가 남긴 투자 교훈ㅣ명민준, 박가영, 송재경 [주린이 구조대]",
-          "url": "https://www.youtube.com/watch?v=rJXhONDXkGk",
           "published": "2026-12-30"
         }
       ]
@@ -199,7 +199,7 @@
     }
   ],
   "macro": {
-    "updatedAtKST": "2026-12-31 10:28:15 KST",
+    "updatedAtKST": "2026-12-31 11:18:07 KST",
     "items": [
       {
         "symbol": "^GSPC",
@@ -241,8 +241,8 @@
         "symbol": "KRW=X",
         "name": "원·달러",
         "unit": "원",
-        "price": 1332.25,
-        "changePct": 0.13,
+        "price": 1330.82,
+        "changePct": 0.02,
         "date": "2026-12-31",
         "ok": true
       },
@@ -250,8 +250,8 @@
         "symbol": "CL=F",
         "name": "WTI 유가",
         "unit": "$",
-        "price": 77.74,
-        "changePct": -1.51,
+        "price": 78.49,
+        "changePct": -0.56,
         "date": "2026-12-30",
         "ok": true
       },
@@ -325,7 +325,7 @@
     }
   },
   "initialized": true,
-  "updatedAtKST": "2026-12-31 10:28:15 KST",
+  "updatedAtKST": "2026-12-31 11:18:07 KST",
   "tradeDate": "20261231",
   "marketSession": "장중",
   "supplyStatus": "잠정",
@@ -779,7 +779,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/121600.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/121600.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/121600.png",
-      "updatedAtKST": "2026-12-31 10:28:15 KST"
+      "updatedAtKST": "2026-12-31 11:18:07 KST"
     },
     {
       "code": "068270",
@@ -1172,7 +1172,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/068270.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/068270.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/068270.png",
-      "updatedAtKST": "2026-12-31 10:28:15 KST"
+      "updatedAtKST": "2026-12-31 11:18:07 KST"
     },
     {
       "code": "373220",
@@ -1607,7 +1607,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/373220.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/373220.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/373220.png",
-      "updatedAtKST": "2026-12-31 10:28:15 KST"
+      "updatedAtKST": "2026-12-31 11:18:07 KST"
     },
     {
       "code": "322000",
@@ -2005,7 +2005,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/322000.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/322000.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/322000.png",
-      "updatedAtKST": "2026-12-31 10:28:15 KST"
+      "updatedAtKST": "2026-12-31 11:18:07 KST"
     },
     {
       "code": "352820",
@@ -2413,7 +2413,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/352820.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/352820.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/352820.png",
-      "updatedAtKST": "2026-12-31 10:28:15 KST"
+      "updatedAtKST": "2026-12-31 11:18:07 KST"
     },
     {
       "code": "066570",
@@ -2821,7 +2821,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/066570.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/066570.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/066570.png",
-      "updatedAtKST": "2026-12-31 10:28:15 KST"
+      "updatedAtKST": "2026-12-31 11:18:07 KST"
     },
     {
       "code": "036810",
@@ -3206,7 +3206,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/036810.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/036810.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/036810.png",
-      "updatedAtKST": "2026-12-31 10:28:15 KST"
+      "updatedAtKST": "2026-12-31 11:18:07 KST"
     },
     {
       "code": "003670",
@@ -3603,7 +3603,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/003670.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/003670.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/003670.png",
-      "updatedAtKST": "2026-12-31 10:28:15 KST"
+      "updatedAtKST": "2026-12-31 11:18:07 KST"
     },
     {
       "code": "096530",
@@ -3989,7 +3989,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/096530.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/096530.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/096530.png",
-      "updatedAtKST": "2026-12-31 10:28:15 KST"
+      "updatedAtKST": "2026-12-31 11:18:07 KST"
     },
     {
       "code": "290550",
@@ -4373,7 +4373,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/290550.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/290550.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/290550.png",
-      "updatedAtKST": "2026-12-31 10:28:15 KST"
+      "updatedAtKST": "2026-12-31 11:18:07 KST"
     },
     {
       "code": "328130",
@@ -4738,11 +4738,11 @@
           "origin": "google_news_rss"
         },
         {
-          "title": "[리포트 브리핑]루닛, 'AI를 통한 암 정복을 향해' Not Rated - 유진투자증권",
+          "title": "[리포트 브리핑]루닛, '그럼에도 2027년이 기대되는 이유' NR - NH투자증권",
           "source": "뉴스핌",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE15SW9uX2lHY1p1dERYUGVSNGlJM0NVQWk4bzlaMkNMX21XUFRxSDhRU0R2bENiZUp4QjQxVFNwWjdsVjlUTEZXa21XVzdXOXNhQW51VldfNXNaX2pk?oc=5",
-          "pubDate": "Mon, 07 Dec 2026 08:00:00 GMT",
-          "direction": "중립/확인",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1DTkZrbS1hMm84UUhCSnRCV251b0xGN0xUWEpLUVdzTnB0UllZZlNfSFNtTGdnQzJwTnZ5Y21xd3hkMldMNHFYQnVjZ283cE1yd3RCQjNBOWtlSGxF?oc=5",
+          "pubDate": "Mon, 28 Dec 2026 23:31:00 GMT",
+          "direction": "상향/긍정",
           "origin": "google_news_rss"
         },
         {
@@ -4783,7 +4783,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/328130.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/328130.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/328130.png",
-      "updatedAtKST": "2026-12-31 10:28:15 KST"
+      "updatedAtKST": "2026-12-31 11:18:07 KST"
     },
     {
       "code": "247540",
@@ -5203,12 +5203,12 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/247540.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/247540.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/247540.png",
-      "updatedAtKST": "2026-12-31 10:28:15 KST"
+      "updatedAtKST": "2026-12-31 11:18:07 KST"
     }
   ],
   "events": [
     {
-      "id": "news-322000-466081768",
+      "id": "news-322000-3929439",
       "date": "2026-12-31",
       "code": "322000",
       "name": "HD현대에너지솔루션",
@@ -5226,7 +5226,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-930583912",
+      "id": "news-066570-55088792",
       "date": "2026-12-31",
       "code": "066570",
       "name": "LG전자",
@@ -5244,7 +5244,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-976002737",
+      "id": "news-066570-105185350",
       "date": "2026-12-31",
       "code": "066570",
       "name": "LG전자",
@@ -5263,7 +5263,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-101742411",
+      "id": "news-121600-301417764",
       "date": "2026-12-31",
       "code": "121600",
       "name": "나노신소재",
@@ -5281,7 +5281,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-101742411",
+      "id": "news-121600-301417764",
       "date": "2026-12-31",
       "code": "121600",
       "name": "나노신소재",
@@ -5299,7 +5299,7 @@
       "status": "후보"
     },
     {
-      "id": "news-328130-84538349",
+      "id": "news-328130-110655858",
       "date": "2026-12-31",
       "code": "328130",
       "name": "루닛",
@@ -5317,7 +5317,7 @@
       "status": "후보"
     },
     {
-      "id": "news-328130-493838295",
+      "id": "news-328130-168391393",
       "date": "2026-12-31",
       "code": "328130",
       "name": "루닛",
@@ -5335,7 +5335,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-210528541",
+      "id": "news-068270-109595737",
       "date": "2026-12-31",
       "code": "068270",
       "name": "셀트리온",
@@ -5353,7 +5353,7 @@
       "status": "후보"
     },
     {
-      "id": "news-096530-384313388",
+      "id": "news-096530-325585157",
       "date": "2026-12-31",
       "code": "096530",
       "name": "씨젠",
@@ -5371,7 +5371,7 @@
       "status": "후보"
     },
     {
-      "id": "news-247540-760757947",
+      "id": "news-247540-312907294",
       "date": "2026-12-31",
       "code": "247540",
       "name": "에코프로비엠",
@@ -5389,14 +5389,14 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-820799630",
+      "id": "news-066570-874172730",
       "date": "2027-01-15",
       "code": "066570",
       "name": "LG전자",
       "title": "LG전자 AI홈 솔루션 'LG 씽큐 프로' 내년 1월 국내 출시",
       "source": "연합인포맥스",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1sOTRSal9RSmlfRkhlLXYySC1SQnY0LThIWm9RWFVQTFAyTkx4d0RQU2haTmZSOVE0RndvY0FuOG9oM2REa0p2Z1VsTmMwa0NDUEtpeExaSDJlMGJJUFNyem5xWl9fbXRiOVBlTThGMnI?oc=5",
-      "pubDate": "Sun, 27 Dec 2026 01:00:13 GMT",
+      "pubDate": "Mon, 28 Dec 2026 01:16:00 GMT",
       "keywords": [
         "출시"
       ],
@@ -5408,6 +5408,16 @@
     }
   ],
   "videos": [
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "pYvdMqaO6Lg",
+      "title": "2027년에도 반도체다! 지금 중국에 주목해야 하는 이유 | 이건규 르네상스자산운용 대표 [2027 프로들의 선택]",
+      "description": "✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n\n📌 오늘의 핵심, 한눈에 골라보기\n00:00 하이라이트 | 2027년 증시의 최대 변수는 중국?\n00:30 이건규 대표 소개와 2026년 증시 돌아보기\n03:19 멈춰 선 중국의 AI 투자, 2027년엔 다시 시작될까?\n07:49 미국의 대중 수출 규제, 한국 반도체에 미칠 영향은?\n10:07 2027년 국내 증시, 상반기와 하반기에 주목할 변수는?\n12:01 빅테크는 AI에 계속 투자하고 돈도 벌 수 있을까?\n18:06 메모리 공급 과잉일까? D램 가격으로 보는 반도체 업황\n21:28 미국 데이터센터 증설, 전력과 인허가 문제는 풀릴까?\n26:13 AI 에이전트가 확산되면",
+      "url": "https://www.youtube.com/watch?v=pYvdMqaO6Lg",
+      "published": "2026-12-31T02:00:02+00:00"
+    },
     {
       "channel": "이진우의 손에 잡히는 경제",
       "channelShort": "손경제",
@@ -5627,16 +5637,6 @@
       "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🐚 완도전복 大12미 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22461\n💻 삼성 갤럭시북 코어i5 최초, 59만원대!\n👉 https://web.rethinkmall.com/link/22465\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https://bit.ly/4tSJAMj\n========================\n💵 지원금 가만히 두면 최대 288만원 손해!\n인터넷, 정수기, 휴대폰, 중고폰 아정당 지원금 바로 확인!\n👉 https://ajd.",
       "url": "https://www.youtube.com/watch?v=3A3hb9wtLno",
       "published": "2026-12-30T03:15:46+00:00"
-    },
-    {
-      "channel": "삼프로TV",
-      "channelShort": "삼프로",
-      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
-      "videoId": "BIQteRNG-NY",
-      "title": "2027년 디지털자산 가격을 좌우할 핵심 키워드 5가지 | 서동주, 김동환, 박상혁 디지털애셋 편집장 [크립토 PLUS]",
-      "description": "📢 한화투자증권 리서치센터 디지털자산 정책 인사이트 보러가기 (11월)\n\nhttps://blog.naver.com/PostView.naver?blogId=trihanwha&logNo=224502879656&categoryNo=113&parentCategoryNo=113&from=thumbnailList",
-      "url": "https://www.youtube.com/watch?v=BIQteRNG-NY",
-      "published": "2026-12-30T03:00:37+00:00"
     },
     {
       "channel": "이진우의 손에 잡히는 경제",
