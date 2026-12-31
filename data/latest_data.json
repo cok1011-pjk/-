@@ -76,14 +76,19 @@
       "videoCount": 5,
       "sourceNote": "RSS 제목·설명 기준 (자막 미제공)",
       "themes": [
-        "반도체",
         "AI",
         "인공지능",
-        "금리"
+        "금리",
+        "환율"
       ],
       "matchedStocks": [],
-      "summary": "최근 5편 수집 (RSS 제목·설명 기준): [손경제] 네이버·두나무｜AI 규제｜탈석탄｜항공유｜202612 · 2027년에는 창업하지 마세요 - 이장원 세무사",
+      "summary": "최근 5편 수집 (RSS 제목·설명 기준): 🔴 [손경제플러스 LIVE] 금리 올려도 엔저, 일본 경제의  · [손경제] 네이버·두나무｜AI 규제｜탈석탄｜항공유｜202612",
       "recentVideos": [
+        {
+          "title": "🔴 [손경제플러스 LIVE] 금리 올려도 엔저, 일본 경제의 함정 - 이창민 교수 (한국외대 융합일본지역학부)",
+          "url": "https://www.youtube.com/watch?v=3nxGpj_qa6c",
+          "published": "2026-12-31"
+        },
         {
           "title": "[손경제] 네이버·두나무｜AI 규제｜탈석탄｜항공유｜20261231(목)",
           "url": "https://www.youtube.com/watch?v=z-KkPX5y3DY",
@@ -92,11 +97,6 @@
         {
           "title": "2027년에는 창업하지 마세요 - 이장원 세무사",
           "url": "https://www.youtube.com/watch?v=7ofVVIi4CiI",
-          "published": "2026-12-30"
-        },
-        {
-          "title": "[업되는기업] 반품 갑질에 칼 빼든 미국  - 하수정 경제 전문 기자",
-          "url": "https://www.youtube.com/watch?v=jkz16bewqc0",
           "published": "2026-12-30"
         }
       ]
@@ -199,7 +199,7 @@
     }
   ],
   "macro": {
-    "updatedAtKST": "2026-12-31 09:25:09 KST",
+    "updatedAtKST": "2026-12-31 10:28:15 KST",
     "items": [
       {
         "symbol": "^GSPC",
@@ -241,8 +241,8 @@
         "symbol": "KRW=X",
         "name": "원·달러",
         "unit": "원",
-        "price": 1332.09,
-        "changePct": 0.12,
+        "price": 1332.25,
+        "changePct": 0.13,
         "date": "2026-12-31",
         "ok": true
       },
@@ -250,8 +250,8 @@
         "symbol": "CL=F",
         "name": "WTI 유가",
         "unit": "$",
-        "price": 77.24,
-        "changePct": -2.14,
+        "price": 77.74,
+        "changePct": -1.51,
         "date": "2026-12-30",
         "ok": true
       },
@@ -325,7 +325,7 @@
     }
   },
   "initialized": true,
-  "updatedAtKST": "2026-12-31 09:25:09 KST",
+  "updatedAtKST": "2026-12-31 10:28:15 KST",
   "tradeDate": "20261231",
   "marketSession": "장중",
   "supplyStatus": "잠정",
@@ -779,7 +779,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/121600.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/121600.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/121600.png",
-      "updatedAtKST": "2026-12-31 09:25:09 KST"
+      "updatedAtKST": "2026-12-31 10:28:15 KST"
     },
     {
       "code": "068270",
@@ -1172,7 +1172,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/068270.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/068270.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/068270.png",
-      "updatedAtKST": "2026-12-31 09:25:09 KST"
+      "updatedAtKST": "2026-12-31 10:28:15 KST"
     },
     {
       "code": "373220",
@@ -1607,7 +1607,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/373220.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/373220.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/373220.png",
-      "updatedAtKST": "2026-12-31 09:25:09 KST"
+      "updatedAtKST": "2026-12-31 10:28:15 KST"
     },
     {
       "code": "322000",
@@ -2005,7 +2005,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/322000.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/322000.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/322000.png",
-      "updatedAtKST": "2026-12-31 09:25:09 KST"
+      "updatedAtKST": "2026-12-31 10:28:15 KST"
     },
     {
       "code": "352820",
@@ -2413,7 +2413,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/352820.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/352820.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/352820.png",
-      "updatedAtKST": "2026-12-31 09:25:09 KST"
+      "updatedAtKST": "2026-12-31 10:28:15 KST"
     },
     {
       "code": "066570",
@@ -2821,7 +2821,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/066570.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/066570.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/066570.png",
-      "updatedAtKST": "2026-12-31 09:25:09 KST"
+      "updatedAtKST": "2026-12-31 10:28:15 KST"
     },
     {
       "code": "036810",
@@ -3206,7 +3206,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/036810.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/036810.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/036810.png",
-      "updatedAtKST": "2026-12-31 09:25:09 KST"
+      "updatedAtKST": "2026-12-31 10:28:15 KST"
     },
     {
       "code": "003670",
@@ -3603,7 +3603,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/003670.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/003670.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/003670.png",
-      "updatedAtKST": "2026-12-31 09:25:09 KST"
+      "updatedAtKST": "2026-12-31 10:28:15 KST"
     },
     {
       "code": "096530",
@@ -3989,7 +3989,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/096530.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/096530.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/096530.png",
-      "updatedAtKST": "2026-12-31 09:25:09 KST"
+      "updatedAtKST": "2026-12-31 10:28:15 KST"
     },
     {
       "code": "290550",
@@ -4373,7 +4373,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/290550.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/290550.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/290550.png",
-      "updatedAtKST": "2026-12-31 09:25:09 KST"
+      "updatedAtKST": "2026-12-31 10:28:15 KST"
     },
     {
       "code": "328130",
@@ -4738,11 +4738,11 @@
           "origin": "google_news_rss"
         },
         {
-          "title": "[리포트 브리핑]루닛, '그럼에도 2027년이 기대되는 이유' NR - NH투자증권",
+          "title": "[리포트 브리핑]루닛, 'AI를 통한 암 정복을 향해' Not Rated - 유진투자증권",
           "source": "뉴스핌",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1DTkZrbS1hMm84UUhCSnRCV251b0xGN0xUWEpLUVdzTnB0UllZZlNfSFNtTGdnQzJwTnZ5Y21xd3hkMldMNHFYQnVjZ283cE1yd3RCQjNBOWtlSGxF?oc=5",
-          "pubDate": "Mon, 28 Dec 2026 23:31:00 GMT",
-          "direction": "상향/긍정",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE15SW9uX2lHY1p1dERYUGVSNGlJM0NVQWk4bzlaMkNMX21XUFRxSDhRU0R2bENiZUp4QjQxVFNwWjdsVjlUTEZXa21XVzdXOXNhQW51VldfNXNaX2pk?oc=5",
+          "pubDate": "Mon, 07 Dec 2026 08:00:00 GMT",
+          "direction": "중립/확인",
           "origin": "google_news_rss"
         },
         {
@@ -4783,7 +4783,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/328130.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/328130.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/328130.png",
-      "updatedAtKST": "2026-12-31 09:25:09 KST"
+      "updatedAtKST": "2026-12-31 10:28:15 KST"
     },
     {
       "code": "247540",
@@ -5203,12 +5203,12 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/247540.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/247540.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/247540.png",
-      "updatedAtKST": "2026-12-31 09:25:09 KST"
+      "updatedAtKST": "2026-12-31 10:28:15 KST"
     }
   ],
   "events": [
     {
-      "id": "news-322000-583458566",
+      "id": "news-322000-466081768",
       "date": "2026-12-31",
       "code": "322000",
       "name": "HD현대에너지솔루션",
@@ -5226,7 +5226,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-461860298",
+      "id": "news-066570-930583912",
       "date": "2026-12-31",
       "code": "066570",
       "name": "LG전자",
@@ -5244,7 +5244,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-356881950",
+      "id": "news-066570-976002737",
       "date": "2026-12-31",
       "code": "066570",
       "name": "LG전자",
@@ -5263,7 +5263,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-102155898",
+      "id": "news-121600-101742411",
       "date": "2026-12-31",
       "code": "121600",
       "name": "나노신소재",
@@ -5281,7 +5281,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-102155898",
+      "id": "news-121600-101742411",
       "date": "2026-12-31",
       "code": "121600",
       "name": "나노신소재",
@@ -5299,7 +5299,7 @@
       "status": "후보"
     },
     {
-      "id": "news-328130-100072201",
+      "id": "news-328130-84538349",
       "date": "2026-12-31",
       "code": "328130",
       "name": "루닛",
@@ -5317,7 +5317,7 @@
       "status": "후보"
     },
     {
-      "id": "news-328130-836727954",
+      "id": "news-328130-493838295",
       "date": "2026-12-31",
       "code": "328130",
       "name": "루닛",
@@ -5335,7 +5335,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-635386914",
+      "id": "news-068270-210528541",
       "date": "2026-12-31",
       "code": "068270",
       "name": "셀트리온",
@@ -5353,7 +5353,7 @@
       "status": "후보"
     },
     {
-      "id": "news-096530-723899945",
+      "id": "news-096530-384313388",
       "date": "2026-12-31",
       "code": "096530",
       "name": "씨젠",
@@ -5371,7 +5371,7 @@
       "status": "후보"
     },
     {
-      "id": "news-247540-120415182",
+      "id": "news-247540-760757947",
       "date": "2026-12-31",
       "code": "247540",
       "name": "에코프로비엠",
@@ -5389,7 +5389,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-172944324",
+      "id": "news-066570-820799630",
       "date": "2027-01-15",
       "code": "066570",
       "name": "LG전자",
@@ -5408,6 +5408,16 @@
     }
   ],
   "videos": [
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "3nxGpj_qa6c",
+      "title": "🔴 [손경제플러스 LIVE] 금리 올려도 엔저, 일본 경제의 함정 - 이창민 교수 (한국외대 융합일본지역학부)",
+      "description": "#일본 #일본경제 #일본경제전망 #일본금리 #일본은행 #엔화 #엔저 #엔화환율 #다카이치 #일본증시 #일본국채 #국가부채 #중일갈등 #일본방위비 #AI #인공지능 #경제성장률 #인구감소 #고령화 #한국경제 #대만경제 #이창민교수 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스\n\n※진행: 박정호 명지대 교수\n\n◈ 방송시간\n\n- 유튜브: 매일 오전 10시 30분 ~ 11시 20분\n- 라디오: MBC 표준FM 매일 저녁 10시 5분 ~ 11시",
+      "url": "https://www.youtube.com/watch?v=3nxGpj_qa6c",
+      "published": "2026-12-31T01:09:31+00:00"
+    },
     {
       "channel": "이진우의 손에 잡히는 경제",
       "channelShort": "손경제",
@@ -5639,6 +5649,16 @@
       "published": "2026-12-30T00:19:36+00:00"
     },
     {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "79y-aAFivoI",
+      "title": "신년특집 2027 부동산 대전망 - 김건우 대표 (분전 아카데미)",
+      "description": "#손경제 #손에잡히는경제 #이진우 #이진우기자 #2027 #신년 #부동산 #대전망 #전망 #김건우 #분전 #분전아카데미 #아파트 #빌라 #오피스텔 #내집 #내집마련 #서울 #경기 #인천 #강남 #한강 #한강뷰 #성수 #한남 #용산 #여의도 #지방 #신년특집 #특집 #재산 #자산\n\n[ai를 통해 정리한 내용입니다]\n\n🏠 2027년 부동산 대전망, 집값 하락이 기회가 될까?\n2027년 부동산 시장은 공급 부족에도 불구하고 세금 규제 강화로 서울과 수도권 전반에 걸쳐 집값이 하락할 가능성이 크다는 전망이 나왔다. 분전아카데미 김건우 대표는 고가주택에 집중된 보유세 부담과 장기보유특별공제 축소, 임대사업자와 비거주 1주택자의 세제 혜택 종료 등이 맞물리면서 매도 압력이 커질 것으로 내다봤다. 다만 이러한 하락세는 ",
+      "url": "https://www.youtube.com/watch?v=79y-aAFivoI",
+      "published": "2026-12-29T23:34:50+00:00"
+    },
+    {
       "channel": "주식단테",
       "channelShort": "단테",
       "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
@@ -5747,26 +5767,6 @@
       "description": "#대한항공 #아시아나 #아시아나항공 #대한항공아시아나합병 #항공사합병 #한진칼 #조원태 #호반그룹 #항공권 #항공권가격 #비행기값 #항공산업 #항공사 #저비용항공사 #LCC #제주항공 #진에어 #티웨이항공 #에어부산 #이스타항공 #기업인수합병 #독점 #항공업계 #양성진작가 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스\n\n[ai를 통해 정리한 내용입니다]\n\n✈️ 대한항공 1강 시대, 비행기표는 더 비싸질까?\n대한항공과 아시아나항공의 통합으로 국내 항공시장이 새로운 전환점을 맞았습니다. 정부는 아시아나항공의 경영난이라는 오랜 숙제를 해결했고, 대한항공은 압도적인 시장 지배력을 확보했지만, 소비자 입장에서는 경쟁 약화에 따른 항공권 가격 인상과 서비스 질 저하에 대한 우려가 커지고 ",
       "url": "https://www.youtube.com/watch?v=xiirMVXBT9g",
       "published": "2026-12-27T11:00:35+00:00"
-    },
-    {
-      "channel": "이진우의 손에 잡히는 경제",
-      "channelShort": "손경제",
-      "channelId": "UCiYbaVEODktcsh09454Grow",
-      "videoId": "hrLZUGo6UF8",
-      "title": "\"중국 내비둬라\" 트럼프의 달라진 셈법 - 박정호 교수 (명지대)",
-      "description": "#트럼프 #미국 #중국 #미중갈등 #미중관계 #패권경쟁 #세계질서 #국제정세 #주한미군 #한미관계 #한미동맹 #베네수엘라 #석유 #희토류 #에너지패권 #공급망 #미국외교 #지정학 #이진우기자 #역시나박정호 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스\n\n[ai를 통해 정리한 내용입니다]\n\n🌏 트럼프는 왜 무역적자에 주한미군까지 꺼내 들었나?\n한미 정상회담에서 트럼프 대통령이 무역적자 문제와 주한미군을 연계하면서 미국의 달라진 외교·안보 전략에 관심이 쏠리고 있습니다. 미국은 전 세계에 분산된 군사 역량을 본토와 서반구에 집중하고, 동맹국에는 더 많은 안보 책임을 요구하고 있는데요. 그 배경에는 미국의 군사적 부담과 중남미까지 영향력을 확대하고 있는 중국에 대한 견제가 자리하고 ",
-      "url": "https://www.youtube.com/watch?v=hrLZUGo6UF8",
-      "published": "2026-12-26T11:00:34+00:00"
-    },
-    {
-      "channel": "이진우의 손에 잡히는 경제",
-      "channelShort": "손경제",
-      "channelId": "UCiYbaVEODktcsh09454Grow",
-      "videoId": "7hhvcgw2GGo",
-      "title": "[커피타임] 크리스마스엔 노래방에 가볼까요 - 이진우, 박정호, 김현우, 박세훈, 최PD",
-      "description": "#손경제 #손에잡히는경제 #커피타임 #커타 #이진우 #이진우기자 #박정호 #박정호교수 #박정호명지대교수 #박정호교수님 #김현우 #김현우소장 #박세훈 #박세훈작가 #크리스마스 #성탄절 #휴일 #빨간날 #라이브 #노래방 #일본 #여행 #엔화 #엔저 #오사카 #도쿄 #신칸센 #라멘 #일본라멘 #고흐 #미술관 #박물관 #별이빛나는밤\n\n00:00:00 커피타임 시작\n00:13:00 하얀 겨울 - 이진우, 박정호 (원곡 : 미스터투)\n00:21:12 우당탕탕 오사카 여행기\n01:18:59 커피타임 메들리 시작\n01:19:05 징글벨 - 이진우\n01:19:40 세월이 가면 - 이진우 (원곡 : 최호섭)\n01:20:13 너에게로 또다시 - 김현우 (원곡 : 변진섭)\n01:20:57 기억의 습작 - 박세훈 (원곡 : 전람회",
-      "url": "https://www.youtube.com/watch?v=7hhvcgw2GGo",
-      "published": "2026-12-25T23:00:27+00:00"
     }
   ]
 }
