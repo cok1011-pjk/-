@@ -151,7 +151,7 @@
     }
   ],
   "macro": {
-    "updatedAtKST": "2027-01-01 14:55:31 KST",
+    "updatedAtKST": "2027-01-01 15:46:16 KST",
     "items": [
       {
         "symbol": "^GSPC",
@@ -277,9 +277,9 @@
     }
   },
   "initialized": true,
-  "updatedAtKST": "2027-01-01 14:55:31 KST",
+  "updatedAtKST": "2027-01-01 15:46:16 KST",
   "tradeDate": "20270101",
-  "marketSession": "장중",
+  "marketSession": "장마감",
   "supplyStatus": "잠정",
   "isProvisional": true,
   "scoringWeights": {
@@ -299,8 +299,8 @@
       "message": "성공 (12/12종목, 후보 14건)"
     },
     "youtube": {
-      "ok": true,
-      "message": "성공 (1/3채널: 단테, 12건)"
+      "ok": false,
+      "message": "YouTube RSS 3채널 조회 실패"
     },
     "dart": {
       "ok": false,
@@ -630,8 +630,8 @@
       "score": {
         "total": 75.6,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 75.6,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 88.9,
         "buyable": true,
         "verdict": "진입 가능(타점 추천)",
         "verdictReason": "총점 75.6점(기준 70점↑) 및 제외 경고 없음",
@@ -652,8 +652,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 35,
@@ -719,7 +719,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/068270.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/068270.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/068270.png",
-      "updatedAtKST": "2027-01-01 14:55:31 KST"
+      "updatedAtKST": "2027-01-01 15:46:16 KST"
     },
     {
       "code": "121600",
@@ -1023,8 +1023,8 @@
       "score": {
         "total": 70.8,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 70.8,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 83.3,
         "buyable": true,
         "verdict": "진입 가능(타점 추천)",
         "verdictReason": "총점 70.8점(기준 70점↑) 및 제외 경고 없음",
@@ -1045,8 +1045,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 29.0,
@@ -1095,7 +1095,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/121600.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/121600.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/121600.png",
-      "updatedAtKST": "2027-01-01 14:55:31 KST"
+      "updatedAtKST": "2027-01-01 15:46:16 KST"
     },
     {
       "code": "322000",
@@ -1403,8 +1403,8 @@
       "score": {
         "total": 64.8,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 64.8,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 76.2,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 64.8점으로 추천 기준(70점) 미달",
@@ -1425,8 +1425,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 29.0,
@@ -1493,7 +1493,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/322000.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/322000.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/322000.png",
-      "updatedAtKST": "2027-01-01 14:55:31 KST"
+      "updatedAtKST": "2027-01-01 15:46:16 KST"
     },
     {
       "code": "352820",
@@ -1801,8 +1801,8 @@
       "score": {
         "total": 56.4,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 56.4,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 66.4,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 56.4점으로 추천 기준(70점) 미달",
@@ -1823,8 +1823,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 22.0,
@@ -1893,7 +1893,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/352820.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/352820.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/352820.png",
-      "updatedAtKST": "2027-01-01 14:55:31 KST"
+      "updatedAtKST": "2027-01-01 15:46:16 KST"
     },
     {
       "code": "066570",
@@ -2196,8 +2196,8 @@
       "score": {
         "total": 53.4,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 53.4,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 62.8,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 53.4점으로 추천 기준(70점) 미달",
@@ -2218,8 +2218,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 20.0,
@@ -2302,7 +2302,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/066570.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/066570.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/066570.png",
-      "updatedAtKST": "2027-01-01 14:55:31 KST"
+      "updatedAtKST": "2027-01-01 15:46:16 KST"
     },
     {
       "code": "036810",
@@ -2605,8 +2605,8 @@
       "score": {
         "total": 52.2,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 52.2,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 61.4,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 52.2점으로 추천 기준(70점) 미달",
@@ -2627,8 +2627,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 20.0,
@@ -2679,7 +2679,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/036810.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/036810.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/036810.png",
-      "updatedAtKST": "2027-01-01 14:55:31 KST"
+      "updatedAtKST": "2027-01-01 15:46:16 KST"
     },
     {
       "code": "373220",
@@ -2987,8 +2987,8 @@
       "score": {
         "total": 52.0,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 52.0,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 61.2,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 52.0점으로 추천 기준(70점) 미달",
@@ -3009,8 +3009,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 25.0,
@@ -3023,19 +3023,19 @@
       "matchedVideos": [],
       "analystNotes": [
         {
-          "title": "대신증권 \"LG씨엔에스, 보안 투자 확대 기대\"…목표주가 상향",
-          "source": "연합뉴스",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBhMy1rNjlkdURSaDFyNVZDLXoxdm1Gc3N0STdQdzczZnNYNzF2N3BjM3NoVENNdnZpT0NYUDB3QWM4X3hETTAyUVU2emNqYlJEU1FLcndwczFRMknSAWBBVV95cUxONGtoVkZlQkEtYnRiNk9rUlV4MEdzd0xqUjFfVTZhT2NaUzUxSFRoS0J4OEdqdk5yWTdsSTBRNGdOQ1NsV1BQaUd5Ukt0NExBb05lc293NzNkeDdrazRzc1Q?oc=5",
-          "pubDate": "Thu, 10 Dec 2026 08:00:00 GMT",
-          "direction": "상향/긍정",
-          "origin": "google_news_rss"
-        },
-        {
           "title": "[리포트 브리핑]LG에너지솔루션, '사이버공격 생산 중단 코멘트' Not Rated - 유안타증권",
           "source": "뉴스핌",
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9sbUYwdGtJNmpzSWlmaWVHeDUwTlNVREdhOGZhZFpQdWxKbTcxUmg2NjhoQ2RMclhuVV8wN0g2cGlwWTJQUkQ0M0cwalNhYWF3Q0V0RVR3aFBNSnpY?oc=5",
           "pubDate": "Tue, 08 Dec 2026 08:00:00 GMT",
           "direction": "중립/확인",
+          "origin": "google_news_rss"
+        },
+        {
+          "title": "대신증권 \"LG씨엔에스, 보안 투자 확대 기대\"…목표주가 상향",
+          "source": "연합뉴스",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBhMy1rNjlkdURSaDFyNVZDLXoxdm1Gc3N0STdQdzczZnNYNzF2N3BjM3NoVENNdnZpT0NYUDB3QWM4X3hETTAyUVU2emNqYlJEU1FLcndwczFRMknSAWBBVV95cUxONGtoVkZlQkEtYnRiNk9rUlV4MEdzd0xqUjFfVTZhT2NaUzUxSFRoS0J4OEdqdk5yWTdsSTBRNGdOQ1NsV1BQaUd5Ukt0NExBb05lc293NzNkeDdrazRzc1Q?oc=5",
+          "pubDate": "Thu, 10 Dec 2026 08:00:00 GMT",
+          "direction": "상향/긍정",
           "origin": "google_news_rss"
         }
       ],
@@ -3069,7 +3069,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/373220.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/373220.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/373220.png",
-      "updatedAtKST": "2027-01-01 14:55:31 KST"
+      "updatedAtKST": "2027-01-01 15:46:16 KST"
     },
     {
       "code": "096530",
@@ -3377,8 +3377,8 @@
       "score": {
         "total": 49.4,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 49.4,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 58.1,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 49.4점으로 추천 기준(70점) 미달",
@@ -3399,8 +3399,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 13.0,
@@ -3455,7 +3455,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/096530.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/096530.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/096530.png",
-      "updatedAtKST": "2027-01-01 14:55:31 KST"
+      "updatedAtKST": "2027-01-01 15:46:16 KST"
     },
     {
       "code": "290550",
@@ -3763,8 +3763,8 @@
       "score": {
         "total": 39.8,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 39.8,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 46.8,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 39.8점으로 추천 기준(70점) 미달",
@@ -3785,8 +3785,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 29.0,
@@ -3839,7 +3839,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/290550.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/290550.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/290550.png",
-      "updatedAtKST": "2027-01-01 14:55:31 KST"
+      "updatedAtKST": "2027-01-01 15:46:16 KST"
     },
     {
       "code": "003670",
@@ -4140,8 +4140,8 @@
       "score": {
         "total": 37.4,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 37.4,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 44.0,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 37.4점으로 추천 기준(70점) 미달",
@@ -4162,8 +4162,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 18.0,
@@ -4216,7 +4216,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/003670.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/003670.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/003670.png",
-      "updatedAtKST": "2027-01-01 14:55:31 KST"
+      "updatedAtKST": "2027-01-01 15:46:16 KST"
     },
     {
       "code": "328130",
@@ -4526,8 +4526,8 @@
       "score": {
         "total": 44.2,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 44.2,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 52.0,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "제외 경고 발생: 대량거래 장대음봉(12/24 거래량 2.5배·음봉 -12.7%)",
@@ -4548,8 +4548,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 11.0,
@@ -4616,7 +4616,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/328130.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/328130.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/328130.png",
-      "updatedAtKST": "2027-01-01 14:55:31 KST"
+      "updatedAtKST": "2027-01-01 15:46:16 KST"
     },
     {
       "code": "247540",
@@ -4922,8 +4922,8 @@
       "score": {
         "total": 38.2,
         "max": 100,
-        "effectiveWeight": 100,
-        "effectiveScorePct": 38.2,
+        "effectiveWeight": 85,
+        "effectiveScorePct": 44.9,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "제외 경고 발생: 중대 악재(유상증자)",
@@ -4944,8 +4944,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": true,
-            "note": "최근 3채널 영상 내 직접 언급 없음"
+            "available": false,
+            "note": "미확인 (YouTube RSS 응답 없음)"
           },
           "technical": {
             "score": 7.0,
@@ -5016,12 +5016,12 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/247540.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/247540.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/247540.png",
-      "updatedAtKST": "2027-01-01 14:55:31 KST"
+      "updatedAtKST": "2027-01-01 15:46:16 KST"
     }
   ],
   "events": [
     {
-      "id": "news-322000-767760133",
+      "id": "news-322000-712661809",
       "date": "2027-01-01",
       "code": "322000",
       "name": "HD현대에너지솔루션",
@@ -5039,7 +5039,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-433743169",
+      "id": "news-066570-366020667",
       "date": "2027-01-01",
       "code": "066570",
       "name": "LG전자",
@@ -5057,7 +5057,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-670721016",
+      "id": "news-066570-811992455",
       "date": "2027-01-01",
       "code": "066570",
       "name": "LG전자",
@@ -5076,7 +5076,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-787056472",
+      "id": "news-066570-810399605",
       "date": "2027-01-01",
       "code": "066570",
       "name": "LG전자",
@@ -5094,7 +5094,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-2995809",
+      "id": "news-121600-93611222",
       "date": "2027-01-01",
       "code": "121600",
       "name": "나노신소재",
@@ -5112,7 +5112,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-2995809",
+      "id": "news-121600-93611222",
       "date": "2027-01-01",
       "code": "121600",
       "name": "나노신소재",
@@ -5130,7 +5130,7 @@
       "status": "후보"
     },
     {
-      "id": "news-328130-51799615",
+      "id": "news-328130-31548205",
       "date": "2027-01-01",
       "code": "328130",
       "name": "루닛",
@@ -5148,7 +5148,7 @@
       "status": "후보"
     },
     {
-      "id": "news-328130-463170893",
+      "id": "news-328130-342087880",
       "date": "2027-01-01",
       "code": "328130",
       "name": "루닛",
@@ -5166,7 +5166,7 @@
       "status": "후보"
     },
     {
-      "id": "news-328130-381405135",
+      "id": "news-328130-493625671",
       "date": "2027-01-01",
       "code": "328130",
       "name": "루닛",
@@ -5184,7 +5184,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-916956152",
+      "id": "news-068270-567485368",
       "date": "2027-01-01",
       "code": "068270",
       "name": "셀트리온",
@@ -5202,7 +5202,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-208937614",
+      "id": "news-068270-431741555",
       "date": "2027-01-01",
       "code": "068270",
       "name": "셀트리온",
@@ -5220,7 +5220,7 @@
       "status": "후보"
     },
     {
-      "id": "news-096530-1627222",
+      "id": "news-096530-10236139",
       "date": "2027-01-01",
       "code": "096530",
       "name": "씨젠",
@@ -5238,7 +5238,7 @@
       "status": "후보"
     },
     {
-      "id": "news-247540-548735878",
+      "id": "news-247540-54569456",
       "date": "2027-01-01",
       "code": "247540",
       "name": "에코프로비엠",
@@ -5256,7 +5256,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-497851105",
+      "id": "news-066570-798733970",
       "date": "2027-01-15",
       "code": "066570",
       "name": "LG전자",
