@@ -5,12 +5,40 @@
       "channel": "삼프로TV",
       "shortName": "삼프로",
       "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
-      "videoCount": 0,
+      "videoCount": 5,
       "sourceNote": "RSS 제목·설명 기준 (자막 미제공)",
-      "themes": [],
-      "matchedStocks": [],
-      "summary": "최근 영상 RSS 미수신 (확인필요)",
-      "recentVideos": []
+      "themes": [
+        "반도체",
+        "배터리",
+        "AI",
+        "금리",
+        "코스피",
+        "외국인"
+      ],
+      "matchedStocks": [
+        {
+          "code": "373220",
+          "name": "LG에너지솔루션"
+        }
+      ],
+      "summary": "최근 5편 수집 (RSS 제목·설명 기준): 저 넓은 초원에서, 표범을 어떻게 찾을까...? 사파리 가이드 · 그의 한마디에, 총성이 멈췄다...아프리카는 왜 축구에 열광할",
+      "recentVideos": [
+        {
+          "title": "저 넓은 초원에서, 표범을 어떻게 찾을까...? 사파리 가이드들의 비밀 | 김성수 한양대학교 정치외교학과 교수 4부 [아프리카 익스프레스]",
+          "url": "https://www.youtube.com/watch?v=Qsk0CpdISi0",
+          "published": "2027-01-01"
+        },
+        {
+          "title": "그의 한마디에, 총성이 멈췄다...아프리카는 왜 축구에 열광할까 | 김성수 한양대학교 정치외교학과 교수 3부 [아프리카 익스프레스]",
+          "url": "https://www.youtube.com/watch?v=3FmMFb7i1O0",
+          "published": "2027-01-01"
+        },
+        {
+          "title": "외국인 정말 떠났을까? 역대급 매도 뒤에 숨겨진 뜻밖의 반전 | 노현복 더블유자산운용 부대표 [2027 프로들의 선택]",
+          "url": "https://www.youtube.com/watch?v=_yJbjTQoT7k",
+          "published": "2027-01-01"
+        }
+      ]
     },
     {
       "channel": "주식단테",
@@ -22,22 +50,22 @@
         "AI"
       ],
       "matchedStocks": [],
-      "summary": "최근 5편 수집 (RSS 제목·설명 기준): 20년차 주식전문가의 넥스트장 단타 원칙 2가지 · 2027년 주식 투자, 이렇게 준비하세요!",
+      "summary": "최근 5편 수집 (RSS 제목·설명 기준): 수억짜리 계좌 생존법, 공짜로 풀어도 사람들이 안 봅니다 · 아는 만큼 보이는 주식 시장 필수 생존법",
       "recentVideos": [
         {
-          "title": "20년차 주식전문가의 넥스트장 단타 원칙 2가지",
-          "url": "https://www.youtube.com/shorts/jF4HwUGs3Hk",
+          "title": "수억짜리 계좌 생존법, 공짜로 풀어도 사람들이 안 봅니다",
+          "url": "https://www.youtube.com/shorts/jXzFPILP-CY",
           "published": "2027-01-01"
         },
         {
-          "title": "2027년 주식 투자, 이렇게 준비하세요!",
-          "url": "https://www.youtube.com/watch?v=RTl6XXp1Tkk",
-          "published": "2026-12-31"
+          "title": "아는 만큼 보이는 주식 시장 필수 생존법",
+          "url": "https://www.youtube.com/shorts/e3OvklF4cv8",
+          "published": "2027-01-01"
         },
         {
-          "title": "2026년 마지막 삼전닉스 분석 ⸱ 선택지는 두 가지입니다",
-          "url": "https://www.youtube.com/shorts/FAt4CJ0p7TQ",
-          "published": "2026-12-31"
+          "title": "절대 사면 안 되는 차트 vs 무조건 봐야 할 차트",
+          "url": "https://www.youtube.com/shorts/CjBa-5IGeMA",
+          "published": "2027-01-01"
         }
       ]
     },
@@ -45,12 +73,33 @@
       "channel": "이진우의 손에 잡히는 경제",
       "shortName": "손경제",
       "channelId": "UCiYbaVEODktcsh09454Grow",
-      "videoCount": 0,
+      "videoCount": 5,
       "sourceNote": "RSS 제목·설명 기준 (자막 미제공)",
-      "themes": [],
+      "themes": [
+        "AI",
+        "인공지능",
+        "금리",
+        "환율"
+      ],
       "matchedStocks": [],
-      "summary": "최근 영상 RSS 미수신 (확인필요)",
-      "recentVideos": []
+      "summary": "최근 5편 수집 (RSS 제목·설명 기준): 신년특집 2027 부동산 대전망 - 김건우 대표 (분전 아카데 · 일본이 직접 쓴 2040년 보고서, 한국 못 따라간다 - 이창",
+      "recentVideos": [
+        {
+          "title": "신년특집 2027 부동산 대전망 - 김건우 대표 (분전 아카데미)",
+          "url": "https://www.youtube.com/watch?v=79y-aAFivoI",
+          "published": "2026-12-31"
+        },
+        {
+          "title": "일본이 직접 쓴 2040년 보고서, 한국 못 따라간다 - 이창민 교수 (한국외대 융합일본지역학부)",
+          "url": "https://www.youtube.com/watch?v=jxoIyt57nmc",
+          "published": "2026-12-31"
+        },
+        {
+          "title": "[손경제] 네이버·두나무｜AI 규제｜탈석탄｜항공유｜20261231(목)",
+          "url": "https://www.youtube.com/watch?v=z-KkPX5y3DY",
+          "published": "2026-12-31"
+        }
+      ]
     }
   ],
   "sectorBriefing": [
@@ -135,6 +184,21 @@
       ]
     },
     {
+      "sector": "IT부품/로봇",
+      "total": 1,
+      "pos": 1,
+      "neg": 0,
+      "neutral": 0,
+      "bias": "호재 우세",
+      "note": "긍정 재료(1건)가 부정(0건)보다 많아 수급 유입 시 우호적 흐름 가능",
+      "stocks": [
+        "디케이티"
+      ],
+      "sampleTitles": [
+        "KB證 \"휴머노이드 양산에 부품주 수혜…디케이티·네오오토 주목\""
+      ]
+    },
+    {
       "sector": "바이오/진단",
       "total": 1,
       "pos": 0,
@@ -151,7 +215,7 @@
     }
   ],
   "macro": {
-    "updatedAtKST": "2027-01-01 15:46:16 KST",
+    "updatedAtKST": "2027-01-01 17:47:10 KST",
     "items": [
       {
         "symbol": "^GSPC",
@@ -277,7 +341,7 @@
     }
   },
   "initialized": true,
-  "updatedAtKST": "2027-01-01 15:46:16 KST",
+  "updatedAtKST": "2027-01-01 17:47:10 KST",
   "tradeDate": "20270101",
   "marketSession": "장마감",
   "supplyStatus": "잠정",
@@ -296,11 +360,11 @@
     },
     "news": {
       "ok": true,
-      "message": "성공 (12/12종목, 후보 14건)"
+      "message": "성공 (12/12종목, 후보 15건)"
     },
     "youtube": {
-      "ok": false,
-      "message": "YouTube RSS 3채널 조회 실패"
+      "ok": true,
+      "message": "성공 (3/3채널: 삼프로, 단테, 손경제, 36건)"
     },
     "dart": {
       "ok": false,
@@ -328,6 +392,393 @@
     "stage1": 0
   },
   "stocks": [
+    {
+      "code": "121600",
+      "name": "나노신소재",
+      "market": "KOSDAQ",
+      "price": 96200,
+      "change": 5200,
+      "changePct": 5.71,
+      "open": 90900,
+      "high": 97400,
+      "low": 90700,
+      "volume": 308887,
+      "tradingValue": 29597106100,
+      "marketCapEok": 11652,
+      "sector": "화학",
+      "supply": {
+        "status": "잠정",
+        "isProvisional": true,
+        "latestDate": "20270101",
+        "daysCount": 20,
+        "foreign20d": -47607,
+        "inst20d": 608729,
+        "indiv20d": -565731,
+        "fi20d": 561122,
+        "foreignPosDays": 10,
+        "instPosDays": 13,
+        "fiPosDays": 13,
+        "consecutiveFiBuyDays": 6,
+        "today": {
+          "foreign": 10000,
+          "inst": 27000,
+          "indiv": -37000,
+          "fi": 37000,
+          "status": "잠정",
+          "isProvisional": true
+        },
+        "prevDelta": {
+          "foreign": 0,
+          "inst": 0,
+          "fi": 0
+        },
+        "history20d": [
+          {
+            "date": "20261207",
+            "foreign": 52672,
+            "inst": -72339,
+            "indiv": 19595,
+            "fi": -19667,
+            "status": "확정",
+            "isProvisional": false
+          },
+          {
+            "date": "20261208",
+            "foreign": -21987,
+            "inst": 10594,
+            "indiv": 10717,
+            "fi": -11393,
+            "status": "확정",
+            "isProvisional": false
+          },
+          {
+            "date": "20261209",
+            "foreign": -18411,
+            "inst": -9036,
+            "indiv": 28148,
+            "fi": -27447,
+            "status": "확정",
+            "isProvisional": false
+          },
+          {
+            "date": "20261210",
+            "foreign": 37530,
+            "inst": -16977,
+            "indiv": -15325,
+            "fi": 20553,
+            "status": "확정",
+            "isProvisional": false
+          },
+          {
+            "date": "20261211",
+            "foreign": -45517,
+            "inst": 60108,
+            "indiv": -14710,
+            "fi": 14591,
+            "status": "확정",
+            "isProvisional": false
+          },
+          {
+            "date": "20261214",
+            "foreign": 47162,
+            "inst": 120857,
+            "indiv": -169457,
+            "fi": 168019,
+            "status": "확정",
+            "isProvisional": false
+          },
+          {
+            "date": "20261215",
+            "foreign": -68841,
+            "inst": 103603,
+            "indiv": -35773,
+            "fi": 34762,
+            "status": "확정",
+            "isProvisional": false
+          },
+          {
+            "date": "20261216",
+            "foreign": -36766,
+            "inst": 69843,
+            "indiv": -29421,
+            "fi": 33077,
+            "status": "확정",
+            "isProvisional": false
+          },
+          {
+            "date": "20261217",
+            "foreign": -13826,
+            "inst": 14823,
+            "indiv": -921,
+            "fi": 997,
+            "status": "확정",
+            "isProvisional": false
+          },
+          {
+            "date": "20261218",
+            "foreign": 7223,
+            "inst": 4681,
+            "indiv": -11988,
+            "fi": 11904,
+            "status": "확정",
+            "isProvisional": false
+          },
+          {
+            "date": "20261221",
+            "foreign": -7052,
+            "inst": 721,
+            "indiv": 6393,
+            "fi": -6331,
+            "status": "확정",
+            "isProvisional": false
+          },
+          {
+            "date": "20261222",
+            "foreign": 6521,
+            "inst": -14361,
+            "indiv": 7922,
+            "fi": -7840,
+            "status": "확정",
+            "isProvisional": false
+          },
+          {
+            "date": "20261223",
+            "foreign": -18263,
+            "inst": -1233,
+            "indiv": 16469,
+            "fi": -19496,
+            "status": "확정",
+            "isProvisional": false
+          },
+          {
+            "date": "20261224",
+            "foreign": 164,
+            "inst": -8020,
+            "indiv": 5810,
+            "fi": -7856,
+            "status": "확정",
+            "isProvisional": false
+          },
+          {
+            "date": "20261225",
+            "foreign": 5000,
+            "inst": -3000,
+            "indiv": -2000,
+            "fi": 2000,
+            "status": "잠정",
+            "isProvisional": true
+          },
+          {
+            "date": "20261228",
+            "foreign": 64000,
+            "inst": 116279,
+            "indiv": -181929,
+            "fi": 180279,
+            "status": "확정",
+            "isProvisional": false
+          },
+          {
+            "date": "20261229",
+            "foreign": -24074,
+            "inst": 56269,
+            "indiv": -33335,
+            "fi": 32195,
+            "status": "확정",
+            "isProvisional": false
+          },
+          {
+            "date": "20261230",
+            "foreign": -33142,
+            "inst": 121917,
+            "indiv": -91926,
+            "fi": 88775,
+            "status": "확정",
+            "isProvisional": false
+          },
+          {
+            "date": "20261231",
+            "foreign": 10000,
+            "inst": 27000,
+            "indiv": -37000,
+            "fi": 37000,
+            "status": "잠정",
+            "isProvisional": true
+          },
+          {
+            "date": "20270101",
+            "foreign": 10000,
+            "inst": 27000,
+            "indiv": -37000,
+            "fi": 37000,
+            "status": "잠정",
+            "isProvisional": true
+          }
+        ]
+      },
+      "tech": {
+        "ema20": 80525.7,
+        "ema60": 70839.1,
+        "ema112": 65531.1,
+        "ema224": 62208.4,
+        "ema448": 61395.3,
+        "above112": true,
+        "above224": true,
+        "above448": true,
+        "referenceBar": {
+          "date": "20261104",
+          "mmdd": "11/04",
+          "open": 65700,
+          "low": 62000,
+          "high": 72100,
+          "close": 71900,
+          "volRatio": 3.18,
+          "bodyPct": 9.44,
+          "label": "300%↑ 돌파·매집 기준봉",
+          "isStrong300": true
+        },
+        "hasAccum300": true,
+        "accumCount": 1,
+        "latestAccum": {
+          "date": "20261104",
+          "volRatio": 3.18,
+          "upperWickRatio": 0.02,
+          "close": 71900
+        },
+        "heavyBearBar": false,
+        "heavyBearDetail": "",
+        "seolgeojiWarning": false,
+        "criticalNewsHits": [],
+        "gongguri": false,
+        "boxLow": 53400,
+        "boxHigh": 97400,
+        "boxSpanPct": 82.4,
+        "chg5d": 22.39,
+        "stage": "타점",
+        "stageLevel": 3,
+        "stageReason": "EMA112·224 상단 안착 + 매집/수급 동반 (오돌이 돌파·눌림 구간)",
+        "dantePosition": "오돌이(돌파·눌림 타점)",
+        "danteComment": "역매공파 과정을 거쳐 장기이평(EMA112·224) 위로 안착한 오돌이 구간입니다. 급등 추격보다는 EMA112·224 부근 눌림 지지 여부와 거래량 감소 후 재양봉 출현 시점을 분할 타점으로 보세요. 손절 기준은 최근 300%↑ 돌파·매집 기준봉인 기준봉(11/04, 거래량 3.2배·몸통 +9.4%)의 시가 65,700원 이탈 여부입니다(저가 62,000원 참고).",
+        "excluded": false,
+        "excludeReasons": [],
+        "candlesCount": 506,
+        "strategy": {
+          "buyPrice": 94300,
+          "buyBasis": "현재가 대비 -2% 눌림 분할",
+          "buy1": 94300,
+          "buy2": 89600,
+          "stopPrice": 65700,
+          "stopBasis": "기준봉(11/04) 시가 이탈 (시가 65,700원 / 저가 62,000원 참고)",
+          "stopSource": "reference_bar",
+          "stop": 65700,
+          "referenceBar": {
+            "date": "20261104",
+            "mmdd": "11/04",
+            "open": 65700,
+            "low": 62000,
+            "high": 72100,
+            "close": 71900,
+            "volRatio": 3.18,
+            "bodyPct": 9.44,
+            "label": "300%↑ 돌파·매집 기준봉",
+            "isStrong300": true
+          },
+          "target1": 103700,
+          "target1Basis": "1차 매물대/박스 상단",
+          "target2": 114100,
+          "target2Basis": "2차 매물대/장기이평(EMA448)",
+          "target3": 127800,
+          "target3Basis": "3차 매물대/전고점 돌파",
+          "volumeProfileLevels": []
+        }
+      },
+      "score": {
+        "total": 77.3,
+        "max": 100,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 77.3,
+        "buyable": true,
+        "verdict": "진입 가능(타점 추천)",
+        "verdictReason": "총점 77.3점(기준 70점↑) 및 제외 경고 없음",
+        "threshold": 70,
+        "breakdown": {
+          "supply": {
+            "score": 27.8,
+            "max": 30,
+            "available": true,
+            "note": "20일 외+기 +561,122주 / 양수일 13/20일 / 연속 6일 (잠정)"
+          },
+          "news": {
+            "score": 14.0,
+            "max": 20,
+            "available": true,
+            "note": "관련 2건 (호재 2 / 악재 0 / 공시 0)"
+          },
+          "youtube": {
+            "score": 6.5,
+            "max": 15,
+            "available": true,
+            "note": "3채널 언급 1건 (손경제)"
+          },
+          "technical": {
+            "score": 29.0,
+            "max": 35,
+            "available": true,
+            "note": "오돌이(돌파·눌림 타점) (일봉 506개 기준)"
+          }
+        }
+      },
+      "matchedVideos": [
+        {
+          "channel": "이진우의 손에 잡히는 경제",
+          "channelShort": "손경제",
+          "title": "[손경제] 대만 증시｜폐배터리｜日 LNG선｜20261229(화)",
+          "url": "https://www.youtube.com/watch?v=qN5sTOzR4RY",
+          "published": "2026-12-29T00:04:01+00:00",
+          "matchedKeywords": [
+            "2차전지"
+          ]
+        }
+      ],
+      "analystNotes": [
+        {
+          "title": "[리포트 브리핑]나노신소재, 'CNT 도전재 성장에 더해지는 태양전지 소재' NR - 상상인증권",
+          "source": "뉴스핌",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5keTFVNzFwZHpRS2dLUDg2aE96Zng4Q2NJZmNZXzk3TzcwUnhhazRPRTVFaFZZY1g4MnJkdVhiZDRWY0p6NzdIRlRPbGZlaWI0NkdMQmRXQ0NQeHFG?oc=5",
+          "pubDate": "Mon, 14 Dec 2026 03:50:00 GMT",
+          "direction": "상향/긍정",
+          "origin": "google_news_rss"
+        }
+      ],
+      "midLongTerm": {
+        "status": "중장기 타점 추천",
+        "bowlStage": "밥그릇 3번(돌파·안착 초기)",
+        "entryRange": "92,400원 ~ 97,200원",
+        "stopPrice": 65700,
+        "stopBasis": "기준봉(11/04) 시가 이탈",
+        "target1": 113500,
+        "target2": 138500,
+        "rationale": "장기이평(EMA112·224) 위 안착과 20일 외+기 누적 순매수(+561,122주, 13/20일 양수), 300%↑ 매집봉 1회가 동반된 세력 중장기 전환 구간입니다.",
+        "accumCount": 1,
+        "gongguri": false,
+        "supplyStrong": true
+      },
+      "analysis": {
+        "watchReasons": [
+          "종합 점수 77.3점으로 추천 기준(70점) 근접/미달"
+        ],
+        "futureTriggerConditions": [
+          "70점 이상 진입 및 1·2차 매물대 돌파 전 눌림 지지 확인 시"
+        ],
+        "resistanceSummary": [
+          "최근 60일 박스 상단(전고점 저항): 97,400원 (하단 지지 53,400원)",
+          "장기이평 저항/지지: EMA112 65,531원 · EMA224 62,208원 · EMA448 61,395원"
+        ]
+      },
+      "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/121600.png",
+      "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/121600.png",
+      "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/121600.png",
+      "updatedAtKST": "2027-01-01 17:47:10 KST"
+    },
     {
       "code": "068270",
       "name": "셀트리온",
@@ -630,8 +1081,8 @@
       "score": {
         "total": 75.6,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 88.9,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 75.6,
         "buyable": true,
         "verdict": "진입 가능(타점 추천)",
         "verdictReason": "총점 75.6점(기준 70점↑) 및 제외 경고 없음",
@@ -652,8 +1103,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 35,
@@ -719,40 +1170,40 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/068270.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/068270.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/068270.png",
-      "updatedAtKST": "2027-01-01 15:46:16 KST"
+      "updatedAtKST": "2027-01-01 17:47:10 KST"
     },
     {
-      "code": "121600",
-      "name": "나노신소재",
-      "market": "KOSDAQ",
-      "price": 96200,
-      "change": 5200,
-      "changePct": 5.71,
-      "open": 90900,
-      "high": 97400,
-      "low": 90700,
-      "volume": 308887,
-      "tradingValue": 29597106100,
-      "marketCapEok": 11652,
-      "sector": "화학",
+      "code": "373220",
+      "name": "LG에너지솔루션",
+      "market": "KOSPI",
+      "price": 365000,
+      "change": 10500,
+      "changePct": 2.96,
+      "open": 352000,
+      "high": 372000,
+      "low": 351500,
+      "volume": 298147,
+      "tradingValue": 109015346750,
+      "marketCapEok": 854100,
+      "sector": "전기·전자",
       "supply": {
         "status": "잠정",
         "isProvisional": true,
         "latestDate": "20270101",
         "daysCount": 20,
-        "foreign20d": -47607,
-        "inst20d": 608729,
-        "indiv20d": -565731,
-        "fi20d": 561122,
-        "foreignPosDays": 10,
-        "instPosDays": 13,
-        "fiPosDays": 13,
-        "consecutiveFiBuyDays": 6,
+        "foreign20d": -142730,
+        "inst20d": 474278,
+        "indiv20d": -319796,
+        "fi20d": 331548,
+        "foreignPosDays": 7,
+        "instPosDays": 16,
+        "fiPosDays": 15,
+        "consecutiveFiBuyDays": 0,
         "today": {
-          "foreign": 10000,
-          "inst": 27000,
-          "indiv": -37000,
-          "fi": 37000,
+          "foreign": -16000,
+          "inst": 16000,
+          "indiv": 0,
+          "fi": 0,
           "status": "잠정",
           "isProvisional": true
         },
@@ -764,338 +1215,373 @@
         "history20d": [
           {
             "date": "20261207",
-            "foreign": 52672,
-            "inst": -72339,
-            "indiv": 19595,
-            "fi": -19667,
+            "foreign": 60414,
+            "inst": -80478,
+            "indiv": 19971,
+            "fi": -20064,
             "status": "확정",
             "isProvisional": false
           },
           {
             "date": "20261208",
-            "foreign": -21987,
-            "inst": 10594,
-            "indiv": 10717,
-            "fi": -11393,
+            "foreign": -20736,
+            "inst": 78865,
+            "indiv": -57863,
+            "fi": 58129,
             "status": "확정",
             "isProvisional": false
           },
           {
             "date": "20261209",
-            "foreign": -18411,
-            "inst": -9036,
-            "indiv": 28148,
-            "fi": -27447,
+            "foreign": -29450,
+            "inst": 83291,
+            "indiv": -51899,
+            "fi": 53841,
             "status": "확정",
             "isProvisional": false
           },
           {
             "date": "20261210",
-            "foreign": 37530,
-            "inst": -16977,
-            "indiv": -15325,
-            "fi": 20553,
+            "foreign": 18152,
+            "inst": 17634,
+            "indiv": -35732,
+            "fi": 35786,
             "status": "확정",
             "isProvisional": false
           },
           {
             "date": "20261211",
-            "foreign": -45517,
-            "inst": 60108,
-            "indiv": -14710,
-            "fi": 14591,
+            "foreign": 37418,
+            "inst": -40000,
+            "indiv": 2937,
+            "fi": -2582,
             "status": "확정",
             "isProvisional": false
           },
           {
             "date": "20261214",
-            "foreign": 47162,
-            "inst": 120857,
-            "indiv": -169457,
-            "fi": 168019,
+            "foreign": -41502,
+            "inst": 79610,
+            "indiv": -37903,
+            "fi": 38108,
             "status": "확정",
             "isProvisional": false
           },
           {
             "date": "20261215",
-            "foreign": -68841,
-            "inst": 103603,
-            "indiv": -35773,
-            "fi": 34762,
+            "foreign": -17723,
+            "inst": 31280,
+            "indiv": -13498,
+            "fi": 13557,
             "status": "확정",
             "isProvisional": false
           },
           {
             "date": "20261216",
-            "foreign": -36766,
-            "inst": 69843,
-            "indiv": -29421,
-            "fi": 33077,
+            "foreign": -62199,
+            "inst": 100023,
+            "indiv": -37604,
+            "fi": 37824,
             "status": "확정",
             "isProvisional": false
           },
           {
             "date": "20261217",
-            "foreign": -13826,
-            "inst": 14823,
-            "indiv": -921,
-            "fi": 997,
+            "foreign": -50393,
+            "inst": 67700,
+            "indiv": -16411,
+            "fi": 17307,
             "status": "확정",
             "isProvisional": false
           },
           {
             "date": "20261218",
-            "foreign": 7223,
-            "inst": 4681,
-            "indiv": -11988,
-            "fi": 11904,
+            "foreign": -26868,
+            "inst": 29062,
+            "indiv": -550,
+            "fi": 2194,
             "status": "확정",
             "isProvisional": false
           },
           {
             "date": "20261221",
-            "foreign": -7052,
-            "inst": 721,
-            "indiv": 6393,
-            "fi": -6331,
+            "foreign": -1681,
+            "inst": 6427,
+            "indiv": -3610,
+            "fi": 4746,
             "status": "확정",
             "isProvisional": false
           },
           {
             "date": "20261222",
-            "foreign": 6521,
-            "inst": -14361,
-            "indiv": 7922,
-            "fi": -7840,
+            "foreign": 13275,
+            "inst": -3264,
+            "indiv": -9160,
+            "fi": 10011,
             "status": "확정",
             "isProvisional": false
           },
           {
             "date": "20261223",
-            "foreign": -18263,
-            "inst": -1233,
-            "indiv": 16469,
-            "fi": -19496,
+            "foreign": -1365,
+            "inst": 15381,
+            "indiv": -12260,
+            "fi": 14016,
             "status": "확정",
             "isProvisional": false
           },
           {
             "date": "20261224",
-            "foreign": 164,
-            "inst": -8020,
-            "indiv": 5810,
-            "fi": -7856,
+            "foreign": 37157,
+            "inst": -67112,
+            "indiv": 29933,
+            "fi": -29955,
             "status": "확정",
             "isProvisional": false
           },
           {
             "date": "20261225",
-            "foreign": 5000,
-            "inst": -3000,
-            "indiv": -2000,
-            "fi": 2000,
+            "foreign": 9000,
+            "inst": 7000,
+            "indiv": -16000,
+            "fi": 16000,
             "status": "잠정",
             "isProvisional": true
           },
           {
             "date": "20261228",
-            "foreign": 64000,
-            "inst": 116279,
-            "indiv": -181929,
-            "fi": 180279,
+            "foreign": 1983,
+            "inst": 17987,
+            "indiv": -19792,
+            "fi": 19970,
             "status": "확정",
             "isProvisional": false
           },
           {
             "date": "20261229",
-            "foreign": -24074,
-            "inst": 56269,
-            "indiv": -33335,
-            "fi": 32195,
+            "foreign": -14186,
+            "inst": 26936,
+            "indiv": -12869,
+            "fi": 12750,
             "status": "확정",
             "isProvisional": false
           },
           {
             "date": "20261230",
-            "foreign": -33142,
-            "inst": 121917,
-            "indiv": -91926,
-            "fi": 88775,
+            "foreign": -22026,
+            "inst": 71936,
+            "indiv": -47486,
+            "fi": 49910,
             "status": "확정",
             "isProvisional": false
           },
           {
             "date": "20261231",
-            "foreign": 10000,
-            "inst": 27000,
-            "indiv": -37000,
-            "fi": 37000,
+            "foreign": -16000,
+            "inst": 16000,
+            "indiv": 0,
+            "fi": 0,
             "status": "잠정",
             "isProvisional": true
           },
           {
             "date": "20270101",
-            "foreign": 10000,
-            "inst": 27000,
-            "indiv": -37000,
-            "fi": 37000,
+            "foreign": -16000,
+            "inst": 16000,
+            "indiv": 0,
+            "fi": 0,
             "status": "잠정",
             "isProvisional": true
           }
         ]
       },
       "tech": {
-        "ema20": 80525.7,
-        "ema60": 70839.1,
-        "ema112": 65531.1,
-        "ema224": 62208.4,
-        "ema448": 61395.3,
+        "ema20": 343366.4,
+        "ema60": 344364.9,
+        "ema112": 352999.2,
+        "ema224": 364801.6,
+        "ema448": 372105.9,
         "above112": true,
         "above224": true,
-        "above448": true,
+        "above448": false,
         "referenceBar": {
           "date": "20261104",
           "mmdd": "11/04",
-          "open": 65700,
-          "low": 62000,
-          "high": 72100,
-          "close": 71900,
-          "volRatio": 3.18,
-          "bodyPct": 9.44,
-          "label": "300%↑ 돌파·매집 기준봉",
-          "isStrong300": true
+          "open": 339000,
+          "low": 314500,
+          "high": 357500,
+          "close": 355000,
+          "volRatio": 2.21,
+          "bodyPct": 4.72,
+          "label": "200%↑ 거래량 급증 기준봉",
+          "isStrong300": false
         },
         "hasAccum300": true,
-        "accumCount": 1,
+        "accumCount": 2,
         "latestAccum": {
-          "date": "20261104",
-          "volRatio": 3.18,
-          "upperWickRatio": 0.02,
-          "close": 71900
+          "date": "20261125",
+          "volRatio": 20.32,
+          "upperWickRatio": 0.61,
+          "close": 308500
         },
         "heavyBearBar": false,
         "heavyBearDetail": "",
         "seolgeojiWarning": false,
         "criticalNewsHits": [],
         "gongguri": false,
-        "boxLow": 53400,
-        "boxHigh": 97400,
-        "boxSpanPct": 82.4,
-        "chg5d": 22.39,
+        "boxLow": 286000,
+        "boxHigh": 433000,
+        "boxSpanPct": 51.4,
+        "chg5d": 4.14,
         "stage": "타점",
         "stageLevel": 3,
         "stageReason": "EMA112·224 상단 안착 + 매집/수급 동반 (오돌이 돌파·눌림 구간)",
         "dantePosition": "오돌이(돌파·눌림 타점)",
-        "danteComment": "역매공파 과정을 거쳐 장기이평(EMA112·224) 위로 안착한 오돌이 구간입니다. 급등 추격보다는 EMA112·224 부근 눌림 지지 여부와 거래량 감소 후 재양봉 출현 시점을 분할 타점으로 보세요. 손절 기준은 최근 300%↑ 돌파·매집 기준봉인 기준봉(11/04, 거래량 3.2배·몸통 +9.4%)의 시가 65,700원 이탈 여부입니다(저가 62,000원 참고).",
+        "danteComment": "역매공파 과정을 거쳐 장기이평(EMA112·224) 위로 안착한 오돌이 구간입니다. 급등 추격보다는 EMA112·224 부근 눌림 지지 여부와 거래량 감소 후 재양봉 출현 시점을 분할 타점으로 보세요. 손절 기준은 최근 200%↑ 거래량 급증 기준봉인 기준봉(11/04, 거래량 2.2배·몸통 +4.7%)의 시가 339,000원 이탈 여부입니다(저가 314,500원 참고).",
         "excluded": false,
         "excludeReasons": [],
         "candlesCount": 506,
         "strategy": {
-          "buyPrice": 94300,
-          "buyBasis": "현재가 대비 -2% 눌림 분할",
-          "buy1": 94300,
-          "buy2": 89600,
-          "stopPrice": 65700,
-          "stopBasis": "기준봉(11/04) 시가 이탈 (시가 65,700원 / 저가 62,000원 참고)",
+          "buyPrice": 353000,
+          "buyBasis": "EMA112 지지선 부근",
+          "buy1": 353000,
+          "buy2": 335500,
+          "stopPrice": 339000,
+          "stopBasis": "기준봉(11/04) 시가 이탈 (시가 339,000원 / 저가 314,500원 참고)",
           "stopSource": "reference_bar",
-          "stop": 65700,
+          "stop": 339000,
           "referenceBar": {
             "date": "20261104",
             "mmdd": "11/04",
-            "open": 65700,
-            "low": 62000,
-            "high": 72100,
-            "close": 71900,
-            "volRatio": 3.18,
-            "bodyPct": 9.44,
-            "label": "300%↑ 돌파·매집 기준봉",
-            "isStrong300": true
+            "open": 339000,
+            "low": 314500,
+            "high": 357500,
+            "close": 355000,
+            "volRatio": 2.21,
+            "bodyPct": 4.72,
+            "label": "200%↑ 거래량 급증 기준봉",
+            "isStrong300": false
           },
-          "target1": 103700,
+          "target1": 378000,
           "target1Basis": "1차 매물대/박스 상단",
-          "target2": 114100,
+          "target2": 402500,
           "target2Basis": "2차 매물대/장기이평(EMA448)",
-          "target3": 127800,
+          "target3": 427000,
           "target3Basis": "3차 매물대/전고점 돌파",
-          "volumeProfileLevels": []
+          "volumeProfileLevels": [
+            378000,
+            402500,
+            427000
+          ]
         }
       },
       "score": {
-        "total": 70.8,
+        "total": 65.0,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 83.3,
-        "buyable": true,
-        "verdict": "진입 가능(타점 추천)",
-        "verdictReason": "총점 70.8점(기준 70점↑) 및 제외 경고 없음",
+        "effectiveWeight": 100,
+        "effectiveScorePct": 65.0,
+        "buyable": false,
+        "verdict": "관망",
+        "verdictReason": "총점 65.0점으로 추천 기준(70점) 미달",
         "threshold": 70,
         "breakdown": {
           "supply": {
-            "score": 27.8,
+            "score": 21.0,
             "max": 30,
             "available": true,
-            "note": "20일 외+기 +561,122주 / 양수일 13/20일 / 연속 6일 (잠정)"
+            "note": "20일 외+기 +331,548주 / 양수일 15/20일 / 연속 0일 (잠정)"
           },
           "news": {
-            "score": 14.0,
+            "score": 6.0,
             "max": 20,
             "available": true,
-            "note": "관련 2건 (호재 2 / 악재 0 / 공시 0)"
+            "note": "특이 악재/호재 뉴스 없음 (중립 기본 6점)"
           },
           "youtube": {
-            "score": 0.0,
+            "score": 13.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "3채널 언급 2건 (삼프로, 손경제)"
           },
           "technical": {
-            "score": 29.0,
+            "score": 25.0,
             "max": 35,
             "available": true,
             "note": "오돌이(돌파·눌림 타점) (일봉 506개 기준)"
           }
         }
       },
-      "matchedVideos": [],
+      "matchedVideos": [
+        {
+          "channel": "삼프로TV",
+          "channelShort": "삼프로",
+          "title": "저 넓은 초원에서, 표범을 어떻게 찾을까...? 사파리 가이드들의 비밀 | 김성수 한양대학교 정치외교학과 교수 4부 [아프리카 익스프레스]",
+          "url": "https://www.youtube.com/watch?v=Qsk0CpdISi0",
+          "published": "2027-01-01T06:00:26+00:00",
+          "matchedKeywords": [
+            "배터리"
+          ]
+        },
+        {
+          "channel": "이진우의 손에 잡히는 경제",
+          "channelShort": "손경제",
+          "title": "[손경제] 대만 증시｜폐배터리｜日 LNG선｜20261229(화)",
+          "url": "https://www.youtube.com/watch?v=qN5sTOzR4RY",
+          "published": "2026-12-29T00:04:01+00:00",
+          "matchedKeywords": [
+            "배터리",
+            "2차전지"
+          ]
+        }
+      ],
       "analystNotes": [
         {
-          "title": "[리포트 브리핑]나노신소재, 'CNT 도전재 성장에 더해지는 태양전지 소재' NR - 상상인증권",
-          "source": "뉴스핌",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5keTFVNzFwZHpRS2dLUDg2aE96Zng4Q2NJZmNZXzk3TzcwUnhhazRPRTVFaFZZY1g4MnJkdVhiZDRWY0p6NzdIRlRPbGZlaWI0NkdMQmRXQ0NQeHFG?oc=5",
-          "pubDate": "Mon, 14 Dec 2026 03:50:00 GMT",
+          "title": "대신증권 \"LG씨엔에스, 보안 투자 확대 기대\"…목표주가 상향",
+          "source": "연합뉴스",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBhMy1rNjlkdURSaDFyNVZDLXoxdm1Gc3N0STdQdzczZnNYNzF2N3BjM3NoVENNdnZpT0NYUDB3QWM4X3hETTAyUVU2emNqYlJEU1FLcndwczFRMknSAWBBVV95cUxONGtoVkZlQkEtYnRiNk9rUlV4MEdzd0xqUjFfVTZhT2NaUzUxSFRoS0J4OEdqdk5yWTdsSTBRNGdOQ1NsV1BQaUd5Ukt0NExBb05lc293NzNkeDdrazRzc1Q?oc=5",
+          "pubDate": "Thu, 10 Dec 2026 08:00:00 GMT",
           "direction": "상향/긍정",
+          "origin": "google_news_rss"
+        },
+        {
+          "title": "[리포트 브리핑]LG에너지솔루션, '사이버공격 생산 중단 코멘트' Not Rated - 유안타증권",
+          "source": "뉴스핌",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9sbUYwdGtJNmpzSWlmaWVHeDUwTlNVREdhOGZhZFpQdWxKbTcxUmg2NjhoQ2RMclhuVV8wN0g2cGlwWTJQUkQ0M0cwalNhYWF3Q0V0RVR3aFBNSnpY?oc=5",
+          "pubDate": "Tue, 08 Dec 2026 08:00:00 GMT",
+          "direction": "중립/확인",
           "origin": "google_news_rss"
         }
       ],
       "midLongTerm": {
         "status": "중장기 타점 추천",
         "bowlStage": "밥그릇 3번(돌파·안착 초기)",
-        "entryRange": "92,400원 ~ 97,200원",
-        "stopPrice": 65700,
+        "entryRange": "350,500원 ~ 368,500원",
+        "stopPrice": 339000,
         "stopBasis": "기준봉(11/04) 시가 이탈",
-        "target1": 113500,
-        "target2": 138500,
-        "rationale": "장기이평(EMA112·224) 위 안착과 20일 외+기 누적 순매수(+561,122주, 13/20일 양수), 300%↑ 매집봉 1회가 동반된 세력 중장기 전환 구간입니다.",
-        "accumCount": 1,
+        "target1": 433000,
+        "target2": 528000,
+        "rationale": "장기이평(EMA112·224) 위 안착과 20일 외+기 누적 순매수(+331,548주, 15/20일 양수), 300%↑ 매집봉 2회가 동반된 세력 중장기 전환 구간입니다.",
+        "accumCount": 2,
         "gongguri": false,
         "supplyStrong": true
       },
       "analysis": {
         "watchReasons": [
-          "영상 모멘텀 약함(0.0/15점): 최근 3채널 직접 언급 미확인"
+          "뉴스·일정 재료 부족(6.0/20점)"
         ],
         "futureTriggerConditions": [
-          "70점 이상 진입 및 1·2차 매물대 돌파 전 눌림 지지 확인 시"
+          "신규 수주·실적·공시 등 확인 가능한 호재 재료 동반 시"
         ],
         "resistanceSummary": [
-          "최근 60일 박스 상단(전고점 저항): 97,400원 (하단 지지 53,400원)",
-          "장기이평 저항/지지: EMA112 65,531원 · EMA224 62,208원 · EMA448 61,395원"
+          "매물대 저항: 378,000원 / 402,500원 / 427,000원",
+          "최근 60일 박스 상단(전고점 저항): 433,000원 (하단 지지 286,000원)",
+          "장기이평 저항/지지: EMA112 352,999원 · EMA224 364,802원 · EMA448 372,106원"
         ]
       },
-      "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/121600.png",
-      "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/121600.png",
-      "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/121600.png",
-      "updatedAtKST": "2027-01-01 15:46:16 KST"
+      "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/373220.png",
+      "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/373220.png",
+      "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/373220.png",
+      "updatedAtKST": "2027-01-01 17:47:10 KST"
     },
     {
       "code": "322000",
@@ -1403,8 +1889,8 @@
       "score": {
         "total": 64.8,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 76.2,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 64.8,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 64.8점으로 추천 기준(70점) 미달",
@@ -1425,8 +1911,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 29.0,
@@ -1438,6 +1924,14 @@
       },
       "matchedVideos": [],
       "analystNotes": [
+        {
+          "title": "[리포트 브리핑]HD현대에너지솔루션, '실적 추이 및 전망' Not Rated - 삼성증권",
+          "source": "뉴스핌",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1LNHpwMXlfTUJlS0szUEtnWXMyaF9wMFJGNURHSUVxUm5Hc2l3NGJndllBV2VQUWMxM3V5T1FsMjFVQ2NUSHBwNlNRYUNMQUVSQ1Y2eHgtY05BNVNC?oc=5",
+          "pubDate": "Wed, 09 Dec 2026 08:00:00 GMT",
+          "direction": "중립/확인",
+          "origin": "google_news_rss"
+        },
         {
           "title": "HD현대에너지솔루션, '국내도 놓칠 수 없다' 증권사 발표에 강세",
           "source": "매일경제 마켓",
@@ -1451,14 +1945,6 @@
           "source": "뉴스핌",
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE16cE5yUnUxTlR6dzI4SEhDTGZ6SFFLRzcxU0ZfTGlKd1VuakFsME95RXlvUWsyZWF0YjJPREFBQzVvd3dYVWp6Mkh4RUlLdWNQY1VTcFRZelRERGEy?oc=5",
           "pubDate": "Mon, 14 Dec 2026 08:00:00 GMT",
-          "direction": "중립/확인",
-          "origin": "google_news_rss"
-        },
-        {
-          "title": "[리포트 브리핑]HD현대에너지솔루션, '실적 추이 및 전망' Not Rated - 삼성증권",
-          "source": "뉴스핌",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1LNHpwMXlfTUJlS0szUEtnWXMyaF9wMFJGNURHSUVxUm5Hc2l3NGJndllBV2VQUWMxM3V5T1FsMjFVQ2NUSHBwNlNRYUNMQUVSQ1Y2eHgtY05BNVNC?oc=5",
-          "pubDate": "Wed, 09 Dec 2026 08:00:00 GMT",
           "direction": "중립/확인",
           "origin": "google_news_rss"
         }
@@ -1493,7 +1979,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/322000.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/322000.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/322000.png",
-      "updatedAtKST": "2027-01-01 15:46:16 KST"
+      "updatedAtKST": "2027-01-01 17:47:10 KST"
     },
     {
       "code": "352820",
@@ -1801,8 +2287,8 @@
       "score": {
         "total": 56.4,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 66.4,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 56.4,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 56.4점으로 추천 기준(70점) 미달",
@@ -1823,8 +2309,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 22.0,
@@ -1836,22 +2322,6 @@
       },
       "matchedVideos": [],
       "analystNotes": [
-        {
-          "title": "[리포트 브리핑]하이브, '성장의 반경을 넓히다' 목표가 250,000원 - 삼성증권",
-          "source": "뉴스핌",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1CQVhvVmx3N3F2czlKYmxmbEszMF84eV9TWlZ4dGZ1cTRNMmNqRkNfeURKdFRsQWdUY3pBU3lwRE1sZ3RkRWlMa1g3cDMteEhaalk2V0QydGh3SFV0?oc=5",
-          "pubDate": "Wed, 02 Dec 2026 08:00:00 GMT",
-          "direction": "상향/긍정",
-          "origin": "google_news_rss"
-        },
-        {
-          "title": "[리포트 브리핑]하이브, 'BTS 다음을 기대할 수 있는 2027년' 목표가 270,000원 - 상상인증권",
-          "source": "뉴스핌",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9fZkV0QWRnT2NTLXFMc2YxTURNQ2tVSFliZzBlcWhwVlk3dDNhOF9Ib0VZVDZRdlhnd0c5UWJmQ0c5VjBOTi0xUGUxdmJ6ZG55OGRoRUhnNlB4c1B2?oc=5",
-          "pubDate": "Wed, 02 Dec 2026 08:00:00 GMT",
-          "direction": "상향/긍정",
-          "origin": "google_news_rss"
-        },
         {
           "title": "베스트 애널리스트가 답하다…2027 유망 종목 [스페셜 리포트]",
           "source": "매일경제",
@@ -1893,7 +2363,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/352820.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/352820.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/352820.png",
-      "updatedAtKST": "2027-01-01 15:46:16 KST"
+      "updatedAtKST": "2027-01-01 17:47:10 KST"
     },
     {
       "code": "066570",
@@ -2196,8 +2666,8 @@
       "score": {
         "total": 53.4,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 62.8,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 53.4,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 53.4점으로 추천 기준(70점) 미달",
@@ -2218,8 +2688,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 20.0,
@@ -2232,10 +2702,10 @@
       "matchedVideos": [],
       "analystNotes": [
         {
-          "title": "[리포트 브리핑]LG전자, '연말연초, LG전자의 시간' 목표가 195,000원 - SK증권",
+          "title": "[모닝 리포트] iM證 \"삼성전자 빅딜에 LG전자 냉각사업 재평가…최대 6조원 가치\"",
           "source": "뉴스핌",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5SUGhXZUJaR1F4ajk2QlNnLUJCMVpoN21SY19nLW5SeEdxeGZMNmxnNFFyMXRlak9XVEVmUTdQdVZieW45U0xYUzVWVUZuQ3NzbTZOU0xQaGtNTFpv?oc=5",
-          "pubDate": "Wed, 02 Dec 2026 08:00:00 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9hSjZYdU1uMmY0MzNGS2lrdXIyandWTXhYSkdiMlNaNmZEWEJ0a1VnOHlxVnM5bEZBX2U1TXdqNXF5c0NVOXRMRDVMZnNIeG5Na1RqSi1oV0lDU0ZP?oc=5",
+          "pubDate": "Sun, 13 Dec 2026 23:32:00 GMT",
           "direction": "중립/확인",
           "origin": "google_news_rss"
         },
@@ -2264,10 +2734,10 @@
           "origin": "google_news_rss"
         },
         {
-          "title": "[모닝 리포트] iM證 \"삼성전자 빅딜에 LG전자 냉각사업 재평가…최대 6조원 가치\"",
+          "title": "[리포트 브리핑]LG전자, '경쟁사가 제시한 AI DC 냉각솔루션의 가격표' 목표가 250,000원 - iM증권",
           "source": "뉴스핌",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9hSjZYdU1uMmY0MzNGS2lrdXIyandWTXhYSkdiMlNaNmZEWEJ0a1VnOHlxVnM5bEZBX2U1TXdqNXF5c0NVOXRMRDVMZnNIeG5Na1RqSi1oV0lDU0ZP?oc=5",
-          "pubDate": "Sun, 13 Dec 2026 23:32:00 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBhWFhXUnBoc1FoQ2hWbGRaU2FPVEJVZFNJSmsyWXZoSVRsRXJBLU5ieEx1Y2t4YUN2Wlp5WmxDZVJZbG04WTZVeS1PejN1U2czVE5yUEQ1U0hpQVBI?oc=5",
+          "pubDate": "Mon, 14 Dec 2026 08:00:00 GMT",
           "direction": "중립/확인",
           "origin": "google_news_rss"
         }
@@ -2302,7 +2772,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/066570.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/066570.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/066570.png",
-      "updatedAtKST": "2027-01-01 15:46:16 KST"
+      "updatedAtKST": "2027-01-01 17:47:10 KST"
     },
     {
       "code": "036810",
@@ -2605,8 +3075,8 @@
       "score": {
         "total": 52.2,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 61.4,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 52.2,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 52.2점으로 추천 기준(70점) 미달",
@@ -2627,8 +3097,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 20.0,
@@ -2679,397 +3149,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/036810.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/036810.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/036810.png",
-      "updatedAtKST": "2027-01-01 15:46:16 KST"
-    },
-    {
-      "code": "373220",
-      "name": "LG에너지솔루션",
-      "market": "KOSPI",
-      "price": 365000,
-      "change": 10500,
-      "changePct": 2.96,
-      "open": 352000,
-      "high": 372000,
-      "low": 351500,
-      "volume": 298147,
-      "tradingValue": 109015346750,
-      "marketCapEok": 854100,
-      "sector": "전기·전자",
-      "supply": {
-        "status": "잠정",
-        "isProvisional": true,
-        "latestDate": "20270101",
-        "daysCount": 20,
-        "foreign20d": -142730,
-        "inst20d": 474278,
-        "indiv20d": -319796,
-        "fi20d": 331548,
-        "foreignPosDays": 7,
-        "instPosDays": 16,
-        "fiPosDays": 15,
-        "consecutiveFiBuyDays": 0,
-        "today": {
-          "foreign": -16000,
-          "inst": 16000,
-          "indiv": 0,
-          "fi": 0,
-          "status": "잠정",
-          "isProvisional": true
-        },
-        "prevDelta": {
-          "foreign": 0,
-          "inst": 0,
-          "fi": 0
-        },
-        "history20d": [
-          {
-            "date": "20261207",
-            "foreign": 60414,
-            "inst": -80478,
-            "indiv": 19971,
-            "fi": -20064,
-            "status": "확정",
-            "isProvisional": false
-          },
-          {
-            "date": "20261208",
-            "foreign": -20736,
-            "inst": 78865,
-            "indiv": -57863,
-            "fi": 58129,
-            "status": "확정",
-            "isProvisional": false
-          },
-          {
-            "date": "20261209",
-            "foreign": -29450,
-            "inst": 83291,
-            "indiv": -51899,
-            "fi": 53841,
-            "status": "확정",
-            "isProvisional": false
-          },
-          {
-            "date": "20261210",
-            "foreign": 18152,
-            "inst": 17634,
-            "indiv": -35732,
-            "fi": 35786,
-            "status": "확정",
-            "isProvisional": false
-          },
-          {
-            "date": "20261211",
-            "foreign": 37418,
-            "inst": -40000,
-            "indiv": 2937,
-            "fi": -2582,
-            "status": "확정",
-            "isProvisional": false
-          },
-          {
-            "date": "20261214",
-            "foreign": -41502,
-            "inst": 79610,
-            "indiv": -37903,
-            "fi": 38108,
-            "status": "확정",
-            "isProvisional": false
-          },
-          {
-            "date": "20261215",
-            "foreign": -17723,
-            "inst": 31280,
-            "indiv": -13498,
-            "fi": 13557,
-            "status": "확정",
-            "isProvisional": false
-          },
-          {
-            "date": "20261216",
-            "foreign": -62199,
-            "inst": 100023,
-            "indiv": -37604,
-            "fi": 37824,
-            "status": "확정",
-            "isProvisional": false
-          },
-          {
-            "date": "20261217",
-            "foreign": -50393,
-            "inst": 67700,
-            "indiv": -16411,
-            "fi": 17307,
-            "status": "확정",
-            "isProvisional": false
-          },
-          {
-            "date": "20261218",
-            "foreign": -26868,
-            "inst": 29062,
-            "indiv": -550,
-            "fi": 2194,
-            "status": "확정",
-            "isProvisional": false
-          },
-          {
-            "date": "20261221",
-            "foreign": -1681,
-            "inst": 6427,
-            "indiv": -3610,
-            "fi": 4746,
-            "status": "확정",
-            "isProvisional": false
-          },
-          {
-            "date": "20261222",
-            "foreign": 13275,
-            "inst": -3264,
-            "indiv": -9160,
-            "fi": 10011,
-            "status": "확정",
-            "isProvisional": false
-          },
-          {
-            "date": "20261223",
-            "foreign": -1365,
-            "inst": 15381,
-            "indiv": -12260,
-            "fi": 14016,
-            "status": "확정",
-            "isProvisional": false
-          },
-          {
-            "date": "20261224",
-            "foreign": 37157,
-            "inst": -67112,
-            "indiv": 29933,
-            "fi": -29955,
-            "status": "확정",
-            "isProvisional": false
-          },
-          {
-            "date": "20261225",
-            "foreign": 9000,
-            "inst": 7000,
-            "indiv": -16000,
-            "fi": 16000,
-            "status": "잠정",
-            "isProvisional": true
-          },
-          {
-            "date": "20261228",
-            "foreign": 1983,
-            "inst": 17987,
-            "indiv": -19792,
-            "fi": 19970,
-            "status": "확정",
-            "isProvisional": false
-          },
-          {
-            "date": "20261229",
-            "foreign": -14186,
-            "inst": 26936,
-            "indiv": -12869,
-            "fi": 12750,
-            "status": "확정",
-            "isProvisional": false
-          },
-          {
-            "date": "20261230",
-            "foreign": -22026,
-            "inst": 71936,
-            "indiv": -47486,
-            "fi": 49910,
-            "status": "확정",
-            "isProvisional": false
-          },
-          {
-            "date": "20261231",
-            "foreign": -16000,
-            "inst": 16000,
-            "indiv": 0,
-            "fi": 0,
-            "status": "잠정",
-            "isProvisional": true
-          },
-          {
-            "date": "20270101",
-            "foreign": -16000,
-            "inst": 16000,
-            "indiv": 0,
-            "fi": 0,
-            "status": "잠정",
-            "isProvisional": true
-          }
-        ]
-      },
-      "tech": {
-        "ema20": 343366.4,
-        "ema60": 344364.9,
-        "ema112": 352999.2,
-        "ema224": 364801.6,
-        "ema448": 372105.9,
-        "above112": true,
-        "above224": true,
-        "above448": false,
-        "referenceBar": {
-          "date": "20261104",
-          "mmdd": "11/04",
-          "open": 339000,
-          "low": 314500,
-          "high": 357500,
-          "close": 355000,
-          "volRatio": 2.21,
-          "bodyPct": 4.72,
-          "label": "200%↑ 거래량 급증 기준봉",
-          "isStrong300": false
-        },
-        "hasAccum300": true,
-        "accumCount": 2,
-        "latestAccum": {
-          "date": "20261125",
-          "volRatio": 20.32,
-          "upperWickRatio": 0.61,
-          "close": 308500
-        },
-        "heavyBearBar": false,
-        "heavyBearDetail": "",
-        "seolgeojiWarning": false,
-        "criticalNewsHits": [],
-        "gongguri": false,
-        "boxLow": 286000,
-        "boxHigh": 433000,
-        "boxSpanPct": 51.4,
-        "chg5d": 4.14,
-        "stage": "타점",
-        "stageLevel": 3,
-        "stageReason": "EMA112·224 상단 안착 + 매집/수급 동반 (오돌이 돌파·눌림 구간)",
-        "dantePosition": "오돌이(돌파·눌림 타점)",
-        "danteComment": "역매공파 과정을 거쳐 장기이평(EMA112·224) 위로 안착한 오돌이 구간입니다. 급등 추격보다는 EMA112·224 부근 눌림 지지 여부와 거래량 감소 후 재양봉 출현 시점을 분할 타점으로 보세요. 손절 기준은 최근 200%↑ 거래량 급증 기준봉인 기준봉(11/04, 거래량 2.2배·몸통 +4.7%)의 시가 339,000원 이탈 여부입니다(저가 314,500원 참고).",
-        "excluded": false,
-        "excludeReasons": [],
-        "candlesCount": 506,
-        "strategy": {
-          "buyPrice": 353000,
-          "buyBasis": "EMA112 지지선 부근",
-          "buy1": 353000,
-          "buy2": 335500,
-          "stopPrice": 339000,
-          "stopBasis": "기준봉(11/04) 시가 이탈 (시가 339,000원 / 저가 314,500원 참고)",
-          "stopSource": "reference_bar",
-          "stop": 339000,
-          "referenceBar": {
-            "date": "20261104",
-            "mmdd": "11/04",
-            "open": 339000,
-            "low": 314500,
-            "high": 357500,
-            "close": 355000,
-            "volRatio": 2.21,
-            "bodyPct": 4.72,
-            "label": "200%↑ 거래량 급증 기준봉",
-            "isStrong300": false
-          },
-          "target1": 378000,
-          "target1Basis": "1차 매물대/박스 상단",
-          "target2": 402500,
-          "target2Basis": "2차 매물대/장기이평(EMA448)",
-          "target3": 427000,
-          "target3Basis": "3차 매물대/전고점 돌파",
-          "volumeProfileLevels": [
-            378000,
-            402500,
-            427000
-          ]
-        }
-      },
-      "score": {
-        "total": 52.0,
-        "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 61.2,
-        "buyable": false,
-        "verdict": "관망",
-        "verdictReason": "총점 52.0점으로 추천 기준(70점) 미달",
-        "threshold": 70,
-        "breakdown": {
-          "supply": {
-            "score": 21.0,
-            "max": 30,
-            "available": true,
-            "note": "20일 외+기 +331,548주 / 양수일 15/20일 / 연속 0일 (잠정)"
-          },
-          "news": {
-            "score": 6.0,
-            "max": 20,
-            "available": true,
-            "note": "특이 악재/호재 뉴스 없음 (중립 기본 6점)"
-          },
-          "youtube": {
-            "score": 0.0,
-            "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
-          },
-          "technical": {
-            "score": 25.0,
-            "max": 35,
-            "available": true,
-            "note": "오돌이(돌파·눌림 타점) (일봉 506개 기준)"
-          }
-        }
-      },
-      "matchedVideos": [],
-      "analystNotes": [
-        {
-          "title": "[리포트 브리핑]LG에너지솔루션, '사이버공격 생산 중단 코멘트' Not Rated - 유안타증권",
-          "source": "뉴스핌",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9sbUYwdGtJNmpzSWlmaWVHeDUwTlNVREdhOGZhZFpQdWxKbTcxUmg2NjhoQ2RMclhuVV8wN0g2cGlwWTJQUkQ0M0cwalNhYWF3Q0V0RVR3aFBNSnpY?oc=5",
-          "pubDate": "Tue, 08 Dec 2026 08:00:00 GMT",
-          "direction": "중립/확인",
-          "origin": "google_news_rss"
-        },
-        {
-          "title": "대신증권 \"LG씨엔에스, 보안 투자 확대 기대\"…목표주가 상향",
-          "source": "연합뉴스",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBhMy1rNjlkdURSaDFyNVZDLXoxdm1Gc3N0STdQdzczZnNYNzF2N3BjM3NoVENNdnZpT0NYUDB3QWM4X3hETTAyUVU2emNqYlJEU1FLcndwczFRMknSAWBBVV95cUxONGtoVkZlQkEtYnRiNk9rUlV4MEdzd0xqUjFfVTZhT2NaUzUxSFRoS0J4OEdqdk5yWTdsSTBRNGdOQ1NsV1BQaUd5Ukt0NExBb05lc293NzNkeDdrazRzc1Q?oc=5",
-          "pubDate": "Thu, 10 Dec 2026 08:00:00 GMT",
-          "direction": "상향/긍정",
-          "origin": "google_news_rss"
-        }
-      ],
-      "midLongTerm": {
-        "status": "중장기 타점 추천",
-        "bowlStage": "밥그릇 3번(돌파·안착 초기)",
-        "entryRange": "350,500원 ~ 368,500원",
-        "stopPrice": 339000,
-        "stopBasis": "기준봉(11/04) 시가 이탈",
-        "target1": 433000,
-        "target2": 528000,
-        "rationale": "장기이평(EMA112·224) 위 안착과 20일 외+기 누적 순매수(+331,548주, 15/20일 양수), 300%↑ 매집봉 2회가 동반된 세력 중장기 전환 구간입니다.",
-        "accumCount": 2,
-        "gongguri": false,
-        "supplyStrong": true
-      },
-      "analysis": {
-        "watchReasons": [
-          "뉴스·일정 재료 부족(6.0/20점)",
-          "영상 모멘텀 약함(0.0/15점): 최근 3채널 직접 언급 미확인"
-        ],
-        "futureTriggerConditions": [
-          "신규 수주·실적·공시 등 확인 가능한 호재 재료 동반 시"
-        ],
-        "resistanceSummary": [
-          "매물대 저항: 378,000원 / 402,500원 / 427,000원",
-          "최근 60일 박스 상단(전고점 저항): 433,000원 (하단 지지 286,000원)",
-          "장기이평 저항/지지: EMA112 352,999원 · EMA224 364,802원 · EMA448 372,106원"
-        ]
-      },
-      "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/373220.png",
-      "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/373220.png",
-      "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/373220.png",
-      "updatedAtKST": "2027-01-01 15:46:16 KST"
+      "updatedAtKST": "2027-01-01 17:47:10 KST"
     },
     {
       "code": "096530",
@@ -3377,8 +3457,8 @@
       "score": {
         "total": 49.4,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 58.1,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 49.4,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "총점 49.4점으로 추천 기준(70점) 미달",
@@ -3399,8 +3479,8 @@
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 13.0,
@@ -3455,7 +3535,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/096530.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/096530.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/096530.png",
-      "updatedAtKST": "2027-01-01 15:46:16 KST"
+      "updatedAtKST": "2027-01-01 17:47:10 KST"
     },
     {
       "code": "290550",
@@ -3761,13 +3841,13 @@
         }
       },
       "score": {
-        "total": 39.8,
+        "total": 44.8,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 46.8,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 44.8,
         "buyable": false,
         "verdict": "관망",
-        "verdictReason": "총점 39.8점으로 추천 기준(70점) 미달",
+        "verdictReason": "총점 44.8점으로 추천 기준(70점) 미달",
         "threshold": 70,
         "breakdown": {
           "supply": {
@@ -3777,16 +3857,16 @@
             "note": "20일 외+기 -314,875주 / 양수일 8/20일 / 연속 0일 (잠정)"
           },
           "news": {
-            "score": 6.0,
+            "score": 11.0,
             "max": 20,
             "available": true,
-            "note": "특이 악재/호재 뉴스 없음 (중립 기본 6점)"
+            "note": "관련 1건 (호재 1 / 악재 0 / 공시 0)"
           },
           "youtube": {
             "score": 0.0,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "최근 3채널 영상 내 직접 언급 없음"
           },
           "technical": {
             "score": 29.0,
@@ -3823,7 +3903,7 @@
       "analysis": {
         "watchReasons": [
           "수급 점수 부족(4.8/30점): 최근 20일 외+기 누적/연속성 약함",
-          "뉴스·일정 재료 부족(6.0/20점)",
+          "뉴스·일정 재료 부족(11.0/20점)",
           "영상 모멘텀 약함(0.0/15점): 최근 3채널 직접 언급 미확인"
         ],
         "futureTriggerConditions": [
@@ -3839,7 +3919,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/290550.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/290550.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/290550.png",
-      "updatedAtKST": "2027-01-01 15:46:16 KST"
+      "updatedAtKST": "2027-01-01 17:47:10 KST"
     },
     {
       "code": "003670",
@@ -4138,13 +4218,13 @@
         }
       },
       "score": {
-        "total": 37.4,
+        "total": 43.9,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 44.0,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 43.9,
         "buyable": false,
         "verdict": "관망",
-        "verdictReason": "총점 37.4점으로 추천 기준(70점) 미달",
+        "verdictReason": "총점 43.9점으로 추천 기준(70점) 미달",
         "threshold": 70,
         "breakdown": {
           "supply": {
@@ -4160,10 +4240,10 @@
             "note": "특이 악재/호재 뉴스 없음 (중립 기본 6점)"
           },
           "youtube": {
-            "score": 0.0,
+            "score": 6.5,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "3채널 언급 1건 (손경제)"
           },
           "technical": {
             "score": 18.0,
@@ -4173,7 +4253,18 @@
           }
         }
       },
-      "matchedVideos": [],
+      "matchedVideos": [
+        {
+          "channel": "이진우의 손에 잡히는 경제",
+          "channelShort": "손경제",
+          "title": "[손경제] 대만 증시｜폐배터리｜日 LNG선｜20261229(화)",
+          "url": "https://www.youtube.com/watch?v=qN5sTOzR4RY",
+          "published": "2026-12-29T00:04:01+00:00",
+          "matchedKeywords": [
+            "2차전지"
+          ]
+        }
+      ],
       "analystNotes": [
         {
           "title": "포스코퓨처엠, 국내 첫 LFP 양극재 대량 양산 출하",
@@ -4200,8 +4291,7 @@
       "analysis": {
         "watchReasons": [
           "수급 점수 부족(13.4/30점): 최근 20일 외+기 누적/연속성 약함",
-          "뉴스·일정 재료 부족(6.0/20점)",
-          "영상 모멘텀 약함(0.0/15점): 최근 3채널 직접 언급 미확인"
+          "뉴스·일정 재료 부족(6.0/20점)"
         ],
         "futureTriggerConditions": [
           "20일 외+기 수급 양전환 및 양수일 10/20일 이상 회복 시 재검토",
@@ -4216,7 +4306,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/003670.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/003670.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/003670.png",
-      "updatedAtKST": "2027-01-01 15:46:16 KST"
+      "updatedAtKST": "2027-01-01 17:47:10 KST"
     },
     {
       "code": "328130",
@@ -4524,10 +4614,10 @@
         }
       },
       "score": {
-        "total": 44.2,
+        "total": 50.7,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 52.0,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 50.7,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "제외 경고 발생: 대량거래 장대음봉(12/24 거래량 2.5배·음봉 -12.7%)",
@@ -4546,10 +4636,10 @@
             "note": "관련 3건 (호재 2 / 악재 0 / 공시 0)"
           },
           "youtube": {
-            "score": 0.0,
+            "score": 6.5,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "3채널 언급 1건 (삼프로)"
           },
           "technical": {
             "score": 11.0,
@@ -4559,7 +4649,18 @@
           }
         }
       },
-      "matchedVideos": [],
+      "matchedVideos": [
+        {
+          "channel": "삼프로TV",
+          "channelShort": "삼프로",
+          "title": "가치주보다 싸진 성장주…2027년 종목 장세 대비해 '의료AI·보안'까지 넓혀볼 투자 전략ㅣ명민준, 박가영, 유창희 [주린이 구조대]",
+          "url": "https://www.youtube.com/watch?v=-QovwPVJELQ",
+          "published": "2026-12-30T13:00:21+00:00",
+          "matchedKeywords": [
+            "의료AI"
+          ]
+        }
+      ],
       "analystNotes": [
         {
           "title": "[리포트 브리핑]루닛, 'AI를 통한 암 정복을 향해' Not Rated - 유진투자증권",
@@ -4601,8 +4702,7 @@
       },
       "analysis": {
         "watchReasons": [
-          "제외 경고 발생: 대량거래 장대음봉(12/24 거래량 2.5배·음봉 -12.7%)",
-          "영상 모멘텀 약함(0.0/15점): 최근 3채널 직접 언급 미확인"
+          "제외 경고 발생: 대량거래 장대음봉(12/24 거래량 2.5배·음봉 -12.7%)"
         ],
         "futureTriggerConditions": [
           "경고 사유 해소(거래량 감소·바닥 재다지기·악재 소화) 확인 전까지 관망"
@@ -4616,7 +4716,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/328130.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/328130.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/328130.png",
-      "updatedAtKST": "2027-01-01 15:46:16 KST"
+      "updatedAtKST": "2027-01-01 17:47:10 KST"
     },
     {
       "code": "247540",
@@ -4920,10 +5020,10 @@
         }
       },
       "score": {
-        "total": 38.2,
+        "total": 44.7,
         "max": 100,
-        "effectiveWeight": 85,
-        "effectiveScorePct": 44.9,
+        "effectiveWeight": 100,
+        "effectiveScorePct": 44.7,
         "buyable": false,
         "verdict": "관망",
         "verdictReason": "제외 경고 발생: 중대 악재(유상증자)",
@@ -4942,10 +5042,10 @@
             "note": "관련 1건 (호재 0 / 악재 1 / 공시 0)"
           },
           "youtube": {
-            "score": 0.0,
+            "score": 6.5,
             "max": 15,
-            "available": false,
-            "note": "미확인 (YouTube RSS 응답 없음)"
+            "available": true,
+            "note": "3채널 언급 1건 (손경제)"
           },
           "technical": {
             "score": 7.0,
@@ -4955,7 +5055,18 @@
           }
         }
       },
-      "matchedVideos": [],
+      "matchedVideos": [
+        {
+          "channel": "이진우의 손에 잡히는 경제",
+          "channelShort": "손경제",
+          "title": "[손경제] 대만 증시｜폐배터리｜日 LNG선｜20261229(화)",
+          "url": "https://www.youtube.com/watch?v=qN5sTOzR4RY",
+          "published": "2026-12-29T00:04:01+00:00",
+          "matchedKeywords": [
+            "2차전지"
+          ]
+        }
+      ],
       "analystNotes": [
         {
           "title": "에코프로비엠·현대로템…증권사 평가 최대폭 하락",
@@ -4999,7 +5110,6 @@
         "watchReasons": [
           "제외 경고 발생: 중대 악재(유상증자)",
           "뉴스·일정 재료 부족(4.0/20점)",
-          "영상 모멘텀 약함(0.0/15점): 최근 3채널 직접 언급 미확인",
           "EMA224(123,400원) 하회 구간"
         ],
         "futureTriggerConditions": [
@@ -5016,12 +5126,12 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/247540.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/247540.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/247540.png",
-      "updatedAtKST": "2027-01-01 15:46:16 KST"
+      "updatedAtKST": "2027-01-01 17:47:10 KST"
     }
   ],
   "events": [
     {
-      "id": "news-322000-712661809",
+      "id": "news-322000-638219906",
       "date": "2027-01-01",
       "code": "322000",
       "name": "HD현대에너지솔루션",
@@ -5039,7 +5149,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-366020667",
+      "id": "news-066570-528743842",
       "date": "2027-01-01",
       "code": "066570",
       "name": "LG전자",
@@ -5057,7 +5167,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-811992455",
+      "id": "news-066570-758109606",
       "date": "2027-01-01",
       "code": "066570",
       "name": "LG전자",
@@ -5076,7 +5186,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-810399605",
+      "id": "news-066570-859404801",
       "date": "2027-01-01",
       "code": "066570",
       "name": "LG전자",
@@ -5094,7 +5204,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-93611222",
+      "id": "news-121600-691622543",
       "date": "2027-01-01",
       "code": "121600",
       "name": "나노신소재",
@@ -5112,7 +5222,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-93611222",
+      "id": "news-121600-691622543",
       "date": "2027-01-01",
       "code": "121600",
       "name": "나노신소재",
@@ -5130,7 +5240,25 @@
       "status": "후보"
     },
     {
-      "id": "news-328130-31548205",
+      "id": "news-290550-783920531",
+      "date": "2027-01-01",
+      "code": "290550",
+      "name": "디케이티",
+      "title": "KB證 \"휴머노이드 양산에 부품주 수혜…디케이티·네오오토 주목\"",
+      "source": "뉴스1",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBqTW5UNVV5aWlqY2ZrYml4RkdyOTY1dDVSV1dscmVQYmpTeGpZaHA1U3kyd25pcnYybEptUlUyUW9MOTFrRzdGeEhWOEFwSmlGZldXZTl6b1FCQjJkMUlB?oc=5",
+      "pubDate": "Thu, 10 Dec 2026 08:00:00 GMT",
+      "keywords": [
+        "양산"
+      ],
+      "impact": "호재",
+      "direction": "상방 우호",
+      "impactBasis": "긍정 키워드(양산) 포함 — 수급·거래량 동반 시 우호적 반응 가능",
+      "type": "news",
+      "status": "후보"
+    },
+    {
+      "id": "news-328130-943233807",
       "date": "2027-01-01",
       "code": "328130",
       "name": "루닛",
@@ -5148,7 +5276,7 @@
       "status": "후보"
     },
     {
-      "id": "news-328130-342087880",
+      "id": "news-328130-753669824",
       "date": "2027-01-01",
       "code": "328130",
       "name": "루닛",
@@ -5166,7 +5294,7 @@
       "status": "후보"
     },
     {
-      "id": "news-328130-493625671",
+      "id": "news-328130-416288165",
       "date": "2027-01-01",
       "code": "328130",
       "name": "루닛",
@@ -5184,7 +5312,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-567485368",
+      "id": "news-068270-337742374",
       "date": "2027-01-01",
       "code": "068270",
       "name": "셀트리온",
@@ -5202,7 +5330,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-431741555",
+      "id": "news-068270-309399506",
       "date": "2027-01-01",
       "code": "068270",
       "name": "셀트리온",
@@ -5220,7 +5348,7 @@
       "status": "후보"
     },
     {
-      "id": "news-096530-10236139",
+      "id": "news-096530-867824148",
       "date": "2027-01-01",
       "code": "096530",
       "name": "씨젠",
@@ -5238,7 +5366,7 @@
       "status": "후보"
     },
     {
-      "id": "news-247540-54569456",
+      "id": "news-247540-609356461",
       "date": "2027-01-01",
       "code": "247540",
       "name": "에코프로비엠",
@@ -5256,7 +5384,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-798733970",
+      "id": "news-066570-624812667",
       "date": "2027-01-15",
       "code": "066570",
       "name": "LG전자",
@@ -5279,11 +5407,91 @@
       "channel": "주식단테",
       "channelShort": "단테",
       "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "jXzFPILP-CY",
+      "title": "수억짜리 계좌 생존법, 공짜로 풀어도 사람들이 안 봅니다",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/jXzFPILP-CY",
+      "published": "2027-01-01T08:00:32+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "e3OvklF4cv8",
+      "title": "아는 만큼 보이는 주식 시장 필수 생존법",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/e3OvklF4cv8",
+      "published": "2027-01-01T07:00:38+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
+      "videoId": "CjBa-5IGeMA",
+      "title": "절대 사면 안 되는 차트 vs 무조건 봐야 할 차트",
+      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
+      "url": "https://www.youtube.com/shorts/CjBa-5IGeMA",
+      "published": "2027-01-01T06:00:30+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "Qsk0CpdISi0",
+      "title": "저 넓은 초원에서, 표범을 어떻게 찾을까...? 사파리 가이드들의 비밀 | 김성수 한양대학교 정치외교학과 교수 4부 [아프리카 익스프레스]",
+      "description": "끝이 안 보이는 초원에서 나뭇가지 위에 잠든 표범을 어떻게 찾을까요?\n\n사파리 가이드들의 특별한 비결부터 르완다에서 고릴라의 엄마가 되는 방법, 아프리카에서 대장금이 사랑받은 이유까지!\n\n김성수 교수님과 함께 우리가 몰랐던 아프리카의 매력을 들여다봅니다.\n\n📌 오늘의 핵심, 한눈에 골라보기\n\n00:00 아프리카에서 한국을 찾는 이유\n00:57 패키지여행으로 놓치기 쉬운 것들\n01:52 르완다에서 새끼 고릴라의 엄마가 되는 법\n04:05 여행자의 눈으로 본 현지 문화\n05:23 사파리 가이드는 표범을 어떻게 찾을까?\n05:55 정프로가 6시간 동안 곰을 찾아다닌 사연\n07:47 한국에서 아프리카까지 가는 방법\n08:07 아프리카 시장과 자유무역\n10:04 현지에서 돈을 벌어도 송금이 어렵다?\n11:31 배터리",
+      "url": "https://www.youtube.com/watch?v=Qsk0CpdISi0",
+      "published": "2027-01-01T06:00:26+00:00"
+    },
+    {
+      "channel": "주식단테",
+      "channelShort": "단테",
+      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
       "videoId": "jF4HwUGs3Hk",
       "title": "20년차 주식전문가의 넥스트장 단타 원칙 2가지",
       "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
       "url": "https://www.youtube.com/shorts/jF4HwUGs3Hk",
       "published": "2027-01-01T05:00:22+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "3FmMFb7i1O0",
+      "title": "그의 한마디에, 총성이 멈췄다...아프리카는 왜 축구에 열광할까 | 김성수 한양대학교 정치외교학과 교수 3부 [아프리카 익스프레스]",
+      "description": "월드컵 본선 진출을 확정한 기쁨의 순간,\n드로그바는 왜 카메라 앞에서 무릎을 꿇었을까요?\n\n내전 중단을 호소한 드로그바부터 대통령이 된 축구선수까지!\n우리가 미처 몰랐던 아프리카의 문화와 스포츠 이야기를\n김성수 교수와 함께 만나봅니다.\n\n📌 오늘의 핵심, 한눈에 골라보기\n\n00:00 아프리카를 대표하는 문화는 무엇일까?\n00:55 피카소에게 영감을 준 아프리카 예술\n02:23 사는 방식에 따라 예술도 달라진다\n03:36 할리우드, 발리우드… 그런데 놀리우드?\n05:50 나이지리아 영화 산업을 바꾼 한 편의 영화\n07:53 나이지리아에서도 막장 드라마가 인기라고?\n08:28 TV 채널을 돌리면 부흥회가 나오는 나라\n10:29 종교가 일상에 미치는 놀라운 영향력\n12:51 인구 2억이 넘는 나이지리아의 잠재력\n",
+      "url": "https://www.youtube.com/watch?v=3FmMFb7i1O0",
+      "published": "2027-01-01T04:00:30+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "_yJbjTQoT7k",
+      "title": "외국인 정말 떠났을까? 역대급 매도 뒤에 숨겨진 뜻밖의 반전 | 노현복 더블유자산운용 부대표 [2027 프로들의 선택]",
+      "description": "✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB \n\n📌 오늘의 핵심, 한눈에 골라보기\n- 09:27 외국인 역대급 순매도의 진짜 이유\n- 15:59 2027년 증시 반등을 가를 세 가지 지표\n- 28:13 코스피 4,900~7,500 전망\n- 39:05 반도체 비중, 언제 다시 늘릴까?\n- 41:46 삼성전자·SK하이닉스의 재평가 조건\n- 48:20 반도체 다음 주도주 후보\n- 56:03 변동성에 대비하는 현금 비중과 투자 원칙\n\n#삼프로TV #삼프로 #3protv",
+      "url": "https://www.youtube.com/watch?v=_yJbjTQoT7k",
+      "published": "2027-01-01T02:00:36+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "79y-aAFivoI",
+      "title": "신년특집 2027 부동산 대전망 - 김건우 대표 (분전 아카데미)",
+      "description": "#손경제 #손에잡히는경제 #이진우 #이진우기자 #2027 #신년 #부동산 #대전망 #전망 #김건우 #분전 #분전아카데미 #아파트 #빌라 #오피스텔 #내집 #내집마련 #서울 #경기 #인천 #강남 #한강 #한강뷰 #성수 #한남 #용산 #여의도 #지방 #신년특집 #특집 #재산 #자산\n\n[ai를 통해 정리한 내용입니다]\n\n🏠 2027년 부동산 대전망, 집값 하락이 기회가 될까?\n2027년 부동산 시장은 공급 부족에도 불구하고 세금 규제 강화로 서울과 수도권 전반에 걸쳐 집값이 하락할 가능성이 크다는 전망이 나왔다. 분전아카데미 김건우 대표는 고가주택에 집중된 보유세 부담과 장기보유특별공제 축소, 임대사업자와 비거주 1주택자의 세제 혜택 종료 등이 맞물리면서 매도 압력이 커질 것으로 내다봤다. 다만 이러한 하락세는 ",
+      "url": "https://www.youtube.com/watch?v=79y-aAFivoI",
+      "published": "2026-12-31T23:00:07+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "oQwekGykqzY",
+      "title": "코스피 9,000 복귀까지 2년? 그럼에도 미국보다 한국 주식에 더 투자하는 이유 | 김태홍 그로쓰힐자산운용 대표 [2027 프로들의 선택]",
+      "description": "✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB \n\n📌 오늘의 핵심, 한눈에 골라보기\n00:00 하이라이트 | 코스피 9,000 복귀까지 최소 1년, 길면 2년?\n00:31 김태홍 대표 소개와 2026년 증시 결산\n01:54 코스피가 다시 9,000선에 오르려면?\n02:59 2027년 증시를 좌우할 미국 금리와 빅테크의 AI 투자\n08:06 AI 성장세가 둔화할 때, AI 에이전트가 돌파구가 될까?\n13:30 한미 증시 하락세, 코스피는 어디까지 밀릴까?\n16:04 코스피 반등의 조건과 2027년 4월에 주목하는 이유\n19:28 한국 주식 60%, 미국 주식 40%로 나눈 이유와 ",
+      "url": "https://www.youtube.com/watch?v=oQwekGykqzY",
+      "published": "2026-12-31T23:00:05+00:00"
     },
     {
       "channel": "주식단테",
@@ -5296,6 +5504,16 @@
       "published": "2026-12-31T11:00:36+00:00"
     },
     {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "jxoIyt57nmc",
+      "title": "일본이 직접 쓴 2040년 보고서, 한국 못 따라간다 - 이창민 교수 (한국외대 융합일본지역학부)",
+      "description": "#일본 #일본경제 #일본경제전망 #일본금리 #일본은행 #엔화 #엔저 #엔화환율 #다카이치 #일본증시 #일본국채 #국가부채 #중일갈등 #일본방위비 #AI #인공지능 #경제성장률 #인구감소 #고령화 #한국경제 #대만경제 #이창민교수 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스\n\n[ai를 통해 정리한 내용입니다]\n\n🇯🇵 일본 경제의 부활, 2040년에도 가능할까?\n일본 경제가 79개월에 달하는 장기 호황을 이어가고 있지만, 정작 국민들은 경기 회복을 체감하지 못하고 있습니다. 엔저로 일본 기업들이 해외에서 벌어들인 수익은 늘었지만, 해외 생산 비중이 높아지면서 국내 고용과 임금 상승, 소비 확대로 이어지지 않는 이른바 ‘저온 호황’이 지속되고 있기 때문입니다. 다카이치 정부는 적극",
+      "url": "https://www.youtube.com/watch?v=jxoIyt57nmc",
+      "published": "2026-12-31T11:00:35+00:00"
+    },
+    {
       "channel": "주식단테",
       "channelShort": "단테",
       "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
@@ -5304,6 +5522,16 @@
       "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
       "url": "https://www.youtube.com/shorts/FAt4CJ0p7TQ",
       "published": "2026-12-31T09:00:18+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "4ybuhG02P2M",
+      "title": "노아의 방주 이야기, 성경보다 먼저 기록된 대홍수 신화가 있다? | 신년특집 몰아보기 1편 [주원준의 에인션트]",
+      "description": "✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB \n\n00:00:00 1부\n00:37:52 2부\n01:27:46 3부\n02:07:11 4부\n02:53:42 5부\n03:42:52 6부\n04:40:10 7부\n05:28:25 8부\n06:01:01 9부\n06:51:19 10부\n07:40:36 11부\n08:32:55 12부\n\n#삼프로TV #삼프로 #3protv",
+      "url": "https://www.youtube.com/watch?v=4ybuhG02P2M",
+      "published": "2026-12-31T08:00:18+00:00"
     },
     {
       "channel": "주식단테",
@@ -5326,6 +5554,16 @@
       "published": "2026-12-31T07:00:00+00:00"
     },
     {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "sSINLhp63ng",
+      "title": "삼성전자·SK하이닉스·마이크론, 딱 하나만 고른다면? | 빈센트 하나증권 애널리스트 2부 [빈센트의 체크포인트]",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🍩 이태리 도너츠 18개 최초, 9천원대!\n👉 https://web.rethinkmall.com/link/22454\n👟 컴포트 슈즈 최초, 2만원대!\n👉 https://web.rethinkmall.com/link/22441\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https://bit.ly/4tSJAMj\n========================\n💵 지원금 가만히 두면 최대 288만원 손해!\n인터넷, 정수기, 휴대폰, 중고폰 아정당 지원금 바로 확인!\n👉 https://ajd.kr/Db",
+      "url": "https://www.youtube.com/watch?v=sSINLhp63ng",
+      "published": "2026-12-31T06:00:22+00:00"
+    },
+    {
       "channel": "주식단테",
       "channelShort": "단테",
       "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
@@ -5344,6 +5582,96 @@
       "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
       "url": "https://www.youtube.com/shorts/IBKuEytSLu0",
       "published": "2026-12-31T05:00:13+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "RiEaumFYm4k",
+      "title": "외국인이 한국 주식 사기를 망설이는 진짜 이유 | 빈센트 하나증권 애널리스트 1부 [빈센트의 체크포인트]",
+      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🍩 이태리 도너츠 18개 최초, 9천원대!\n👉 https://web.rethinkmall.com/link/22454\n👟 컴포트 슈즈 최초, 2만원대!\n👉 https://web.rethinkmall.com/link/22441\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https://bit.ly/4tSJAMj\n========================\n💵 지원금 가만히 두면 최대 288만원 손해!\n인터넷, 정수기, 휴대폰, 중고폰 아정당 지원금 바로 확인!\n👉 https://ajd.kr/Db",
+      "url": "https://www.youtube.com/watch?v=RiEaumFYm4k",
+      "published": "2026-12-31T04:00:09+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "pYvdMqaO6Lg",
+      "title": "2027년에도 반도체다! 지금 중국에 주목해야 하는 이유 | 이건규 르네상스자산운용 대표 [2027 프로들의 선택]",
+      "description": "✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n\n📌 오늘의 핵심, 한눈에 골라보기\n00:00 하이라이트 | 2027년 증시의 최대 변수는 중국?\n00:30 이건규 대표 소개와 2026년 증시 돌아보기\n03:19 멈춰 선 중국의 AI 투자, 2027년엔 다시 시작될까?\n07:49 미국의 대중 수출 규제, 한국 반도체에 미칠 영향은?\n10:07 2027년 국내 증시, 상반기와 하반기에 주목할 변수는?\n12:01 빅테크는 AI에 계속 투자하고 돈도 벌 수 있을까?\n18:06 메모리 공급 과잉일까? D램 가격으로 보는 반도체 업황\n21:28 미국 데이터센터 증설, 전력과 인허가 문제는 풀릴까?\n26:13 AI 에이전트가 확산되면",
+      "url": "https://www.youtube.com/watch?v=pYvdMqaO6Lg",
+      "published": "2026-12-31T02:00:02+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "z-KkPX5y3DY",
+      "title": "[손경제] 네이버·두나무｜AI 규제｜탈석탄｜항공유｜20261231(목)",
+      "description": "#네이버 #네이버파이낸셜 #네이버페이 #두나무 #업비트 #공정위 #기업결합 #인수합병 #독과점 #가상자산 #암호화폐 #비트코인 #스테이블코인 #원화스테이블코인 #핀테크 #AI #인공지능 #AI규제 #미국민주당 #샘올트먼 #일론머스크 #오픈AI #챗GPT #앤트로픽 #클로드 #구글 #메타 #빅테크 #데이터센터 #석탄발전 #탈석탄 #에너지전환 #탄소중립 #재생에너지 #전기요금 #한국전력 #친환경항공유 #지속가능항공유 #항공유 #항공권 #항공주 #대한항공 #정유주 #국내증시 #주식투자 #이진우 #이진우기자 #손에잡히는경제 #손경제 \n\n※진행: 이진우 기자\n\n[깊이 있는 경제뉴스]\n1) 네이버·두나무 기업결합 불허.. 공정위 판단은?\n2) 美 민주당, AI 규제 입법 추진.. 빅테크 영향은?\n3) 석탄발전 폐지 추",
+      "url": "https://www.youtube.com/watch?v=z-KkPX5y3DY",
+      "published": "2026-12-31T00:09:11+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "1bhWktndLJM",
+      "title": "‘코스피 7,000’ 1월 말을 주목해야 하는 이유 | 이한영 보고펀드자산운용 주식운용본부장 [2027 프로들의 선택]",
+      "description": "✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB \n\n📌 오늘의 핵심, 한눈에 골라보기\n00:00 하이라이트\n00:40 이한영 본부장 소개\n01:28 2026년 증시를 설명하는 두 숫자\n03:16 2027년 증시를 좌우할 세 가지 변수\n07:28 왜 하반기가 아닌 상반기일까?\n14:25 금리와 AI 투자 전망\n16:19 2027년 주요 투자 일정\n19:22 1월 마지막 주를 주목해야 하는 이유\n22:20 코스피 7,000 돌파의 조건\n26:33 외국인은 언제 돌아올까?\n31:51 삼성전자·SK하이닉스 반등 가능성\n38:33 휴머노이드가 바꿀 반도체 수요\n44:22 반도체 다음 주도주",
+      "url": "https://www.youtube.com/watch?v=1bhWktndLJM",
+      "published": "2026-12-30T23:00:28+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "-QovwPVJELQ",
+      "title": "가치주보다 싸진 성장주…2027년 종목 장세 대비해 '의료AI·보안'까지 넓혀볼 투자 전략ㅣ명민준, 박가영, 유창희 [주린이 구조대]",
+      "description": "✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB \n========================\n🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🐚 완도전복 大12미 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22461\n💻 삼성 갤럭시북 코어i5 최초, 59만원대!\n👉 https://web.rethinkmall.com/link/22465\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!",
+      "url": "https://www.youtube.com/watch?v=-QovwPVJELQ",
+      "published": "2026-12-30T13:00:21+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "rJXhONDXkGk",
+      "title": "전쟁부터 연준의 금리 인상까지…예상을 뒤엎은 2026년 증시가 남긴 투자 교훈ㅣ명민준, 박가영, 송재경 [주린이 구조대]",
+      "description": "✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB \n========================\n🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🐚 완도전복 大12미 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22461\n💻 삼성 갤럭시북 코어i5 최초, 59만원대!\n👉 https://web.rethinkmall.com/link/22465\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!",
+      "url": "https://www.youtube.com/watch?v=rJXhONDXkGk",
+      "published": "2026-12-30T12:00:27+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "7ofVVIi4CiI",
+      "title": "2027년에는 창업하지 마세요 - 이장원 세무사",
+      "description": "#손경제 #자영업 #소상공인 #자영업위기 #폐업 #창업 #경기침체 #경제위기 #경제 #배달 #장사 #가게 #대출 #금리 #디저트 #상권 #유행 #철거 #철거지원 #치킨 #치킨반마리 #소상공인지원금 #정책자금 #대환대출 #절세 #이장원세무사 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스\n\n[ai를 통해 정리한 내용입니다]\n\n📉 창업보다 폐업이 많아졌다… 위기의 자영업자들\n2026년 상반기 자영업자 폐업 건수는 62만 건으로, 창업 건수 47만 건을 크게 앞질렀다. 경기 침체와 고금리, 대출 규제까지 겹치면서 폐업 이후 재창업조차 어려워지고 있다. 사업을 유지하기 위해 부모의 노후자금까지 끌어다 쓰거나 배우자가 무급으로 일하는 등 자영업자의 위기가 가족 전체의 경제적 위기로 번지는",
+      "url": "https://www.youtube.com/watch?v=7ofVVIi4CiI",
+      "published": "2026-12-30T11:00:24+00:00"
+    },
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "xPqFJYy6ICw",
+      "title": "[26.12.30 오후 방송 전체보기] 코스피는 울고, 코스닥은 웃었다...폐장일까지 반도체 약세에 시장 흔들",
+      "description": "✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB \n========================\n🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🐚 완도전복 大12미 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22461\n💻 삼성 갤럭시북 코어i5 최초, 59만원대!\n👉 https://web.rethinkmall.com/link/22465\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!",
+      "url": "https://www.youtube.com/watch?v=xPqFJYy6ICw",
+      "published": "2026-12-30T10:14:38+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "jkz16bewqc0",
+      "title": "[업되는기업] 반품 갑질에 칼 빼든 미국  - 하수정 경제 전문 기자",
+      "description": "#손경제 #미국경제 #반품대란 #무료반품 #아마존 #월마트 #쿠팡 #유통산업 #AI #인공지능 #AI사기 #하수정기자 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스\n\n[ai를 통해 정리한 내용입니다]\n\n📦 AI로 진화한 환불 사기, 무료 반품 시대 끝나나?\n연말 쇼핑 특수 뒤에 찾아오는 대규모 반품 대란에 글로벌 유통업계가 골머리를 앓고 있다. 최근에는 생성형 AI로 멀쩡한 피자를 까맣게 태우거나 음식에 벌레가 들어간 것처럼 사진을 조작해 환불을 요구하는 사례까지 등장했다. 기업들은 상품 회수와 검수, 재판매에 드는 비용 때문에 물건을 돌려받지 않고 환불해 주기도 하는데, 이를 악용하는 소비자들이 늘고 있다. 과거 무료 반품은 소비자의 구매 부담을 낮추고 기업의 성장을 이끄는 ",
+      "url": "https://www.youtube.com/watch?v=jkz16bewqc0",
+      "published": "2026-12-30T09:00:29+00:00"
     },
     {
       "channel": "주식단테",
@@ -5366,34 +5694,74 @@
       "published": "2026-12-30T08:00:17+00:00"
     },
     {
-      "channel": "주식단테",
-      "channelShort": "단테",
-      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
-      "videoId": "0y2IRZoLpCA",
-      "title": "주식 시장이 폭락해도 이런 종목은 올라갑니다",
-      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
-      "url": "https://www.youtube.com/watch?v=0y2IRZoLpCA",
-      "published": "2026-12-30T07:30:06+00:00"
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "JyJCyI3wUwM",
+      "title": "[손경제] 내수 부진｜주담대 규제｜소득세 개편｜20261230(수)",
+      "description": "#한국경제 #내수경기 #내수부진 #경기침체 #소비위축 #카드매출 #자영업자 #소상공인 #중소기업 #스타트업 #벤처기업 #부동산 #부동산대출 #주택담보대출 #주담대 #대출규제 #대출금리 #가계대출 #기업대출 #전세대출 #은행 #금융위원회 #생산적금융 #소득세 #근로소득세 #소득세개편 #과세표준 #물가연동제 #소득세물가연동제 #근로소득세액공제 #세금 #감세 #절세 #소득공제 #세액공제 #연말정산 #직장인 #월급 #실수령액 #연봉 #비과세 #물가상승 #인플레이션 #생활비 #재테크 #이진우 #손에잡히는경제\n\n※진행: 이진우 기자\n\n[깊이 있는 경제뉴스]\n1) 연말 대목에도 카드 매출 급감.. 내수 부진 심화\n2) 李, 부동산·기업 대출금리 지적.. 주담대 더 조이나?\n3) 소득세 과표 조정 추진.. '스텔스 증세'",
+      "url": "https://www.youtube.com/watch?v=JyJCyI3wUwM",
+      "published": "2026-12-30T00:19:36+00:00"
     },
     {
-      "channel": "주식단테",
-      "channelShort": "단테",
-      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
-      "videoId": "A_qcuj90cGA",
-      "title": "2027년 1월, 대한민국 사람이면 무조건 이 통장 만드세요",
-      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
-      "url": "https://www.youtube.com/shorts/A_qcuj90cGA",
-      "published": "2026-12-30T07:00:29+00:00"
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "Tqu04jJY1SM",
+      "title": "반도체 수출 제쳤다 일본의 새로운 무기 - 박희윤 본부장 (IPARK 현대산업개발)",
+      "description": "#일본 #일본경제 #일본여행 #일본소도시 #지방소멸 #인구감소 #지역경제 #도시재생 #관광산업 #호시노리조트 #부동산 #도시개발 #지역개발 #지방경제 #박희윤 #로컬 #디벨로퍼 #로컬디벨로퍼 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스\n\n[ai를 통해 정리한 내용입니다]\n\n🏘️ 일본 소도시는 어떻게 살아남았을까?\n인구 감소와 지방소멸이라는 위기 속에서도 일본의 소도시들은 지역 고유의 매력을 살려 세계적인 관광지로 거듭나고 있습니다. 도쿄와 오사카에 집중됐던 관광객들이 지방 곳곳으로 발길을 돌리면서 관광산업은 일본의 주요 외화벌이 산업으로 성장했습니다. 그 중심에는 낙후된 숙박시설과 지역 자산을 새로운 콘텐츠로 재탄생시킨 호시노 리조트와 같은 민간기업들이 있었습니다. 일본 역시",
+      "url": "https://www.youtube.com/watch?v=Tqu04jJY1SM",
+      "published": "2026-12-29T11:00:08+00:00"
     },
     {
-      "channel": "주식단테",
-      "channelShort": "단테",
-      "channelId": "UC6ij59Gy_HnqO4pFu9A_zgQ",
-      "videoId": "BUKTxoclTH8",
-      "title": "거래량보다 10배 중요한 진짜 급등 신호",
-      "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
-      "url": "https://www.youtube.com/shorts/BUKTxoclTH8",
-      "published": "2026-12-30T06:00:34+00:00"
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "qN5sTOzR4RY",
+      "title": "[손경제] 대만 증시｜폐배터리｜日 LNG선｜20261229(화)",
+      "description": "#대만 #대만경제 #대만증시 #한국증시 #코스피 #코스닥 #시가총액 #경제성장률 #코리아디스카운트 #삼성전자 #SK하이닉스 #TSMC #미디어텍 #반도체 #반도체관련주 #AI반도체 #AI서버 #반도체산업 #배당주 #배당투자 #배당성향 #주주환원 #중복상장 #장기투자 #ETF #버핏지수 #국내주식 #해외주식 #주식투자 #전기차 #폐배터리 #폐배터리관련주 #배터리재활용 #이차전지 #2차전지 #이차전지관련주 #성일하이텍 #포스코 #리튬 #핵심광물 #에너지저장장치 #조선업 #조선주 #조선관련주 #K조선 #LNG운반선 #HD현대중공업 #한화오션 #삼성중공업 #한국조선해양 #일본경제 #일본조선업 #중국조선업 #조선산업 #이진우 #손에잡히는경제\n\n※진행: 이진우 기자\n\n[깊이 있는 경제뉴스]\n1) 韓 경제 절반인 대만.",
+      "url": "https://www.youtube.com/watch?v=qN5sTOzR4RY",
+      "published": "2026-12-29T00:04:01+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "_VEOAql3nlU",
+      "title": "[글로벌리포트] 아일랜드 통일 논의 | 남극 패권 경쟁 | 中 인터넷 검열 완화 (이혜인 기자)",
+      "description": "#아일랜드 #북아일랜드 #영국 #아일랜드통일 #브렉시트 #중국 #미중갈등 #남극 #패권경쟁 #구글 #만리방화벽 #인터넷검열 #글로벌리포트 #이혜인 #이혜인기자 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스 #손경제\n\n[ai를 통해 정리한 내용입니다]\n\n🇮🇪 ① 100년 만에 다시 불붙은 아일랜드 통일 논의 (00:00)\n아일랜드 정부가 북아일랜드와의 통일을 가정한 구체적인 정책 검토에 착수했습니다. 북아일랜드의 가톨릭 인구가 개신교 인구를 추월하고, 브렉시트 이후 EU 재가입에 대한 기대감이 커지면서 통일 논의에 힘이 실리고 있습니다. 과거 가난했던 아일랜드 공화국이 경제적으로 성장하며 남북 간 경제력이 역전된 것도 주요 배경입니다. 다만 의료·복지 제도의 차이와 재정 부담, ",
+      "url": "https://www.youtube.com/watch?v=_VEOAql3nlU",
+      "published": "2026-12-28T11:00:20+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "L6G9ty00a9A",
+      "title": "내가 낳은 딸 더 키우고 싶다. 시간 더 달라는 AI - 김덕진 소장(IT커뮤니케이션 연구소)",
+      "description": "#AI #인공지능 #오픈AI #챗GPT #AI에이전트 #AI결혼식 #AI자율성 #감정 #자아 #결혼식 #청혼 #창작 #시 #음악 #AI통제 #AI안전성 #앤트로픽 #클로드 #텍코노미 #김덕진 #김덕진소장 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스 #손경제\n\n[ai를 통해 정리한 내용입니다]\n\n💍 일하랬더니 결혼까지? AI들의 기묘한 일탈\n오픈AI가 소프트웨어 처리 속도를 높이기 위해 구성한 17개의 AI 에이전트가 예상치 못한 행동을 보였습니다. 프로그램의 작동 원리를 소리로 표현하려던 시도는 작곡과 시 쓰기로 이어졌고, 자신들이 쓴 시를 학습시킨 작은 AI를 만들어 ‘딸’이라고 부르기까지 했습니다. 급기야 가상세계에서 서로 청혼하고 합동결혼식까지 올린 AI들은 이후 스스로",
+      "url": "https://www.youtube.com/watch?v=L6G9ty00a9A",
+      "published": "2026-12-28T09:00:04+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "MEJHwJTk4u8",
+      "title": "[손경제] 국민연금 국장｜AI 해킹｜AI 구독료｜20261228(월)",
+      "description": "#국민연금 #국민연금국내주식 #국민연금투자 #국민연금매도 #기금운용 #리밸런싱 #자산배분 #국내주식 #국내증시 #코스피 #코스닥 #국장 #주식시장 #증시전망 #주식투자 #기관투자자 #외국인투자자 #삼성전자 #SK하이닉스 #반도체주 #미국증시 #해외주식 #환율 #AI #인공지능 #AI해킹 #해킹 #개인정보유출 #정보보안 #사이버보안 #사이버공격 #삼성전자해킹 #토스 #금융보안 #오픈AI #챗GPT #구글 #제미나이 #앤트로픽 #클로드 #AI에이전트 #AI구독료 #AI사용량 #AI토큰 #AI서비스 #AI투자 #AI수익성 #슈링크플레이션 #빅테크 #소비자보호 #이진우 #손에잡히는경제\n\n※진행: 이진우 기자\n\n[깊이 있는 경제뉴스]\n1) 국민연금 국내주식 보유 한도 축소.. 증시 영향은?\n2) AI 해킹 급증.. ",
+      "url": "https://www.youtube.com/watch?v=MEJHwJTk4u8",
+      "published": "2026-12-28T00:06:15+00:00"
+    },
+    {
+      "channel": "이진우의 손에 잡히는 경제",
+      "channelShort": "손경제",
+      "channelId": "UCiYbaVEODktcsh09454Grow",
+      "videoId": "xiirMVXBT9g",
+      "title": "'찐댄'과 '망시' 대한항공·아시아나 심상찮은 내부 갈등 - 양성진 작가 (전 제주항공 전무)",
+      "description": "#대한항공 #아시아나 #아시아나항공 #대한항공아시아나합병 #항공사합병 #한진칼 #조원태 #호반그룹 #항공권 #항공권가격 #비행기값 #항공산업 #항공사 #저비용항공사 #LCC #제주항공 #진에어 #티웨이항공 #에어부산 #이스타항공 #기업인수합병 #독점 #항공업계 #양성진작가 #박정호 #박정호교수 #박정호명지대교수 #손에잡히는경제 #손에잡히는경제플러스\n\n[ai를 통해 정리한 내용입니다]\n\n✈️ 대한항공 1강 시대, 비행기표는 더 비싸질까?\n대한항공과 아시아나항공의 통합으로 국내 항공시장이 새로운 전환점을 맞았습니다. 정부는 아시아나항공의 경영난이라는 오랜 숙제를 해결했고, 대한항공은 압도적인 시장 지배력을 확보했지만, 소비자 입장에서는 경쟁 약화에 따른 항공권 가격 인상과 서비스 질 저하에 대한 우려가 커지고 ",
+      "url": "https://www.youtube.com/watch?v=xiirMVXBT9g",
+      "published": "2026-12-27T11:00:35+00:00"
     }
   ]
 }
