@@ -16,8 +16,13 @@
         "돌파"
       ],
       "matchedStocks": [],
-      "summary": "최근 5편 수집 (RSS 제목·설명 기준): 코스피 9,000 복귀까지 2년? 그럼에도 미국보다 한국 주식 · 노아의 방주 이야기, 성경보다 먼저 기록된 대홍수 신화가 있다",
+      "summary": "최근 5편 수집 (RSS 제목·설명 기준): 외국인 정말 떠났을까? 역대급 매도 뒤에 숨겨진 뜻밖의 반전  · 코스피 9,000 복귀까지 2년? 그럼에도 미국보다 한국 주식",
       "recentVideos": [
+        {
+          "title": "외국인 정말 떠났을까? 역대급 매도 뒤에 숨겨진 뜻밖의 반전 | 노현복 더블유자산운용 부대표 [2027 프로들의 선택]",
+          "url": "https://www.youtube.com/watch?v=_yJbjTQoT7k",
+          "published": "2027-01-01"
+        },
         {
           "title": "코스피 9,000 복귀까지 2년? 그럼에도 미국보다 한국 주식에 더 투자하는 이유 | 김태홍 그로쓰힐자산운용 대표 [2027 프로들의 선택]",
           "url": "https://www.youtube.com/watch?v=oQwekGykqzY",
@@ -26,11 +31,6 @@
         {
           "title": "노아의 방주 이야기, 성경보다 먼저 기록된 대홍수 신화가 있다? | 신년특집 몰아보기 1편 [주원준의 에인션트]",
           "url": "https://www.youtube.com/watch?v=4ybuhG02P2M",
-          "published": "2026-12-31"
-        },
-        {
-          "title": "삼성전자·SK하이닉스·마이크론, 딱 하나만 고른다면? | 빈센트 하나증권 애널리스트 2부 [빈센트의 체크포인트]",
-          "url": "https://www.youtube.com/watch?v=sSINLhp63ng",
           "published": "2026-12-31"
         }
       ]
@@ -195,7 +195,7 @@
     }
   ],
   "macro": {
-    "updatedAtKST": "2027-01-01 10:38:53 KST",
+    "updatedAtKST": "2027-01-01 11:30:08 KST",
     "items": [
       {
         "symbol": "^GSPC",
@@ -321,7 +321,7 @@
     }
   },
   "initialized": true,
-  "updatedAtKST": "2027-01-01 10:38:53 KST",
+  "updatedAtKST": "2027-01-01 11:30:08 KST",
   "tradeDate": "20270101",
   "marketSession": "장중",
   "supplyStatus": "잠정",
@@ -767,7 +767,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/121600.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/121600.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/121600.png",
-      "updatedAtKST": "2027-01-01 10:38:53 KST"
+      "updatedAtKST": "2027-01-01 11:30:08 KST"
     },
     {
       "code": "068270",
@@ -1160,7 +1160,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/068270.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/068270.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/068270.png",
-      "updatedAtKST": "2027-01-01 10:38:53 KST"
+      "updatedAtKST": "2027-01-01 11:30:08 KST"
     },
     {
       "code": "373220",
@@ -1526,19 +1526,19 @@
       ],
       "analystNotes": [
         {
-          "title": "[리포트 브리핑]LG에너지솔루션, '사이버공격 생산 중단 코멘트' Not Rated - 유안타증권",
-          "source": "뉴스핌",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9sbUYwdGtJNmpzSWlmaWVHeDUwTlNVREdhOGZhZFpQdWxKbTcxUmg2NjhoQ2RMclhuVV8wN0g2cGlwWTJQUkQ0M0cwalNhYWF3Q0V0RVR3aFBNSnpY?oc=5",
-          "pubDate": "Tue, 08 Dec 2026 08:00:00 GMT",
-          "direction": "중립/확인",
-          "origin": "google_news_rss"
-        },
-        {
           "title": "대신증권 \"LG씨엔에스, 보안 투자 확대 기대\"…목표주가 상향",
           "source": "연합뉴스",
           "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBhMy1rNjlkdURSaDFyNVZDLXoxdm1Gc3N0STdQdzczZnNYNzF2N3BjM3NoVENNdnZpT0NYUDB3QWM4X3hETTAyUVU2emNqYlJEU1FLcndwczFRMknSAWBBVV95cUxONGtoVkZlQkEtYnRiNk9rUlV4MEdzd0xqUjFfVTZhT2NaUzUxSFRoS0J4OEdqdk5yWTdsSTBRNGdOQ1NsV1BQaUd5Ukt0NExBb05lc293NzNkeDdrazRzc1Q?oc=5",
           "pubDate": "Thu, 10 Dec 2026 08:00:00 GMT",
           "direction": "상향/긍정",
+          "origin": "google_news_rss"
+        },
+        {
+          "title": "[리포트 브리핑]LG에너지솔루션, '사이버공격 생산 중단 코멘트' Not Rated - 유안타증권",
+          "source": "뉴스핌",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9sbUYwdGtJNmpzSWlmaWVHeDUwTlNVREdhOGZhZFpQdWxKbTcxUmg2NjhoQ2RMclhuVV8wN0g2cGlwWTJQUkQ0M0cwalNhYWF3Q0V0RVR3aFBNSnpY?oc=5",
+          "pubDate": "Tue, 08 Dec 2026 08:00:00 GMT",
+          "direction": "중립/확인",
           "origin": "google_news_rss"
         }
       ],
@@ -1571,7 +1571,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/373220.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/373220.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/373220.png",
-      "updatedAtKST": "2027-01-01 10:38:53 KST"
+      "updatedAtKST": "2027-01-01 11:30:08 KST"
     },
     {
       "code": "322000",
@@ -1969,7 +1969,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/322000.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/322000.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/322000.png",
-      "updatedAtKST": "2027-01-01 10:38:53 KST"
+      "updatedAtKST": "2027-01-01 11:30:08 KST"
     },
     {
       "code": "352820",
@@ -2369,7 +2369,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/352820.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/352820.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/352820.png",
-      "updatedAtKST": "2027-01-01 10:38:53 KST"
+      "updatedAtKST": "2027-01-01 11:30:08 KST"
     },
     {
       "code": "066570",
@@ -2778,7 +2778,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/066570.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/066570.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/066570.png",
-      "updatedAtKST": "2027-01-01 10:38:53 KST"
+      "updatedAtKST": "2027-01-01 11:30:08 KST"
     },
     {
       "code": "036810",
@@ -3155,7 +3155,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/036810.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/036810.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/036810.png",
-      "updatedAtKST": "2027-01-01 10:38:53 KST"
+      "updatedAtKST": "2027-01-01 11:30:08 KST"
     },
     {
       "code": "003670",
@@ -3552,7 +3552,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/003670.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/003670.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/003670.png",
-      "updatedAtKST": "2027-01-01 10:38:53 KST"
+      "updatedAtKST": "2027-01-01 11:30:08 KST"
     },
     {
       "code": "096530",
@@ -3938,7 +3938,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/096530.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/096530.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/096530.png",
-      "updatedAtKST": "2027-01-01 10:38:53 KST"
+      "updatedAtKST": "2027-01-01 11:30:08 KST"
     },
     {
       "code": "290550",
@@ -4322,7 +4322,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/290550.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/290550.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/290550.png",
-      "updatedAtKST": "2027-01-01 10:38:53 KST"
+      "updatedAtKST": "2027-01-01 11:30:08 KST"
     },
     {
       "code": "247540",
@@ -4742,7 +4742,7 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/247540.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/247540.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/247540.png",
-      "updatedAtKST": "2027-01-01 10:38:53 KST"
+      "updatedAtKST": "2027-01-01 11:30:08 KST"
     },
     {
       "code": "328130",
@@ -5121,6 +5121,14 @@
           "pubDate": "Mon, 28 Dec 2026 06:44:52 GMT",
           "direction": "중립/확인",
           "origin": "google_news_rss"
+        },
+        {
+          "title": "주식 내다파는 경영진...속 타는 바이오 개미 [B급기자의 B급리포트]",
+          "source": "한국경제TV",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE81Y3VWREFjREVIaWtyZFJLZmJ3UHZZRnQ2R1hWNTdacEhsSDlxYXdWbG10djMxRmVqLS1zWUxXT3hsTFpqR1B3UkNvZ1FicDhTZUFTYzF1X2dXaFpXSXBOWTd2bmJPdjF2clRINElzS2trSkFiQzFV?oc=5",
+          "pubDate": "Thu, 24 Dec 2026 08:00:00 GMT",
+          "direction": "중립/확인",
+          "origin": "google_news_rss"
         }
       ],
       "midLongTerm": {
@@ -5152,12 +5160,12 @@
       "naverChartDay": "https://ssl.pstatic.net/imgfinance/chart/item/candle/day/328130.png",
       "naverChartWeek": "https://ssl.pstatic.net/imgfinance/chart/item/candle/week/328130.png",
       "naverChartMonth": "https://ssl.pstatic.net/imgfinance/chart/item/candle/month/328130.png",
-      "updatedAtKST": "2027-01-01 10:38:53 KST"
+      "updatedAtKST": "2027-01-01 11:30:08 KST"
     }
   ],
   "events": [
     {
-      "id": "news-322000-571972062",
+      "id": "news-322000-704242282",
       "date": "2027-01-01",
       "code": "322000",
       "name": "HD현대에너지솔루션",
@@ -5175,7 +5183,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-284945798",
+      "id": "news-066570-799064098",
       "date": "2027-01-01",
       "code": "066570",
       "name": "LG전자",
@@ -5193,7 +5201,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-896144843",
+      "id": "news-066570-932593513",
       "date": "2027-01-01",
       "code": "066570",
       "name": "LG전자",
@@ -5212,7 +5220,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-127390806",
+      "id": "news-066570-812510558",
       "date": "2027-01-01",
       "code": "066570",
       "name": "LG전자",
@@ -5230,7 +5238,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-948581122",
+      "id": "news-121600-388176396",
       "date": "2027-01-01",
       "code": "121600",
       "name": "나노신소재",
@@ -5248,7 +5256,7 @@
       "status": "후보"
     },
     {
-      "id": "news-121600-948581122",
+      "id": "news-121600-388176396",
       "date": "2027-01-01",
       "code": "121600",
       "name": "나노신소재",
@@ -5266,7 +5274,7 @@
       "status": "후보"
     },
     {
-      "id": "news-328130-561924",
+      "id": "news-328130-457011071",
       "date": "2027-01-01",
       "code": "328130",
       "name": "루닛",
@@ -5284,7 +5292,7 @@
       "status": "후보"
     },
     {
-      "id": "news-328130-744252686",
+      "id": "news-328130-107397646",
       "date": "2027-01-01",
       "code": "328130",
       "name": "루닛",
@@ -5302,7 +5310,7 @@
       "status": "후보"
     },
     {
-      "id": "news-328130-51378842",
+      "id": "news-328130-351369481",
       "date": "2027-01-01",
       "code": "328130",
       "name": "루닛",
@@ -5320,7 +5328,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-353395073",
+      "id": "news-068270-756395276",
       "date": "2027-01-01",
       "code": "068270",
       "name": "셀트리온",
@@ -5338,7 +5346,7 @@
       "status": "후보"
     },
     {
-      "id": "news-068270-847407262",
+      "id": "news-068270-949830594",
       "date": "2027-01-01",
       "code": "068270",
       "name": "셀트리온",
@@ -5356,7 +5364,7 @@
       "status": "후보"
     },
     {
-      "id": "news-096530-797742373",
+      "id": "news-096530-183596130",
       "date": "2027-01-01",
       "code": "096530",
       "name": "씨젠",
@@ -5374,7 +5382,7 @@
       "status": "후보"
     },
     {
-      "id": "news-247540-867074335",
+      "id": "news-247540-880117798",
       "date": "2027-01-01",
       "code": "247540",
       "name": "에코프로비엠",
@@ -5392,7 +5400,7 @@
       "status": "후보"
     },
     {
-      "id": "news-066570-422900507",
+      "id": "news-066570-72884129",
       "date": "2027-01-15",
       "code": "066570",
       "name": "LG전자",
@@ -5411,6 +5419,16 @@
     }
   ],
   "videos": [
+    {
+      "channel": "삼프로TV",
+      "channelShort": "삼프로",
+      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+      "videoId": "_yJbjTQoT7k",
+      "title": "외국인 정말 떠났을까? 역대급 매도 뒤에 숨겨진 뜻밖의 반전 | 노현복 더블유자산운용 부대표 [2027 프로들의 선택]",
+      "description": "✨주식의 시대 제.대.로 배우자!✨삼프로 구독 서비스\n🔥박병창&이선엽&김장열&이권희&장우진&박명석&이지환&성상현 을 지금 만나보세요!\n👉https://bit.ly/46OIrLB \n\n📌 오늘의 핵심, 한눈에 골라보기\n- 09:27 외국인 역대급 순매도의 진짜 이유\n- 15:59 2027년 증시 반등을 가를 세 가지 지표\n- 28:13 코스피 4,900~7,500 전망\n- 39:05 반도체 비중, 언제 다시 늘릴까?\n- 41:46 삼성전자·SK하이닉스의 재평가 조건\n- 48:20 반도체 다음 주도주 후보\n- 56:03 변동성에 대비하는 현금 비중과 투자 원칙\n\n#삼프로TV #삼프로 #3protv",
+      "url": "https://www.youtube.com/watch?v=_yJbjTQoT7k",
+      "published": "2027-01-01T02:00:36+00:00"
+    },
     {
       "channel": "주식단테",
       "channelShort": "단테",
@@ -5670,16 +5688,6 @@
       "description": "[주식단테 실시간 장중 무료 방송]\n📍 유튜브 & 아프리카TV 동시 생중계\n🕒 방송 시간: 월 ~ 금 06:50 ~ 11:00\n      \n📞 문의 안내\n✔ 일반 문의: 055-242-0309\n✔ 단테 직통 상담: 010-6246-5271\n📧 E-mail: diskcc99@gmail.com\n\n🔹나의 투자 성향은 테스트 : https://xn--6j1bp61aksejsj.com/mbti/tuja_mbti.html\n🔹 공식 홈페이지 : https://xn--6j1bp61aksejsj.com   (주소창에 ‘주식단테.com’ 입력 가능)\n🔹주식단테 유튜브 멤버십 : https://www.youtube.com/@주식단테/join\n🔹주식 자율 대화 정보방1 : https://open.kakao.com/o/gc8iGH",
       "url": "https://www.youtube.com/watch?v=0y2IRZoLpCA",
       "published": "2026-12-30T07:30:06+00:00"
-    },
-    {
-      "channel": "삼프로TV",
-      "channelShort": "삼프로",
-      "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
-      "videoId": "iVUR6BPLoBg",
-      "title": "보안주 투심 연초까지 이어질까? | 박지훈 NH투자증권 부장 [아침N투자]",
-      "description": "🌄 3PRO 두근두근 오늘의 핫딜! 😍\n🐚 완도전복 大12미 최초, 3만원대!\n👉 https://web.rethinkmall.com/link/22461\n💻 삼성 갤럭시북 코어i5 최초, 59만원대!\n👉 https://web.rethinkmall.com/link/22465\n========================\n📝 재테크 인사이트 2027 서울, 선착순 신청!\n👉 https://bit.ly/4fq4nB0\n📝 3PROTV 2027 투자전략 전국투어 (대전,대구,광주,부산) 선착순 신청!\n👉 https://bit.ly/4tSJAMj\n========================\n💵 지원금 가만히 두면 최대 288만원 손해!\n인터넷, 정수기, 휴대폰, 중고폰 아정당 지원금 바로 확인!\n👉 https://ajd.",
-      "url": "https://www.youtube.com/shorts/iVUR6BPLoBg",
-      "published": "2026-12-30T07:20:54+00:00"
     },
     {
       "channel": "주식단테",
